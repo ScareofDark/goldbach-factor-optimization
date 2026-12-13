@@ -2,7 +2,7 @@
 
 [Read the paper (PDF)](paper.pdf) · [LaTeX source](main.tex)
 
-Research draft by **ScareofDark** and **Shenlin**. For the continuous optimization problem defined in the paper, the bounds are **0.1278686 < C∞ < 0.196025**. These bounds apply to a factor-pattern model. They do not establish a positive lower bound for Goldbach representations.
+Research draft by **ScareofDark**, **Shenlin**, **uouoi**, and **Kun**. For the continuous optimization problem defined in the paper, the bounds are **0.1278686 < C∞ < 0.196025**. These bounds apply to a factor-pattern model. They do not establish a positive lower bound for Goldbach representations.
 
 The manuscript discloses substantial assistance from OpenAI Codex in developing the argument, searching for coefficients, writing code and drafting the paper. It has not undergone independent peer review.
 
