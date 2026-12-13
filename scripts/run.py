@@ -39,8 +39,8 @@ def compile_tex(folder, dest, log):
         shutil.copyfile(Path(tmp) / "main.pdf", dest / "paper.pdf")
 
 
-def execute(task, names):
-    dest = OUT / task
+def execute(task, names, output):
+    dest = output / task
     dest.mkdir(parents=True, exist_ok=True)
     rows = []
     for name in (["repository"] if task == "integrity" else names):
@@ -58,6 +58,7 @@ def execute(task, names):
                     compile_tex(folder, work, log)
                 elif task == "integrity":
                     run([sys.executable, "-B", "scripts/registry.py"], ROOT, log)
+                    run([sys.executable, "-B", "scripts/test_registry.py"], ROOT, log)
                     print(log.read_text(encoding="utf8"))
                 else:
                     run([sys.executable, "-B", Path(job).name], folder / Path(job).parent, log)
@@ -84,7 +85,8 @@ def main():
         parser.error("Disable Python optimization so assertions run.")
     names = [args.paper] if args.paper else list(DB)
     tasks = TASKS if args.command in ("report", "check") else (args.command,)
-    rows = [(op, execute(op, names)) for op in tasks]
+    output = OUT if not args.paper else OUT / "single" / args.paper
+    rows = [(op, execute(op, names, output)) for op in tasks]
     # Single jobs have separate outputs. A full report always runs fresh checks.
     if len(tasks) > 1:
         lines = ["# Reproduction report", "", datetime.now(timezone.utc).isoformat(),
@@ -98,8 +100,8 @@ def main():
             for f in sorted((Path("papers") / name).rglob("*")):
                 if f.suffix in (".tex", ".pdf", ".py", ".txt"):
                     lines.append(f"- {f.as_posix()}  {hashlib.sha256(f.read_bytes()).hexdigest()}")
-        (OUT / "report.md").write_text("\n".join(lines)+"\n", encoding="utf8")
-        print("build/report.md")
+        (output / "report.md").write_text("\n".join(lines)+"\n", encoding="utf8")
+        print(output / "report.md")
     return int(any(s == "FAILED" for _, s in rows))
 
 
