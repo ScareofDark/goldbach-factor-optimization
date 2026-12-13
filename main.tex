@@ -1,0 +1,938 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Cstar}{C_{\mathrm{opt}}}
+\setlength{\emergencystretch}{2em}
+\title{Refining linear programs for factor patterns\\ in the binary Goldbach problem}
+\author{ScareofDark}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a finite optimization problem that arises when one separates
+semiprimes and balanced products of three primes in a weighted binary
+Goldbach sum. Four cuts in logarithmic prime-factor size give thirteen
+triple types. We determine the unique optimum of a 23-variable linear
+program over these types. The optimal constant lies between
+$0.127380149$ and $0.127380151$. A rational primal vector and a
+sixteen-row dual basis certify optimality for the exact integral
+coefficients. For arbitrary partitions of mesh $h$ we prove convergence
+to an attained continuous maximum with error $O(\sqrt{h\log(2/h)})$. We obtain an exact dual infimum over integrable densities and certify
+$0.1278686<C_\infty<0.196025$. Moving one
+cut can cause a jump, and a seven-cut example improves the finite
+value. We give an identity for the arithmetic sum that keeps all
+transfer errors explicit. A parity model attains exact cancellation of
+the constant. No positive uniform lower bound for the number of Goldbach
+representations is obtained.
+\end{abstract}
+
+\section{The optimization problem}
+
+A lower-bound argument for a binary prime sum may have two quite
+different costs. One comes from discarding nonnegative terms in an
+identity. Another comes from estimating correlations in the remaining
+terms. We study the first cost as the factor intervals are refined. The distinction matters because an improvement in the
+constant can change the correlation that one must estimate.
+
+\paragraph{Related work.}
+Ford and Maynard \cite{FM} work with specified Type I and Type II
+information on sequences. Their Theorem 7.4 relates primal and dual
+optimality and their Section 9.1 discusses a modified Liouville
+function. Our admissible set consists of pointwise inequalities on
+pairs of balanced triples. Its dual prices are attached to pairs of
+words. We do not identify them with extremal arithmetic sequences.
+Friedlander and Iwaniec \cite{FI} use extra bilinear information in
+an asymptotic sieve. The distinction between a pointwise inequality
+and that information is central to Section~\ref{arith}.
+
+Tao \cite{Tao} uses products of shifted Liouville factors in a
+bounded-error Goldbach obstruction. The zero-shift factor
+$1-\lambda(n)\lambda(N-n)$ gives exactly the sign pattern used here
+on squarefree pairs. Ford \cite{Ford} studies the sensitivity of Bombieri's asymptotic
+sieve to distribution hypotheses for generalized von Mangoldt sums.
+That setting differs from the coordinate tests considered here.
+Our calculation in Section~\ref{parity} concerns
+its realization on simplex measures, the simultaneous cancellation
+of every feasible objective and the precise class of smooth tests
+that fail to detect it. We claim no priority for the sign mechanism.
+
+For a squarefree integer $n>1$ with $k$ prime factors use the unordered
+coordinates $x_i=\log p_i/\log n$. We work with symmetric functions on
+the disjoint union of the open simplices $\sum x_i=1$, $x_i>0$, with
+reference measure
+\[
+ \nu_1=\delta_{(1)},\qquad
+ \dd\nu_k(x)=\frac{\dd x_1\cdots\dd x_{k-1}}{k!\prod_i x_i}
+ \quad(k\ge2),\qquad \nu=\sum_{k\ge1}\nu_k .
+\]
+Write $\nu(F)=\int F\dd\nu$. Let $P$ denote the first layer and let
+$A$ denote the part of the third layer on which $\max x_i<1/2$.
+We also use these letters for indicators. The mass $a=\nu(A)$ equals
+$\pi^2/12$. In fact, integrating first in one coordinate gives
+\[
+ 3a=\int_0^{1/2}\frac{-\log(1-2x)}{x(1-x)}\dd x
+ =\int_0^1\frac{-2\log t}{1-t^2}\dd t
+ =2\sum_{m\ge0}(2m+1)^{-2}.
+\]
+
+Use consecutive open intervals $I_0,\ldots,I_4$ with endpoints
+\[
+ (0,272,302,334,364,500)/1000 .
+\]
+These cuts specify the base case. The endpoints have zero measure on
+the two layers in use. A prime-factor coordinate of a squarefree
+composite cannot be rational, by unique factorization. For $i=1,\ldots,4$
+define $E_i$ to be the indicator on the second layer that the smaller
+coordinate belongs to $I_i$, and let $J_i=A\sum_b\ind_{I_i}(x_b)$.
+Put $e_i=\nu(E_i)$ and $j_i=\nu(J_i)$. Interval 0 contributes to the
+classification of triples but carries no semiprime variable.
+
+Sort a balanced triple by increasing coordinate and record the three
+interval indices as a word $c$. Write $\mathcal C$ for the possible
+words, $m_c$ for their masses, and $n_i(c)$ for the multiplicity of
+$i$ in $c$. A word occurs precisely when the three lower endpoints sum
+to less than 1 and the three upper endpoints sum to more than 1.
+This follows by linear interpolation. Thus there are thirteen words,
+listed in Table~\ref{tab}. In particular $j_i=\sum_c n_i(c)m_c$.
+
+For pairs of functions define
+$\Sym(F,G)(x,y)=(F(x)G(y)+G(x)F(y))/2$.
+Choose ten numbers $b_{ij}\ge0$ for $1\le i\le j\le4$, and a
+nonnegative function $X$ constant on each word and zero off $A$.
+We require
+\begin{equation}\label{feas}
+ W=4A\otimes A-\sum_{i\le j}b_{ij}\Sym(J_i,J_j)
+                 -2\Sym(X,A)\ \ge 0
+\end{equation}
+pointwise. There are 91 unordered pairs of words. The objective is
+\begin{equation}\label{obj}
+ C(b,X)=1-4a^2+\sum_{i\le j}b_{ij}(j_i j_j-e_i e_j)
+                      +(2a-1)\sum_c m_cX(c).
+\end{equation}
+Section~\ref{arith} derives this expression from a bilinear identity.
+
+\begin{theorem}\label{main}
+The maximum of \eqref{obj} subject to \eqref{feas} and nonnegativity
+is attained at a unique point. In lexicographic order on the pairs
+$(i,j)$ its first ten coordinates are
+\[
+ b=\tfrac14(0,0,1,2,0,2,4,2,6,4).
+\]
+With $u=J_1/2+J_2+J_3+J_4$ and $v=J_3/2+J_4$, the remaining
+coordinates are $X=\min(4A-u-v,3A-u/2-v)$. The maximum satisfies
+\[
+ 0.127380149<\Cstar<0.127380151 .
+\]
+\end{theorem}
+
+\section{Primal and dual certificates}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{crrr@{\qquad\qquad}crrr}
+\toprule
+Word&$u$&$v$&$X$&Word&$u$&$v$&$X$\\
+\midrule
+004&1&1&$3/2$&133&$5/2$&1&$1/2$\\
+014&$3/2$&1&$5/4$&134&$5/2$&$3/2$&0\\
+024&2&1&1&222&3&0&1\\
+034&2&$3/2$&$1/2$&223&3&$1/2$&$1/2$\\
+044&2&2&0&224&3&1&0\\
+114&2&1&1&233&3&1&0\\
+124&$5/2$&1&$1/2$&&&&\\
+\bottomrule
+\end{tabular}
+\caption{The thirteen balanced triple types. Read down the left block first.}
+\label{tab}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The proposed coefficients give $\sum b_{ij}\Sym(J_i,J_j)=\Sym(u,v)$.
+Each triple $(u,v,X)$ in Table~\ref{tab} is one of the five points
+\[
+ (1,1,3/2),\quad (2,1,1),\quad (2,2,0),\quad
+ (3,0,1),\quad (3,1,0)
+\]
+or a midpoint of two of them. In this order, $2W$ on the five points is
+\[
+ \begin{pmatrix}
+ 0&0&1&0&1\\0&0&0&1&1\\1&0&0&0&0\\
+ 0&1&0&4&3\\1&1&0&3&2
+ \end{pmatrix}.
+\]
+Separate affinity proves feasibility.
+
+Write the problem in the form $Lz\le4\mathbf 1$, $z\ge0$, with
+objective $1-4a^2+d^Tz$. Use the ten entries of $b$ followed by the
+thirteen entries of $X$ in lexicographic order. The row for $(c,f)$
+has entries
+\[
+ \tfrac12(n_i(c)n_j(f)+n_j(c)n_i(f)),\qquad
+ \ind_{c=g}+\ind_{f=g}
+\]
+for the pair columns and word columns respectively. All row and
+column numbers in what follows start at zero. Order rows
+lexicographically with $c\le f$. For the displayed candidate $z_*$,
+let $B$ be its positive columns and select rows $S$ as follows.
+\begin{align*}
+ B&=(2,3,5,6,7,8,9,10,11,12,13,15,16,17,19,20),\\
+ S&=(0,5,9,13,25,26,36,37,38,46,48,49,50,52,53,54).
+\end{align*}
+All rows in $S$ are tight. Rational elimination gives
+$U=(L_{S,B}^T)^{-1}$ with maximum absolute row sum $13/2$.
+Set $y_S=U d_B$ and $y=0$ elsewhere. For the rational approximations
+$\widehat d$ specified in Section~\ref{num}, elimination gives
+\begin{equation}\label{strict}
+ \min_{s\in S}\widehat y_s>10^{-6},\qquad
+ \min_{i\notin B}(L^T\widehat y-\widehat d)_i>10^{-3}.
+\end{equation}
+The corresponding values before rounding for display are approximately
+$5.8044\cdot10^{-6}$ and $0.0029699$. The error estimates below
+preserve strict positivity for the exact $d$.
+
+For every feasible $z$ we now have
+\[
+ d^Tz\le y^TLz\le4\mathbf1^Ty=d^Tz_* .
+\]
+Equality forces all columns off $B$ to vanish and every row of $S$ to
+be tight. Invertibility gives uniqueness. The numerical enclosure
+follows from Section~\ref{num}.
+\end{proof}
+
+\section{Enclosing the integral coefficients}\label{num}
+
+Here we give details for reproducing the rational part of the proof.
+The accompanying script \texttt{certificate.py} uses only the Python
+standard library. No numerical optimizer is required to verify the
+solution. The row selection and the cuts were found by exploratory
+numerical optimization.
+
+For a word with intervals $(a_0,b_0),(c,d),(e,f)$ in sorted order,
+put $l(x)=\max(c,1-x-f)$ and $h(x)=\min(d,1-x-e)$.
+Integration in the second coordinate gives its mass as
+\begin{equation}\label{mass}
+ \frac{1}{\prod_{i=0}^4 n_i!}
+ \int_{\substack{a_0<x<b_0\\l(x)<h(x)}}
+ \frac{\log h(x)+\log(1-x-l(x))-\log l(x)-\log(1-x-h(x))}
+ {x(1-x)}\dd x .
+\end{equation}
+The factorials divide out permutations within equal intervals.
+For $I_i=(c,d)$ with $i>0$ one has
+$e_i=\log(d(1-c)/(c(1-d)))$.
+
+Split the integral at all interior points $1-y-z$ with
+$y\in\{c,d\}$ and $z\in\{e,f\}$. On each retained piece away
+from zero set $x=m+wt$ with midpoint $m$ and half-length $w$.
+Each of the four log arguments and the two denominators $x,1-x$
+is $b(1+rt)$ with $b\ge1/10$ and $|r|\le1/3$. These rational
+inequalities are checked for every piece. Expand each logarithm
+and each reciprocal through degree 36, using
+$1/(x(1-x))=1/x+1/(1-x)$. Integrate the product of the resulting
+polynomials without dropping any cross terms. For each constant
+logarithm, reduce the argument by inversion and powers of two to
+$1\le z\le2$ and use
+\[
+ \log z=2\sum_{i=0}^{29}\frac{r^{2i+1}}{2i+1}
+       +O(10^{-29}),\qquad r=(z-1)/(z+1).
+\]
+The tail is at most $2(1/3)^{61}/(61(1-1/9))$ for each such
+evaluation. The total error per constant log is below $10^{-26}$.
+Writing $\eta=3^{-37}/(1-1/3)$, the log numerator has error at
+most $4(\eta/37+10^{-26})$ and the reciprocal sum has error
+at most $20\eta$. Their absolute values before approximation are
+at most 16 and 30, respectively. Thus the integrated error is
+bounded on these pieces by
+\[
+ \tfrac12\left[30\cdot4(\eta/37+10^{-26})+17\cdot20\eta\right]
+ <10^{-15},
+\]
+using total length at most $1/2$ and the approximate numerator
+bound 17.
+
+Only word 044 reaches zero in the integration range. Its first piece is $0<x<0.136$ and
+its integrand before the factorial division is
+$-2\log(1-2x)/(x(1-x))$. Keeping powers 1 to 36 in the negative
+logarithm and 0 to 36 in the reciprocal gives the rational sum
+\[
+ 2\sum_{i=1}^{36}\sum_{j=0}^{36}
+ \frac{(2h)^i h^j}{i(i+j)},\qquad h=0.136.
+\]
+The omitted positive terms are bounded by
+$2((2h)^{37}+2h\,h^{37})/((1-2h)(1-h))<10^{-17}$.
+
+Round the calculated masses and the four $e_i$ down to multiples
+of $10^{-14}$. Each input has absolute error at most
+$\epsilon=2\cdot10^{-14}$. Form $\widehat a$ and $\widehat j_i$
+from the rounded masses. Their errors are bounded by $13\epsilon$
+and $39\epsilon$, respectively. Using $a<1$, $j_i\le3a$ and
+$0<e_i<1$ yields $\|d-\widehat d\|_\infty\le300\epsilon$.
+Thus the two errors in \eqref{strict} are bounded by
+$300\epsilon\|U\|_\infty$ and
+$300\epsilon(1+16\cdot9\|U\|_\infty)$.
+The script checks \eqref{strict} by exact fraction arithmetic,
+as well as the enclosure of
+$1-4\widehat a^2+\widehat d^T z_*$ with radius
+$(105+300\|z_*\|_1)\epsilon<8.1\cdot10^{-11}$.
+This proves the stated numerical bounds.
+
+\subsection*{A one-cut comparison}
+
+To calibrate the result, replace the four cuts by the single cut
+$1/3$. There is now one marked interval $(1/3,1/2)$ with masses
+$e=\log 2$ and
+\[
+ j=2\int_0^{1/3}\frac{-\log t}{1-t^2}\dd t.
+\]
+The latter follows from the marginal calculation in Section 1.
+The marked count on $A$ is either one or two, with respective masses
+$z=2a-j$ and $a-z$. If the pair coefficient is $b$, the two
+diagonal constraints imply $b\le1$, $X_1\le 2-b/2$ and
+$X_2\le 2-2b$. Substitution of these upper bounds gives an affine
+upper bound on the objective with positive slope
+\[
+ j^2-e^2-(2a-1)(z/2+2(a-z))>0.5 .
+\]
+At $b=1$ both bounds are attained and the off-diagonal constraint
+holds. The one-cut optimum is therefore
+\[
+ 1-4a^2+j^2-e^2+\tfrac32(2a-1)z\in(0.07937,0.07939).
+\]
+For instance expand the integrand to obtain
+$j=2\sum_{k\ge0}3^{-2k-1}((\log3)/(2k+1)+1/(2k+1)^2)$.
+After twenty terms the remainder is at most $9/8$ times the
+first omitted term. These two programs use different sets of cuts.
+The improvement in their objective values does not compare the
+sizes of their arithmetic errors.
+
+\section{Refinement and the limiting problem}
+
+Allow any $k$ cuts in $(0,1/2)$ and use the same definitions with
+indices $0,\ldots,k$. Write $\mathcal P$ for the partition, $h$ for
+its largest interval length and $C_{\mathcal P}$ for the optimum.
+For the arithmetic application take rational cuts. For the continuous
+problem all cuts are allowed and endpoints are ignored.
+Write $\alpha=\nu|_A$ and set
+\[
+ \dd e(t)=\frac{\dd t}{t(1-t)},\qquad
+ \dd j(t)=L(t)\dd e(t),\qquad L(t)=-\log(1-2t),\quad 0<t<1/2.
+\]
+By the calculation of $3a$, $j$ counts all three coordinates under
+$\alpha$. For a symmetric nonnegative measurable kernel $K$ let
+\[
+ V_K(x,y)=\sum_{p,q=1}^3 K(x_p,y_q),\qquad
+ W(x,y)=4-X(x)-X(y)-V_K(x,y)\quad(x,y\in A).
+\]
+Require $X$ symmetric and nonnegative, $W\ge0$ almost everywhere
+for $\alpha^2$ and $e^2(K)<\infty$. Superscript 2 denotes product
+measure. Maximize
+\[
+ \mathcal F=1-4a^2+(2a-1)\alpha(X)+j^2(K)-e^2(K)
+           =1-\alpha(X)-\alpha^2(W)-e^2(K).
+\]
+On a partition take $X$ constant on words, $K=0$ if either index
+is zero, $K_{ii}=b_{ii}$ and $K_{ij}=K_{ji}=b_{ij}/2$ for $0<i<j$.
+This recovers both finite formulas, including the off-diagonal factor.
+In particular refinement preserves every feasible value by copying
+the kernel and the word function.
+
+\begin{theorem}\label{limit}
+The continuous maximum $C_\infty$ exists. Under refinement the
+finite optima are nondecreasing, and for arbitrary partitions
+\[
+ 0\le C_\infty-C_{\mathcal P}\ll \sqrt{h\log(2/h)},\qquad C_\infty<0.944 .
+\]
+Consequently the supremum over $k$ cuts tends to $C_\infty$ with
+error $O(\sqrt{\log(k+2)/(k+1)})$.
+\end{theorem}
+\begin{proof}
+Feasibility gives $X\le2$ almost everywhere by pairing the set
+$\{X>2\}$ with itself, and $K\le4$ almost everywhere for $j^2$
+by the marginal formula. These bounds imply compactness in the finite
+case. In the continuous case use the weak star compact boxes in
+$L^\infty(\alpha)$ and $L^\infty(j^2)$. The lifts to functions of
+$(x,y)$ in the constraint are weak star continuous. Indeed, pushing
+forward any $L^1(\alpha^2)$ test density by the relevant projections
+gives an absolutely continuous signed measure with an integrable
+density against $\alpha$ or $j^2$, respectively. Positivity and
+symmetry are closed conditions. The penalty $e^2(K)$ is lower
+semicontinuous by restriction to $[1/n,1/2)^2$ and monotone
+convergence. Thus the extended objective attains its maximum.
+The zero choice ensures finite penalty at a maximizer.
+
+For $1/3<t<1/2$ let $a_t=\alpha(\max x_i\le t)$. Restrict the
+identity defining $W$ to pairs of these triples and integrate to get
+\[
+ 4a_t^2\le 2a_t\alpha(X)+\alpha^2(W)+L(t)^2 e^2(K).
+\]
+The triangle $x_i\le t$ has projected area $(3t-1)^2/2$ by using
+coordinates $t-x_i$. Its density is at least $27/6$ by AM--GM.
+At $t=9/20$ this gives
+$1-\mathcal F\ge4(27(3t-1)^2/12)^2/(\log 10)^2>0.056$.
+
+To approximate a maximizer, choose independent triples $c,d$ with
+the same smooth permutation-invariant probability density compactly
+supported inside $A$ in planar coordinates. For $0<\rho<1/4$ put
+$T_c x=(1-\rho)x+\rho c$ and define
+\[
+ X_\rho(x)=\mathbb E X(T_c x),\qquad
+ K_\rho(t,u)=\mathbb E K((1-\rho)t+\rho c_1,(1-\rho)u+\rho d_1).
+\]
+The transformed pair has a density for every $x,y$. Averaging its
+constraint gives pointwise feasibility because all coordinate noises
+have the same marginal and the two triples are independent.
+Both averages have Lipschitz constants $O(1/\rho)$ by translating
+the scaled smooth densities, whose first derivatives have $L^1$
+norms $O(1/\rho)$.
+
+For fixed $c$ the pushforward of $\alpha$ dominates
+$(1-\rho)\alpha$ on $T_c A$. Indeed at $x'=T_c x$ the density
+ratio is $(1-\rho)^{-2}\prod_i(x'_i/x_i)\ge1-\rho$.
+The complement in $A$ requires a coordinate within $\rho$ of 0 or
+$1/2$, hence has mass $O(\rho\log(2/\rho))$ by $j$.
+Applying the comparison to $X$ and to $V_K$ on the product shows
+that the two positive terms lose at most $O(\rho\log(2/\rho))$.
+Here $\alpha^2(V_K)=j^2(K)$.
+
+We can assume $K=0$ wherever $L(t)L(u)\le1$, since deleting
+those values preserves feasibility and only removes nonpositive
+contributions. This gives the moment bound
+\[
+ \int K(s,v)(1/s+1/v)\dd e(s)\dd e(v)<\infty .
+\]
+Indeed for $s<1/4$ we have $L(s)\le4s$, so on the support
+$1-2v<\exp(-1/(4s))$. The $e$-mass of this terminal interval
+is $O(\exp(-1/(4s)))$. Away from $s=0$ use finite penalty
+and then symmetry.
+
+Discard $K_\rho$ on any bin pair with either lower endpoint below
+$\rho$. The loss against $j^2$ is $O(\rho+h)$ by the marginal at
+zero. For $t\ge\rho$ and $s=(1-\rho)t+\rho c_1$, the restricted
+pushforward of $e$ has density relative to $e$ at most
+\[
+ \frac{s(1-s)}{(1-\rho)t(1-t)}\le 1+O(\rho/s),
+\]
+since $s$ and $t$ are comparable and $|s-t|\le\rho$. This ratio is
+bounded, so multiplying two such bounds and using the moment
+estimate shows that the retained penalty increases by at most
+$O(\rho)$. This argument never integrates the smoothed penalty
+down to zero. Finally take infima on each retained bin pair and
+each word. Sorting puts any two triples of a word within $h$ in
+maximum norm. This preserves feasibility, cannot increase the
+penalty and costs $O(h/\rho)$ in the positive terms. Taking
+$\rho=\sqrt{h/\log(2/h)}$ gives the claim for small $h$.
+Equal intervals give the assertion for $k$ cuts.
+\end{proof}
+
+\subsection{The effect of moving a cut}
+
+\begin{center}
+\small
+\begin{tabular}{lrr}
+\toprule
+Cuts (in thousandths except $1/3$)&Words&$C_{\mathcal P}$\\
+\midrule
+$1/3$&2&0.07938003\\
+272,364&5&0.11564974\\
+272,302,364&9&0.11564974\\
+302,334,364&9&0.11585994\\
+272,302,333,364&14&0.11564974\\
+272,302,334,364&13&0.12738015\\
+272,302,334,364,400&19&0.12738015\\
+260,280,300,320,340,360,380&29&0.12786878\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each displayed value has absolute error below $10^{-7}$. Coincident
+entries need not signify exact equality. In particular
+$C_\infty>0.1278686$. The seven-cut example improves on the four-cut
+value. These examples do not optimize over the locations of the cuts.
+
+Here is the verification rule used in \texttt{compare.py}. Split
+\eqref{mass} additionally at multiples of $1/20$ from $2/20$ to
+$9/20$. The same piece checks apply with initial length at most
+$1/10$. There are at most 100 words, so errors in $a,j_i$ are at
+most $100\epsilon,300\epsilon$. Since $j_i,\widehat j_i<3$ and
+$e_i,\widehat e_i<2$, the constant term has error at most
+$801\epsilon$ and each cost error is at most $2000\epsilon$.
+Round numerical primal and dual candidates to nonnegative rationals.
+Scale the primal down to satisfy all rows and evaluate with the
+lower coefficient endpoints. For any such dual candidate $y$ the
+upper bound is
+\[
+ 1-4\widehat a^2+801\epsilon+4\sum_s y_s+
+ 8\sum_i(\widehat d_i+2000\epsilon-(L^Ty)_i)_+ .
+\]
+Indeed every variable is at most 8 by the kernel and word bounds.
+This argument tolerates simplex errors. All final comparisons use
+rational arithmetic.
+
+The original grid lies on two boundaries of the word conditions,
+$272+2(364)=1000$ and $302+334+364=1000$. These equalities explain
+why such grids merit testing. In fact, lowering only the third cut
+from $0.334$ produces a strict downward jump in the following sense.
+
+\begin{proposition}
+With the other three cuts fixed, the upper limit of the optimum
+as the third cut approaches $0.334$ from below is strictly less
+than $\Cstar$.
+\end{proposition}
+\begin{proof}
+Every original word persists by strictness, and word 234 becomes
+possible. Its diagonal constraint imposes $V_K(234,234)\le4$,
+where the notation uses any two triples of that word. The original
+pair coefficients give $uv=3(3/2)>4$ there. Along a sequence
+approaching the upper limit take a convergent subsequence of the
+bounded coefficients, extending absent word variables by zero.
+All original constraints survive and the extra inequality survives.
+Word masses converge by dominated convergence on $A$, with new
+words tending to zero mass. The semiprime masses converge as well.
+Equality of the limiting value with $\Cstar$ would therefore
+contradict uniqueness in Theorem~\ref{main}.
+\end{proof}
+
+\paragraph{A general criterion.}
+At any strictly ordered interior grid let $\mathcal C_0$ denote
+its words. Along a sequence of nearby grids with a fixed word
+list $\mathcal C_+$, necessarily $\mathcal C_0\subseteq\mathcal C_+$.
+The limiting value is exactly the optimum at the original grid
+with all extra pair constraints retained and the new word variables
+set to zero. Indeed, on the larger list the feasible polytope is
+fixed and compact, and the objectives converge uniformly by
+dominated convergence of the masses. The new variables have zero
+limiting cost and decreasing them preserves feasibility. Thus a
+strict drop occurs precisely when no original optimizer extends
+by zero to satisfy all extra rows. There are finitely many lists,
+so the value is upper semicontinuous, and continuous away from
+the hyperplanes where three lower or three upper endpoints sum to
+one. This criterion also covers nonunique optima.
+
+\section{Continuous duality and a rational upper bound}
+
+Define $S=\{(t,u):L(t)L(u)>1\}$. Replacing $K$ by $K\ind_S$
+preserves feasibility and cannot decrease the objective, since
+the kernel coefficient relative to $e^2$ is $L(t)L(u)-1$.
+This observation also removes the infinite measure from the dual
+calculation. Write $\beta=(1-1/(L(t)L(u)))_+ j^2$, a finite measure,
+and $b=2a-1$. Here $b$ is a scalar local to this section.
+
+For a nonnegative integrable density $p$ on $(A^2,\alpha^2)$
+write $\lambda=p\alpha^2$. Let $M\lambda$ be the sum of its two
+triple marginals and $B\lambda$ the sum of its nine pushforwards
+under $(x,y)\mapsto(x_i,y_j)$. We may average over permutations
+within each triple and exchange of triples. All measure inequalities
+below are understood after this symmetrization.
+
+\begin{theorem}\label{dual}
+One has
+\[
+ C_\infty=1-4a^2+4\inf\{\lambda(A^2):
+ M\lambda\ge b\alpha,\ B\lambda\ge\beta,\ 
+ 0\le\lambda\ll\alpha^2,\ \lambda(A^2)<\infty\}.
+\]
+In particular $0.1278686<C_\infty<0.196025$.
+\end{theorem}
+\begin{proof}
+Integrating the primal constraint gives weak duality. To show the
+reverse inequality use the symmetric weak star compact box
+$0\le X,K\le4$ with $K=0$ off $S$. The larger box for $X$ does
+not change any feasible value. Drop the constant and pair this box
+with the cone of symmetric nonnegative $L^1$ densities using
+\[
+ b\alpha(X)+\beta(K)+\lambda(4-X(x)-X(y)-V_K).
+\]
+Taking the infimum first enforces the constraint, since the
+negative set of the slack can be tested by arbitrarily large
+multiples of its indicator. For fixed density the expression is
+weak star continuous by the projection argument in
+Theorem~\ref{limit}. For fixed box variables it is norm continuous
+in the density. The expression is affine in both variables.
+Sion's minimax theorem \cite{Sion} therefore permits exchanging
+the extrema. Maximizing over the box gives
+\[
+ 4\left(\lambda(A^2)+\|(b\alpha-M\lambda)_+\|
+                      +\|(\beta-B\lambda)_+\|\right),
+\]
+where the norm denotes mass. The positive parts are symmetric, and
+the second deficit is supported on $S$.
+
+Each deficit can be covered at its own mass cost. For the first,
+take its product with $\alpha/a$. For the second, write it as
+$r j^2$. The measure with density $9r(x_1,y_1)$ relative to
+$\alpha^2$ has exactly this deficit as its first coordinate-pair
+projection since a single coordinate has law $j/3$ under $\alpha$.
+Add these measures and symmetrize. The desired marginal lower
+bounds persist because the deficits are symmetric and all other
+projections are nonnegative. This proves the equality without
+assuming the infimum is attained.
+
+For a certificate take $0\le f\le1$ on $A$, symmetric, and put
+$m=\alpha(f)$. Write $\sigma$ for the sum of the three coordinate
+marginals of $f\alpha$. If $m\le1/2$ and $\sigma\le e$, then
+\[
+ p(x,y)=1-f(x)f(y),\quad M\lambda=2(a-mf)\alpha\ge b\alpha,
+ \quad B\lambda=j^2-\sigma^2\ge\beta .
+\]
+The last inequality holds on $S$ by domination, and elsewhere
+by positivity. Hence $C_\infty\le1-4m^2$.
+
+We give the finite data and verification rule for $f$. Set $n=120$
+and divide $(0,1/2)$ into intervals of width $1/n$ indexed from
+zero. On a triangle indexed by $(i,j,k)$ put
+$f(x)=g_{ijk}x_1x_2x_3$. The file \texttt{dual.txt} lists sorted
+indices and $10^7g_{ijk}$, extended by permutation and zero elsewhere.
+The index sum is $n-1$ or $n-2$ and each ordered triangle has area
+$1/(2n^2)$. For sorted indices write
+$u=(i+1)/n$, $v=(j+1)/n$, $w=(k+1)/n$, $z=k/n$.
+Then $u\le1/3\le z$. By fixing the smallest or largest coordinate
+and applying AM--GM to the other two, the product is at most
+\[
+ \min\{1/27,uvw,u(1-u)^2/4,z(1-z)^2/4\}.
+\]
+The checker multiplies this bound by $g_{ijk}$ and checks against 1.
+
+For $t$ in interval $i$ twice the density of $\sigma$ is
+\[
+ \sum_{j,k}g_{ijk}
+ \left[\min((j+1)/n,1-t-k/n)
+ -\max(j/n,1-t-(k+1)/n)\right]_+ .
+\]
+This is affine inside the interval since all breakpoints lie on
+the grid. The checker compares both one-sided endpoint values to
+the tangent of $2/(t(1-t))$ at the midpoint. Convexity proves the
+required inequality throughout. Summing over ordered triples gives
+\[
+ m=\frac{\sum_{i,j,k}g_{ijk}}{12n^2}
+ =\frac{179329411}{400000000},\qquad 1-4m^2<0.196025.
+\]
+All comparisons in \texttt{dual.py} use fractions. The lower bound
+comes from the seven-cut example.
+\end{proof}
+
+The product construction restricts the class of dual witnesses.
+The remaining gap need not reflect the quality of the seven-cut
+partition alone. The continuous dual here prices constraints on
+pairs of triples. It gives no arithmetic distribution theorem.
+
+\section{An identity with explicit arithmetic errors}\label{arith}
+
+For an even integer $N\ge4$ put
+\[
+ \Sn(N)=2\prod_{p>2}\left(1-\frac1{(p-1)^2}\right)
+              \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}.
+\]
+Both products run over primes. Use the symmetric pairing
+\[
+ \Pi(F,G)=\frac{1}{N\Sn(N)}
+ \sum_{\substack{n+m=N,\ n,m\ge N^{9/10}\\ \mu^2(nm)=1}}
+ \log n\log m\,F(x(n))G(x(m)),
+\]
+\[
+ \Delta(F,G)=\Pi(F,G)-\nu(F)\nu(G).
+\]
+Here $\mu$ is the M\"obius function and pairs are ordered.
+Use $\Pi(W)$ for the corresponding sum of a two-variable weight.
+The normalized weighted prime sum
+$g_N=\sum_{p+q=N}\log p\log q/(N\Sn(N))$
+differs from $\Pi(P,P)$ by a nonnegative quantity
+$O(N^{-1/10}\log^2 N)$, from small endpoints and the possible
+equal pair.
+
+Choose absolutely $\nu$-integrable weights $H$ on layers $k\ge5$
+and $M_i$ on layers $k\ge4$, extended by zero elsewhere. Define
+\[
+ F=2A-H,\qquad T=P-F,\qquad B_i=J_i+M_i,\qquad Q_i=E_i+B_i.
+\]
+For any feasible $(b,X)$ set
+\begin{align}
+ D={}&\Delta(H,H)-4\Delta(H,A)+\Delta(H,X)\notag\\
+ &-\sum_{i\le j}b_{ij}\big(\Delta(J_i,M_j)+\Delta(M_i,J_j)
+                         +\Delta(M_i,M_j)\big),\label{D}\\
+ R={}&\Delta(T,P+F-X)
+ -\sum_{i\le j} b_{ij}\big(\Delta(Q_i,E_j)-\Delta(B_i,Q_j)\big).
+ \label{R}
+\end{align}
+Only pairs with at least three prime factors on either side and
+at least four on one side occur in the arithmetic part of $D$.
+The term $R$ still involves low layers.
+
+\begin{proposition}\label{identity}
+For every such choice of weights,
+\[
+ \Pi(P,P)=C(b,X)+\sum_{i\le j} b_{ij}\Pi(E_i,E_j)
+             +\Pi(P,X)+\Pi(W)+D+R .
+\]
+\end{proposition}
+\begin{proof}
+By symmetry and bilinearity,
+\begin{align*}
+ \Delta(P,P)&=\Delta(F,F)+\Delta(T,P+F),\\
+ 2\Pi(A,X)&=\Pi(P,X)+(2a-1)\nu(X)+\Delta(H,X)-\Delta(T,X),\\
+ \Delta(E_i,E_j)&=\Delta(B_i,B_j)+\Delta(Q_i,E_j)-\Delta(B_i,Q_j).
+\end{align*}
+Expand $\Delta(F,F)$, then replace $4\Pi(A,A)$ by the sum of
+$\Pi(W)$, $2\Pi(A,X)$ and $\sum b_{ij}\Pi(J_i,J_j)$ using
+\eqref{feas}. The last two displayed identities give \eqref{obj},
+\eqref{D} and \eqref{R} after collection of terms.
+\end{proof}
+
+\begin{corollary}
+Use the optimizer of Theorem~\ref{main}. Suppose there is a sequence
+of choices of $H,M_i$ indexed by $s\downarrow0$ such that, along
+even integers,
+\[
+ \limsup_{s\downarrow0}\limsup_{N\to\infty}|R_s(N)|=0,\qquad
+ \liminf_{s\downarrow0}\liminf_{N\to\infty}D_s(N)\ge-1/8 .
+\]
+Then $\liminf_{2\mid N,\ N\to\infty}g_N>0.00238$.
+\end{corollary}
+\begin{proof}
+The three explicit sums following $C(b,X)$ are nonnegative.
+Apply Proposition~\ref{identity} and use
+$\Cstar-1/8>0.00238$.
+\end{proof}
+
+The hypotheses concern the same sequence of weights. No estimate
+for either error is assumed in Theorem~\ref{main}. For example,
+$H=M_i=0$ makes $D=0$ but leaves the prime-pair discrepancy in
+$R$. Thus the corollary alone gives no uniform lower bound.
+
+\subsection{What an arithmetic estimate would need to control}
+
+The number $1/8$ is a convenient dyadic number strictly inside the
+allowable range. There is no sieve estimate for it here. The same
+argument works with any loss $\beta<C_{\mathcal P}$ and gives a
+margin $C_{\mathcal P}-\beta$ if $R$ tends to zero and the lower
+limit of $D$ is at least $-\beta$. The identity applies to every
+rational partition by the same expansion.
+
+The reason for grouping $T,Q_i$ in $R$ is that their low layers
+resemble short divisor sums, as shown in Section~\ref{parity}.
+For example, expanding a test $\sum_{d\mid n}\mu(d)f(\log d/\log n)$
+supported at ratios below $\theta<1/2$ against $P(m)$ gives
+$d\le N^\theta$ and primes $m\equiv N\pmod d$. The squarefree and
+coprimality conditions and the dependence of the weight on $N-m$
+remain. A distribution theorem for primes in progressions would
+address only part of this expression. In particular it would not
+by itself control the two composite factors in $\Delta(H,H)$.
+Condition (B) of \cite{FI} illustrates why estimates with signed
+bilinear weights deserve separate attention. We have no reduction
+of $D$ to that condition.
+
+There is a quantitative way to use unequal bounds for different
+types. For fixed auxiliary weights write $D+R=q_0+q^Tz$.
+For instance, by expanding the centered forms, the pair coefficient
+is $\Delta(J_i,J_j)-\Delta(E_i,E_j)$ and the word coefficient is
+$2\Delta(A,\ind_c)-\Delta(P,\ind_c)$, where $\ind_c$ selects the
+word. Thus changing the auxiliary weights can help to estimate
+separate terms, but leaves their sum invariant.
+
+\begin{proposition}
+Suppose simultaneous estimates give $q_0\ge-r_0$ and $q_i\ge-r_i$.
+Then
+\[
+ g_N\ge 1-4a^2-r_0+\max_{z\ge0,\ Lz\le4\mathbf1}(d-r)^Tz .
+\]
+On the four-cut grid, if $\|r\|_\infty\le10^{-7}$, the unique
+maximizer remains $z_*$ and the bound is $\Cstar-r_0-r^Tz_*$.
+\end{proposition}
+\begin{proof}
+Drop the three nonnegative sums and use $z\ge0$. For the second
+claim repeat the dual construction with $d-r$. Compared with
+$\widehat d$ the change is bounded by $\tau=10^{-7}+300\epsilon$.
+The two losses in \eqref{strict} are at most $6.5\tau$ and
+$(1+16\cdot9\cdot6.5)\tau$, both smaller than their respective
+margins.
+\end{proof}
+In particular no control on unused columns is needed if one only
+evaluates at $z_*$. The constant coefficient
+$q_0=\Delta(P,P)-4\Delta(A,A)$ still contains the prime-pair
+problem. The proposition quantifies sensitivity to estimates and
+does not supply those estimates.
+
+\subsection{An unconditional short-divisor calculation}
+
+One prime against a smooth short-divisor test admits a direct
+estimate. Let $0<\theta<1/2$, $f\in C_c^\infty((-\infty,\theta))$
+and $I=[N^{9/10},N-N^{9/10}]$. Write
+$w_d(t)=\log t\,f(\log d/\log t)$ and $Y=(\log N)^{B}$.
+For each $A_0>0$ and sufficiently large $B=B(A_0)$ one has
+\begin{align*}
+ &\sum_{\substack{p\in I\ {\rm prime}\\ n=N-p,\ \mu^2(np)=1}}
+ \log p\sum_{d\mid n}\mu(d)w_d(n)\\
+ &\quad=\sum_{\substack{r\le Y,\ d\le N^\theta\\([d,r^2],N)=1}}
+ \frac{\mu(r)\mu(d)}{\varphi([d,r^2])}
+ \int_I w_d(t)\dd t+O_{f,\theta,A_0}(N(\log N)^{-A_0}),
+\end{align*}
+where brackets denote least common multiple. The left side is the
+unnormalized pairing with $D_f(1,\cdot)$ of Section~\ref{parity}.
+
+\begin{proof}
+For large even $N$, a prime $p$ in $I$ dividing $N$ gives
+$n$ divisible by $p$. Such terms must be excluded. Their total
+absolute contribution even after truncating the squarefree sieve
+is $O(Y\sqrt N\log^3 N)$ by the elementary divisor bound.
+Expand $\mu^2(n)=\sum_{r^2\mid n}\mu(r)$. The tail costs at most
+\[
+ O_f\left((\log N)^2\sum_{r>Y}^{\sqrt N}
+             \sum_{m\le N/r^2}\tau(r^2m)\right)
+ \ll_f N(\log N)^3 Y^{-1/2}.
+\]
+Here $\tau$ counts divisors, $\sum_{m\le x}\tau(m)\ll x\log(2x)$
+by counting multiples and $\tau(r^2)\ll r^{1/2}$ by the elementary
+divisor estimate. Choose $B>2(A_0+4)$.
+
+For the remaining terms $p\equiv N\bmod q$ with $q=[d,r^2]$.
+Noncoprime classes have only primes dividing $N$.
+For each $r$ a given $q$ occurs for at most $\tau(r^2)$ choices
+of $d$, since $q/d$ divides $r^2$. The total multiplicity is
+$O(Y^2)$, and $q\le N^\theta Y^2$. The weight $w_d(N-p)$ has
+supremum and total variation $O_f(\log N)$ on $I$ by differentiation.
+Partial summation and the maximal Bombieri--Vinogradov theorem
+\cite{BV} with logarithmic saving $A_0+2B+4$ give the stated
+remainder. Prime powers in the von Mangoldt formulation contribute
+at most $O_f(N^{1/2+\theta}Y^4\log^3 N)$, which is absorbed.
+\end{proof}
+This calculation leaves an explicit divisor main term. It does
+not identify that term with the simplex prediction, allow the
+cutoff to reach $1/2$ uniformly, or bound the composite correlations
+in $D$. In particular a smooth test need not agree exactly with
+$T$ on the low layers.
+
+\section{A parity obstruction}\label{parity}
+
+A direct test of the two errors is possible in a model on factor
+coordinates. Write $\varepsilon(x)=(-1)^k$ on layer $k$ and define
+\[
+ \dd\mathcal M(x,y)=(1-\varepsilon(x)\varepsilon(y))
+                         \dd\nu(x)\dd\nu(y).
+\]
+This symmetric nonnegative measure vanishes on equal-parity layers.
+For the corresponding pairing the centered form is
+$\Delta_{\mathcal M}(F,G)=-\nu(\varepsilon F)\nu(\varepsilon G)$.
+
+\begin{proposition}
+For the model $\mathcal M$ there exist integrable $H,M_i$ on the
+prescribed layers for which $R=0$ and $D=-C(b,X)$ simultaneously
+for every feasible point. Moreover the model agrees with product
+measure when either variable is tested by an alternating subset sum at $w=1$
+with smooth kernel compactly supported in $(-\infty,1)$ and the
+other variable by an absolutely integrable function.
+\end{proposition}
+\begin{proof}
+Choose a nonnegative symmetric function $K$ compactly supported in
+the fifth layer with $\nu(K)=1$. Take $H=(2a-1)K$ and
+$M_i=(e_i-j_i)K$. Then $\nu(\varepsilon T)=\nu(\varepsilon Q_i)=0$.
+This makes $R$ vanish. In Proposition~\ref{identity} all the remaining
+uncentered pairings vanish by parity, proving the first assertion.
+
+For the second assertion let $f$ be smooth with compact support
+in $(-\infty,1)$, put $x(I)=\sum_{i\in I}x_i$, and define
+\[
+ D_f(w,x)=\sum_{I\subseteq\{1,\ldots,k\}}(-1)^{|I|}f(wx(I)).
+\]
+We prove $\nu(D_f(w,\cdot))=-wf'(0)$ for $w>0$, allowing arbitrary
+smooth compactly supported $f$ in this intermediate formula.
+Use Fourier inversion with $f(v)=\int\widehat f(t)e^{itv}\dd t$.
+The integrand of the difference contains the product
+$\prod_j(1-e^{itwx_j})$. For $w$ in a compact interval, leave a
+largest coordinate out of integration, bounding its reciprocal by
+$k$ and its factor by 2. Each other coordinate costs at most
+$\int_0^1\min(2,|t|wx)\dd x/x=O(1+\log(2+|t|))$.
+Summing with the factorial denominator and the $k$ choices of
+largest coordinate yields polynomial growth in $|t|$. This proves
+absolute convergence and continuity in $w$.
+
+For $\lambda>0$ take the Laplace transform in $w$ with measure
+$\dd w/w$. The substitution $y_i=wx_i$ gives
+\begin{align*}
+ \int_0^\infty e^{-\lambda w}\nu(D_f(w,\cdot))\frac{\dd w}{w}
+ &=\int_{\R}\widehat f(t)
+ \left[\exp\left(\int_0^\infty e^{-\lambda y}
+      (1-e^{ity})\frac{\dd y}{y}\right)-1\right]\dd t\\
+ &=-f'(0)/\lambda .
+\end{align*}
+Indeed the inner integral is $\log(1-it/\lambda)$ by differentiation
+in $t$. For absolute convergence the Jacobian gives
+$\dd w/w\,\dd\nu_k=\prod_i(\dd y_i/y_i)/k!$. With $u=\lambda y$
+and $b=|t|/\lambda$, split at $1/(1+b)$ and 1 to get
+\[
+ \int_0^\infty e^{-u}\min(2,bu)\frac{\dd u}{u}
+ \le1+2\log(1+b)+2/e .
+\]
+The exponential of this bound grows at most quadratically, so
+multiplication by $|\widehat f|$ justifies Fubini and the layer sum.
+Uniqueness of the Laplace transform gives the formula.
+For a sign check, inserting $(-1)^k$ changes the bracket to
+$(1-it/\lambda)^{-1}-1=it/(\lambda-it)$, the transform of
+$w f'(w)$ after Fourier integration.
+Taking complementary subsets at $w=1$ replaces $f(v)$ by $f(1-v)$
+and gives
+$\nu(\varepsilon D_f(1,\cdot))=f'(1)=0$ for the stipulated support.
+The formula for $\Delta_{\mathcal M}$ finishes the proof.
+\end{proof}
+
+The same calculation permits a fixed number of marked coordinates.
+For example, mark one coordinate $t=x_i$ with a smooth weight
+compactly supported in $(0,1)$ and apply the alternating sum on
+the others with kernel $v\mapsto f(t+v)$. Conditional on $t$,
+rescale the remaining simplex by $1-t$. Its measure has an extra
+factor $1/(1-t)$ against $\dd t/t$ after summing the choices of mark. The reflected
+derivative of $v\mapsto f(t+(1-t)v)$ at 1 vanishes. For several
+ordered marks replace $t$ in the kernel by their sum and keep
+the marks in a compact subset of the region with sum less than 1.
+The same factorial cancellation and derivative calculation apply.
+
+These tests explain the relevance of the model to divisor sums.
+On a squarefree integer $D_f(1,x(n))$ is
+$\sum_{d\mid n}\mu(d)f(\log d/\log n)$. For smooth cutoffs approaching
+$\ind_{[0,1/2)}$ on the positive axis its pointwise limits on the
+first four layers are $P,0,-2A,0$, away from subset sums equal to
+$1/2$. Complementary subsets give the even-layer cancellations.
+On the third layer either the three singletons are the only nonempty
+short subsets, or the short subsets form the full power set of two
+coordinates. Marking a coordinate in $I_i$ and counting its mass
+in the cutoff similarly gives $0,E_i,J_i$ on the first three layers.
+These pointwise facts do not justify interchanging the cutoff limit
+with an arithmetic average. The model concerns only coordinate
+measures and furnishes no integer counterexample.
+
+\paragraph{Reproducibility and disclosure.}
+The certificate uses exact rational operations until the optional
+display of decimal diagnostics. From the ancillary directory run
+\texttt{python certificate.py} and \texttt{python compare.py}.
+The second script uses NumPy for candidate generation and a separate
+Gauss--Legendre check. Run \texttt{python dual.py} to verify the
+continuous bound independently of the search routine. OpenAI Codex was used extensively
+to develop the argument, search for coefficients, generate the
+verification code and draft the text. This review draft has not
+undergone independent mathematical review.
+
+\begin{thebibliography}{9}
+\bibitem{FM} K. Ford and J. Maynard,
+\emph{On the theory of prime producing sieves},
+\href{https://arxiv.org/abs/2407.14368}{arXiv:2407.14368}.
+\bibitem{FI} J. Friedlander and H. Iwaniec,
+\emph{Asymptotic sieve for primes},
+\href{https://arxiv.org/abs/math/9811186}{arXiv:math/9811186}.
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2014/07/09/the-parity-problem-obstruction-for-the-binary-goldbach-problem-with-bounded-error/}{\emph{The parity problem obstruction for the binary Goldbach problem with bounded error}},
+What's new, 9 July 2014.
+\bibitem{Ford} K. Ford,
+\emph{On Bombieri's asymptotic sieve},
+\href{https://arxiv.org/abs/math/0401215}{arXiv:math/0401215}.
+\bibitem{Sion} M. Sion,
+\href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}{\emph{On general minimax theorems}},
+Pacific J. Math. 8 (1958), 171--176.
+\bibitem{BV} R. C. Vaughan,
+\href{https://personal.science.psu.edu/rcv4/Bombieri.pdf}{\emph{The Bombieri--Vinogradov theorem}}, Section 1.
+\end{thebibliography}
+\end{document}
