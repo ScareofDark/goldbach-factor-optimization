@@ -1,0 +1,563 @@
+{
+  "01-factor-optimization": {
+    "code": "FO",
+    "title": "Factor pattern optimization",
+    "scope": "Four-cut LP, continuous limit and the parity model.",
+    "tasks": {
+      "verify": [
+        "src/certificate.py",
+        "src/bounds.py",
+        "src/dual.py"
+      ],
+      "audit": [
+        "src/audit.py",
+        "src/compare.py"
+      ]
+    },
+    "claims": [
+      {
+        "id": "FO-T01",
+        "kind": "theorem",
+        "title": "Unique optimum on the four-cut grid",
+        "statement_sha256": "529d2c160b7f4c131d74e6370281fab2ef0763cc43afc48209f3cd0f70d3fc3a",
+        "depends": [],
+        "checks": [
+          "certificate.py",
+          "bounds.py",
+          "audit.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-T02",
+        "kind": "theorem",
+        "title": "Attainment, monotonicity and mesh convergence",
+        "statement_sha256": "0ff3edd543dffbc98ee5f6f30ce241b26832924dbea72e474d752167ed530445",
+        "depends": [],
+        "checks": [
+          "bounds.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-P01",
+        "kind": "proposition",
+        "title": "Jump at the third cut",
+        "statement_sha256": "bca82455bfe59356e63edd3581eeae4630e66ea2000c187a69b0af3315506db5",
+        "depends": [
+          "FO-T01"
+        ],
+        "checks": [
+          "compare.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-T03",
+        "kind": "theorem",
+        "title": "Dual representation of the continuous optimum",
+        "statement_sha256": "9e7ed45f596d88df0be7b83aa2f248ffc53d09f34a6c2b0aa95020ddf68137e7",
+        "depends": [
+          "FO-T02"
+        ],
+        "checks": [
+          "dual.py",
+          "bounds.py"
+        ],
+        "references": [
+          "Sion"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "FO-P02",
+        "kind": "proposition",
+        "title": "Weighted arithmetic decomposition",
+        "statement_sha256": "75464aa9a95204915749cb9f17765c47b18ca3e565388657220f7b06c546b3d6",
+        "depends": [],
+        "checks": [
+          "audit.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-C01",
+        "kind": "corollary",
+        "title": "Conditional transfer for the optimizer",
+        "statement_sha256": "7bc8ab02231daec3182821ee6cda33b0326debf3f6716ec0e94ed29903f16024",
+        "depends": [
+          "FO-T01",
+          "FO-P02"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-P03",
+        "kind": "proposition",
+        "title": "Perturbation bound and stability of the optimizer",
+        "statement_sha256": "63cf707d2a7c905685a0b2d90f0b40875faed14e412f91d1ca2d5dd36157187f",
+        "depends": [
+          "FO-T01"
+        ],
+        "checks": [
+          "bounds.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "FO-P04",
+        "kind": "proposition",
+        "title": "Exact cancellation in the parity model",
+        "statement_sha256": "e80f1b553299f0413e039ea2c5c9d03bb92ac5fc88440a8a25cbe6e077bf5cb9",
+        "depends": [
+          "FO-P02"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      }
+    ]
+  },
+  "02-goldbach-variance": {
+    "code": "GV",
+    "title": "Goldbach variance",
+    "scope": "Ordered prime pairs in residue classes, critical density and scaled sums.",
+    "tasks": {
+      "finite": [
+        "tests/verify.py",
+        "tests/moments.py"
+      ]
+    },
+    "claims": [
+      {
+        "id": "GV-T01",
+        "kind": "theorem",
+        "title": "Variance over moduli and targets",
+        "statement_sha256": "eb69db38995c525e13c4f0614f74026c7e20b1b41aef8edfb5389bf36dd69e3d",
+        "depends": [
+          "GV-L01",
+          "GV-L02"
+        ],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-C01",
+        "kind": "corollary",
+        "title": "Coverage for interior targets",
+        "statement_sha256": "8fee5a2473437a557a33e423085060838c26e49e6216cde704403dcec476893c",
+        "depends": [
+          "GV-T01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-L01",
+        "kind": "lemma",
+        "title": "Mean squares for sums and differences",
+        "statement_sha256": "df3824fbefefdfd4e505f685de150fd6ec75ddfe6372632e53f7e707d9abfde6",
+        "depends": [],
+        "checks": [],
+        "references": [
+          "V"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "GV-L02",
+        "kind": "lemma",
+        "title": "Local factor averages",
+        "statement_sha256": "57ff09a84cd8792809945f174c3c3a668c54390ff253ec83abd8227048fbf86a",
+        "depends": [],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-C02",
+        "kind": "corollary",
+        "title": "Threshold over the full target range",
+        "statement_sha256": "555f347aaa512a40056845c1342e26914f130bc99494d3005ef2cda0e732af2c",
+        "depends": [
+          "GV-C01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-T02",
+        "kind": "theorem",
+        "title": "Critical first and second factorial moments",
+        "statement_sha256": "b21f88e4e10f9b3c53875a802c965dd0dc5fd392c957ed076d85377df8c02b99",
+        "depends": [
+          "GV-C02",
+          "GV-L01",
+          "GV-L02"
+        ],
+        "checks": [
+          "moments.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-T03",
+        "kind": "theorem",
+        "title": "Variance with two coprime coefficients",
+        "statement_sha256": "c983d35de79360e412bde4347f6599051b2b95f4aa245076e9917a1bca9a8eb6",
+        "depends": [
+          "GV-L01",
+          "GV-L02"
+        ],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "GV-C03",
+        "kind": "corollary",
+        "title": "Coverage for scaled prime pairs",
+        "statement_sha256": "dae51da0b4ee24b33661420ddc70424d55c825df6508eb8750db2ef38cf37c7d",
+        "depends": [
+          "GV-T03"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      }
+    ]
+  },
+  "03-individual-coefficients": {
+    "code": "IC",
+    "title": "Individual coefficients",
+    "scope": "Maximal mean square for N = p + kq, averaged over additive targets.",
+    "tasks": {
+      "finite": [
+        "tests/check_parity.py",
+        "tests/check_transfer.py"
+      ]
+    },
+    "claims": [
+      {
+        "id": "IC-T01",
+        "kind": "theorem",
+        "title": "Transfer in both directions",
+        "statement_sha256": "8f5fd32a67d039b665402b77f736617e178e67032af871213aef10e7ba7296c9",
+        "depends": [
+          "IC-C02",
+          "IC-L02"
+        ],
+        "checks": [
+          "check_transfer.py"
+        ],
+        "references": [
+          "V"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "IC-T02",
+        "kind": "theorem",
+        "title": "Exceptional prime and rough coefficients",
+        "statement_sha256": "feb850c64c1b29eda86cfe6f6b675b2814f7d66cf75c4a05b6160e76e3df1935",
+        "depends": [
+          "IC-T01"
+        ],
+        "checks": [
+          "check_transfer.py"
+        ],
+        "references": [
+          "V"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "IC-C01",
+        "kind": "corollary",
+        "title": "Relative estimate for admissible targets",
+        "statement_sha256": "10a9d26461c950634a23cd8c2f83ede4d36ebe55cefa67b00e7fd26e50eb08ba",
+        "depends": [
+          "IC-T02"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "IC-L01",
+        "kind": "lemma",
+        "title": "Uniform Fourier approximation for the second prime",
+        "statement_sha256": "0d778c6317d4e0568156f18037e0f0667a6d0766ade19e4f009c720b30fb3f72",
+        "depends": [],
+        "checks": [],
+        "references": [
+          "V"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "IC-C02",
+        "kind": "corollary",
+        "title": "Empirical model at one coefficient",
+        "statement_sha256": "32ed9c71a810398183625fdeb11de196daebdc1e162caa2b01b843af57c06835",
+        "depends": [
+          "IC-L01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "IC-L02",
+        "kind": "lemma",
+        "title": "Averaging the singular series in a class",
+        "statement_sha256": "c03d257e106865dcd8ca766dbddd1fe8a14250ba4cf474fa2b502431e603ad92",
+        "depends": [],
+        "checks": [
+          "check_transfer.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "IC-P01",
+        "kind": "proposition",
+        "title": "Counterexample for nonsquarefree multipliers",
+        "statement_sha256": "61aa2bf310ca5eaedbc8bdc44a2a7812ca46f00bafbd89d7529b8002f6363089",
+        "depends": [
+          "IC-T01"
+        ],
+        "checks": [
+          "check_transfer.py"
+        ],
+        "references": [
+          "V"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "IC-C03",
+        "kind": "corollary",
+        "title": "Block mean square for coefficients",
+        "statement_sha256": "20e88df9fab9af164846bfda5d7c2c084eca4425ab7be2d9098997216a2392d7",
+        "depends": [
+          "IC-T01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "IC-T03",
+        "kind": "theorem",
+        "title": "Aggregate maximal estimate by parity transfer",
+        "statement_sha256": "4476dce27d96764ad45edad4b68d856011405511a7158397dbb2a67e092bb370",
+        "depends": [
+          "IC-L03"
+        ],
+        "checks": [
+          "check_parity.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "IC-L03",
+        "kind": "lemma",
+        "title": "Distribution estimate for the complement",
+        "statement_sha256": "af3019c258513be488794041f5d0e5b68ad3cc3473b6072006a2c808ff37ba9a",
+        "depends": [],
+        "checks": [
+          "check_parity.py"
+        ],
+        "references": [
+          "Dav",
+          "BDH"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "IC-T04",
+        "kind": "theorem",
+        "title": "Signed composite replacement",
+        "statement_sha256": "a2eae99cd5f548f8121edfd68b19744433bfff55d952f3c701f304f265cec1ab",
+        "depends": [
+          "IC-L03"
+        ],
+        "checks": [
+          "check_parity.py"
+        ],
+        "references": [
+          "Dav"
+        ],
+        "review": "pending"
+      }
+    ]
+  },
+  "04-parity-barrier": {
+    "code": "PB",
+    "title": "Parity barrier",
+    "scope": "Target-dependent divisor tests on squarefree products and unrestricted pairs.",
+    "tasks": {
+      "finite": [
+        "tests/verify.py",
+        "tests/verify_product.py"
+      ]
+    },
+    "claims": [
+      {
+        "id": "PB-T01",
+        "kind": "theorem",
+        "title": "Maximal discrepancy on squarefree products",
+        "statement_sha256": "6e9ef4769972f4254190d65a60586ec78bcd2d97a405dde531c2b7e28e705194",
+        "depends": [
+          "PB-L01",
+          "PB-L02"
+        ],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-C01",
+        "kind": "corollary",
+        "title": "Minorant obstruction",
+        "statement_sha256": "4525ef32ef1ffbb6389989432f5a48b381786c341d74448025eeab3557f02ea9",
+        "depends": [
+          "PB-T01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-L01",
+        "kind": "lemma",
+        "title": "Translated grid energy",
+        "statement_sha256": "7622eb28a9a4caad2232dee76c48445f905364bb97278d470b73fe165b25927f",
+        "depends": [],
+        "checks": [
+          "verify_product.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-L02",
+        "kind": "lemma",
+        "title": "Möbius cancellation on multiples",
+        "statement_sha256": "097e53a0ca652e07d813c48ed1484ed5f45451b131e5bf48ca6bac523775cc33",
+        "depends": [],
+        "checks": [],
+        "references": [
+          "D"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "PB-T02",
+        "kind": "theorem",
+        "title": "Unrestricted Liouville comparison",
+        "statement_sha256": "214fd5ffd6628e11847660f62c8fa1849f670c8894462b9fe8104169b9e96d2a",
+        "depends": [
+          "PB-L01",
+          "PB-L02",
+          "PB-T01"
+        ],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-C02",
+        "kind": "corollary",
+        "title": "Distance from the prime-pair indicator",
+        "statement_sha256": "d56b22c1a125951ed144fbb04bc6638f91fe40728575e6441f9f5b70eda8789a",
+        "depends": [
+          "PB-T02"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-C03",
+        "kind": "corollary",
+        "title": "Prime-complement discrepancy",
+        "statement_sha256": "da8d600946d3d00b043dc69f90e33618e35c3a587d83f291b16fab8605c8cb98",
+        "depends": [
+          "PB-T01"
+        ],
+        "checks": [],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-T03",
+        "kind": "theorem",
+        "title": "Distribution for either squarefree sign",
+        "statement_sha256": "0188d335fd729aaf56a289033fe838194a0ba19d95799feddd7e9af796144df2",
+        "depends": [
+          "PB-L02"
+        ],
+        "checks": [
+          "verify.py"
+        ],
+        "references": [
+          "BDH"
+        ],
+        "review": "pending"
+      },
+      {
+        "id": "PB-P01",
+        "kind": "proposition",
+        "title": "Balanced endpoint obstruction",
+        "statement_sha256": "f40d036e19755662df9247e48e1aa04b1e6f0953e1133f94d03614e5bc5d935b",
+        "depends": [],
+        "checks": [
+          "verify_product.py"
+        ],
+        "references": [],
+        "review": "pending"
+      },
+      {
+        "id": "PB-T04",
+        "kind": "theorem",
+        "title": "Sharp criterion for square boxes",
+        "statement_sha256": "6bafe24bf65822db8f8014638f998fbcefc575c183392c0d27a38c231b3dd150",
+        "depends": [
+          "PB-T01",
+          "PB-T02",
+          "PB-L01",
+          "PB-L02"
+        ],
+        "checks": [
+          "verify_product.py"
+        ],
+        "references": [],
+        "review": "pending"
+      }
+    ]
+  }
+}

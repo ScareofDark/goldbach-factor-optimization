@@ -1,50 +1,52 @@
-# Studies on the binary Goldbach problem
+# Goldbach Research
 
-**Authors**  ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae
+Four AI-assisted working papers in analytic number theory and optimization. **The binary Goldbach conjecture remains open in this project.** All manuscripts await independent mathematical review.
 
-These four working papers received substantial assistance from OpenAI Codex. They have not undergone independent peer review. None proves the binary Goldbach conjecture.
+[Claim register](references/README.md) · [Research log · 2026-12-13](research/2026-12-13.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Review protocol](reviews/README.md)
 
-## 2026-12-13 · Research update / 研究进展
+## Research tracks
 
-[中文研究记录与复核清单](docs/research/2026-12-13.md) · [Reproduction guide](#reproducing-the-calculations)
+| Working paper | Question | Evidence |
+|---|---|---|
+| [Factor pattern optimization](papers/01-factor-optimization/README.md) · [PDF](papers/01-factor-optimization/paper.pdf) | How does refinement change the factor-pattern LP? | [Rational certificates and numerical checks](papers/01-factor-optimization/PROOF_STATUS.md) |
+| [Goldbach variance](papers/02-goldbach-variance/README.md) · [PDF](papers/02-goldbach-variance/paper.pdf) | When are most admissible residue cells represented? | [Moment and local-factor tests](papers/02-goldbach-variance/PROOF_STATUS.md) |
+| [Individual coefficients](papers/03-individual-coefficients/README.md) · [PDF](papers/03-individual-coefficients/paper.pdf) | What controls the mean-square error for $N=p+kq$? | [Finite inversion and divisor tests](papers/03-individual-coefficients/PROOF_STATUS.md) |
+| [Parity barrier](papers/04-parity-barrier/README.md) · [PDF](papers/04-parity-barrier/paper.pdf) | Which divisor tests fail to separate prime pairs? | [Grid and endpoint tests](papers/04-parity-barrier/PROOF_STATUS.md) |
 
-今天公开了 **4 篇工作稿，共 46 页**。结合逐系数估计和筛法奇偶性障碍的研究，我们整理了一份待复核的新推导。对几乎所有目标，哥德巴赫素数分布水平的候选范围由 $\theta<1/6$ 扩至 $\theta<5/24$，这条路线不依赖 GRH。
+The factor-pattern draft gives $0.1278686<C_\infty<0.196025$ for a continuous model. These constants give no positive lower bound for the actual count of prime pairs.
 
-**强哥德巴赫猜想仍未证明。** 提高分布指数意味着可以研究更大的模数。即使候选推导成立，它仍允许例外偶数，无法换算成证明进度百分比。
+### 12.13 · 研究进展
 
-The four papers below are public. A separate draft under review proposes extending [Akeno’s distribution estimate](https://arxiv.org/abs/2606.29559v2) from exponents below 1/6 to exponents below 5/24 without GRH. This concerns the range of moduli for almost all targets. The draft remains unpublished and the proposed improvement has not been independently verified.
+四篇工作稿共 46 页。另有一份未公开草稿，尝试把 [Akeno 的分布估计](https://arxiv.org/abs/2606.29559v2) 从 $\theta<1/6$ 扩展到 $\theta<5/24$。该推导仍待独立复核。这个指数衡量几乎所有目标下能研究的模数范围，仍允许例外偶数，无法换算为证明完成度。[阅读完整记录](research/2026-12-13.md)
 
-## Working papers
+## Reproduce the work
 
-| Paper | Files |
-| --- | --- |
-| Individual coefficients in the binary prime equation N=p+kq | [PDF](individual-coefficients/paper.pdf) · [LaTeX](individual-coefficients/main.tex) |
-| A variance formula for binary Goldbach representations in residue classes and with variable coefficients | [PDF](goldbach-variance/paper.pdf) · [LaTeX](goldbach-variance/main.tex) |
-| A mean-square parity barrier for target-dependent divisor weights on Goldbach pairs | [PDF](parity-barrier/paper.pdf) · [LaTeX](parity-barrier/main.tex) |
-| Refining linear programs for factor patterns in the binary Goldbach problem | [PDF](paper.pdf) · [LaTeX](main.tex) |
+Use Python 3.12–3.14, uv and pdfLaTeX. The project pins its Python dependencies in [uv.lock](uv.lock). The TeX distribution can affect PDF bytes. Run from the repository root.
 
-To build any paper, run `pdflatex -no-shell-escape main.tex` twice in its directory. The factor-pattern paper and its verification scripts remain in the repository root.
+    make setup
+    make check
 
-## Factor-pattern bounds
+On Windows or without Make, run the equivalent commands directly.
 
-For the continuous optimization problem in the fourth paper, **0.1278686 < C∞ < 0.196025**. These bounds apply to a factor-pattern model. They do not establish a positive lower bound for Goldbach representations.
+    uv sync --locked
+    uv run --frozen python scripts/run.py check
 
-## Reproducing the calculations
+For a single paper use `make verify PAPER=01-factor-optimization` or `uv run --frozen python scripts/run.py check --paper 04-parity-barrier`. The integrity check always covers the repository.
 
-Run from the repository root with Python 3.10 or later. The first three checks use only the standard library. Install NumPy for the other two. The tested versions were Python 3.13.14 and NumPy 2.5.2.
+| Command | What it establishes |
+|---|---|
+| `make build` | Three pdfLaTeX passes per paper. Output stays under build/build/ and the published PDFs remain untouched. |
+| `make verify` | Exact rational certificate checks followed by separate finite examples. See the [calculation guide](papers/01-factor-optimization/CALCULATIONS.md). |
+| `make audit` | Numerical quadrature and comparisons for the factor model. |
+| `make integrity` | Registered statements, references, evidence paths, local links and dependency consistency. |
+| `make report` or `make check` | Run all checks afresh and write build/report.md with per-task logs. |
 
-    python -B certificate.py
-    python -B bounds.py
-    python -B dual.py
-    python -B compare.py
-    python -B audit.py
+Four independent [GitHub Actions jobs](.github/workflows/reproduce.yml) upload evidence. A successful job establishes only its stated scope. No formal verification or human acceptance follows from CI. For example, `make impact ID=IC-T01` lists the registered claims to revisit if the transfer theorem changes.
 
-certificate.py constructs the 13 words, 91 rows and 23 columns and checks the proposed basis with fractions. Display numbers use rounded input masses. bounds.py checks the scalar tails, one-cut interval, upper bound calculation and stability margins. Both bounds.py and compare.py run the base certificate on import.
+## Citation and licenses
 
-compare.py uses 0 in a grid list to encode the single cut 1/3. Other integers are thousandths. It prints word counts and approximate displays of certified lower and upper endpoints. A floating simplex generates candidates. Rational checks certify an error below 1e-7 from each target in the paper. The integration checks are specific to these grids and may reject other grids. The numerical marginal and quadrature checks are diagnostics.
+**Authors** · ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae
 
-audit.py imports none of the other scripts. It integrates all ordered cells using a radial parametrization of triangles and solves the stated basis numerically. It also tests the centered identity on a basis of symmetric forms with integer entries. The numerical comparison is not an interval proof.
+For a paper, cite its title, the six authors and a permanent link to its revision. [CITATION.cff](CITATION.cff) describes the reproduction software. The [previous revision](https://github.com/ScareofDark/goldbach-factor-optimization/tree/d4fdb08f2924528cc0c76e0ef1141e6bb4d9c5ad) preserves the earlier file layout.
 
-dual.py reads dual.txt, whose columns are three sorted interval indices and an integer coefficient scaled by 10^7. Missing entries are zero. It verifies the continuous upper bound without a solver. The certified mass is 179329411/400000000. The optional NumPy script search.py regenerates candidate coefficients in the current directory. Run it in a separate directory to preserve the supplied witness. Floating pivot choices may differ across installations. To check a new candidate, copy dual.py beside it and run that copy.
-
-Expected results include an inverse norm of 13/2, a four-cut value near 0.127380149888345 and a seven-cut value near 0.12786878. A failed check raises an exception. The scripts do not establish analytic convergence, number-theoretic error estimates or novelty.
+Software uses [MIT](LICENSES/MIT.txt). Public papers use [CC BY 4.0](LICENSES/CC-BY-4.0.txt). See [license scope](LICENSE) and [contribution guidelines](CONTRIBUTING.md). OpenAI Codex assisted substantially with arguments, code, checks and drafting.

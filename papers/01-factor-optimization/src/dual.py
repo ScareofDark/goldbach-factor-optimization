@@ -8,7 +8,7 @@ def check(b):
 
 N=120
 weights={}
-for line in Path(__file__).with_name('dual.txt').read_text().splitlines():
+for line in (Path(__file__).resolve().parents[1] / 'certificates' / 'dual.txt').read_text().splitlines():
     i,j,k,w=map(int,line.split())
     check(0<=i<=j<=k<N//2 and i+j+k in (N-1,N-2) and w>0)
     a,b,c=F(i+1,N),F(j+1,N),F(k+1,N)
