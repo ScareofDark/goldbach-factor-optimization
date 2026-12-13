@@ -1,0 +1,562 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\setlength{\emergencystretch}{1.5em}
+\title{A variance formula for binary Goldbach representations\\in residue classes and with variable coefficients}
+\author{ScareofDark \quad Shenlin \quad uouoi\\[4pt]Kun \quad CZillion \quad Folium Perillae}
+\hypersetup{pdfauthor={ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae},pdftitle={A variance formula for binary Goldbach representations in residue classes and with variable coefficients}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study ordered prime pairs in $(X,2X]$ with given sum and given
+residue of the first prime modulo $q$. For $X/(\log X)^B\le Q\le X/2$,
+the total squared error from the local density prediction, summed
+over all sums, residues and $Q\le q<2Q$, is asymptotic to
+$QX^2(\log X)^2$. The main term comes from identical prime pairs.
+Our upper bound for smaller $Q$ implies that for $Q=o(X/(\log X)^2)$
+almost all admissible triples of modulus, even target and residue
+in the interior have a representation. Both prime residues are averaged.
+Over the full target interval the condition is necessary as well.
+At the critical scale we compute the first two factorial moments
+of the unweighted count and show that the fraction represented
+stays bounded away from both zero and one.
+A parallel result for $ap+bp'=N$ with coprime coefficients in
+dyadic boxes gives the same threshold for the product of the
+two box scales.
+The proof counts the same quadruples by their sum and difference
+and uses classical mean square estimates for prime correlations.
+\end{abstract}
+
+\section{The counting problem}
+Let $X\ge 4$ and $1\le Q\le X/2$ be integers, $L=\log X$,
+$I=(X,2X]$, and $q\sim Q$ mean $Q\le q<2Q$. Letters $p,p'$ and
+$\ell$ used as primes denote positive rational primes. Set
+\[
+ R_q(N,a)=\sum_{\substack{p,p'\in I\\p+p'=N\\p\equiv a\bmod q}}\log p\log p',
+ \qquad R(N)=\sum_{a\bmod q}R_q(N,a).
+\]
+All primes here exceed $q$. Thus for even $N$ the relevant set and its size are
+\[
+ \mathcal A_q(N)=\{a\bmod q:(a(N-a),q)=1\},\qquad
+ A_q(N)=q\prod_{\ell\mid q}\left(1-\frac{2-\ind_{\ell\mid N}}{\ell}\right)>0.
+\]
+Put $T(N)=(X-|N-3X|)_+$, $U(h)=(X-|h|)_+$ and for $n\ne 0$ write
+\[
+ s_\ell(n)=\frac{1-(2-\ind_{\ell\mid n})/\ell}{(1-1/\ell)^2},
+ \qquad \Sg(n)=\prod_\ell s_\ell(n).
+\]
+The series vanishes at odd $n$ and is bounded below by an absolute
+positive constant at even $n$. The predicted total weight is
+$M(N)=T(N)\Sg(N)$. We split it equally among admissible residues.
+Define
+\[
+ V(q)=\sum_{\substack{2X<N\le4X\\2\mid N}}
+ \sum_{a\in\mathcal A_q(N)}
+ \left|R_q(N,a)-\frac{M(N)}{A_q(N)}\right|^2,\qquad
+ D_X=\left(\sum_{p\in I}(\log p)^2\right)^2\sim X^2L^2 .
+\]
+Here and below endpoints of the continuous triangles may differ from
+the discrete counts by one. The error estimates include this difference.
+
+\begin{theorem}\label{main}
+For every fixed $B>0$, uniformly for $X/L^B\le Q\le X/2$,
+\[
+ \sum_{q\sim Q}|V(q)-D_X|=o_B(Q X^2L^2).
+\]
+For every fixed $A>0$ and all $1\le Q\le X/2$,
+\[
+ \sum_{q\sim Q} V(q)\ll_A QX^2L^2+X^3L^{-A}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{bulk}
+Fix $0<\epsilon<1$. Give equal weight to triples
+$(q,N,a)$ with $q\sim Q$, even $N$ with $|N-3X|\le(1-\epsilon)X$, and $a\in\mathcal A_q(N)$.
+The mean of
+\[
+ \left|\frac{R_q(N,a)}{M(N)/A_q(N)}-1\right|^2
+\]
+is $\ll_{\epsilon,A} QL^2/X+L^{-A}$. In particular if $Q=o(X/L^2)$,
+the proportion with no representation tends to zero. In this same range, on all but
+a vanishing fraction the unweighted count is
+$(1+o(1))M(N)/(A_q(N)L^2)$.
+If $Q/(X/L^2)\to\infty$, the proportion represented tends to zero.
+\end{corollary}
+\begin{proof}
+There are $\asymp_\epsilon XQ^2$ triples. To see the lower bound,
+the mean of the nonnegative quantity
+$\sum_{\ell\mid q}1/\ell$ over the block is bounded by an absolute
+constant by counting multiples. On at least half the moduli this
+sum is bounded by twice a fixed such bound. Then $A_q(N)\gg q$
+for every even $N$, by treating 2 separately and using
+$-\log(1-2/\ell)\ll 1/\ell$ for odd primes.
+On all triples $M(N)/A_q(N)\gg_\epsilon X/Q$.
+Apply Theorem~\ref{main}, then Chebyshev's inequality and
+$\log p=L+O(1)$. In the opposite range each modulus has at most
+$O(X^2/L^2)$ ordered prime pairs by the prime number theorem.
+\end{proof}
+
+\paragraph{Quantifiers and comparison.}
+The second residue is $N-a\bmod q$. Thus the corollary averages
+over both residues. In particular it gives no guarantee for a
+prescribed first residue or a prescribed target. Salmensuu
+\cite{Sal} obtains results allowing a prescribed first residue for
+almost all moduli in a smaller range. We make no claim of improving
+that quantifier. At $Q\asymp X/L^2$ the variance alone does not give
+a limiting law for the number of representations.
+
+\section{Two classical correlation estimates}
+Let $f(n)=(\log n)\ind_{n\in I,\ n\ {\rm prime}}$ on the positive
+integers, extended by zero elsewhere, and set
+$C(h)=\sum_n f(n)f(n+h)$.
+\begin{lemma}\label{circle}
+For every $A>0$,
+\[
+ \sum_{2X<N\le4X}|R(N)-M(N)|^2+
+ \sum_{0<|h|\le X}|C(h)-U(h)\Sg(h)|^2\ll_A X^3 L^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+We give details to specify the uniformity used later.
+Write $\ee(t)=\exp(2\pi it)$, $F(\alpha)=\sum_n f(n)\ee(n\alpha)$
+on $\T=\mathbb R/\mathbb Z$, and
+$J(\beta)=\int_X^{2X}\ee(t\beta)\,dt$.
+The two sequences are the coefficients of $F^2$ and $|F|^2$.
+Use disjoint arcs $|\alpha-b/r|\le P/X$ around reduced fractions
+with $r\le P=L^K$, $K$ a sufficiently large fixed integer.
+On the complement Dirichlet approximation gives a reduced $b/r$
+with $P<r\le X/P$ and $|\alpha-b/r|\le r^{-2}$
+(using $\lfloor X/P\rfloor$ and the bound $1/(r(\lfloor X/P\rfloor+1))$).
+The Vinogradov--Vaughan estimate \cite{V} gives
+\[
+ |F(\alpha)|\ll (Xr^{-1/2}+X^{4/5}+\sqrt{Xr})L^5 .
+\]
+Removing higher prime powers costs $O(\sqrt X L^2)$.
+Since $\int_\T|F|^2\ll XL$, the minor arcs contribute
+$\ll_A X^3L^{-A}$ to the fourth moment for sufficiently large $K$.
+
+On a major arc Siegel--Walfisz and partial summation give
+$F(b/r+\beta)=\mu(r)J(\beta)/\varphi(r)+O_{K,H}(XL^{-H})$
+for arbitrary fixed $H$. Indeed the reduced-class main terms sum
+to the Ramanujan sum $\mu(r)$ and partial summation costs $O(1+P)$.
+The total arc length is $O(P^3/X)$, so the integrated squared error
+in replacing either product is acceptable on taking $H$ sufficiently
+large after $K$. By Parseval it remains to evaluate the coefficients
+of the two approximations.
+For $n=N$ or $h$ the common arithmetic factor is
+\[
+ \sum_{r\le P}\frac{\mu^2(r)c_r(n)}{\varphi(r)^2},\qquad
+ c_r(n)=\sum_{b\bmod r}^{*}\ee(bn/r).
+\]
+The integrals of $J^2$ and $|J|^2$ against $\ee(-n\beta)$ on the real
+line yield respectively $T(N)$ and $U(h)$ by Fourier inversion.
+Truncating at $P/X$ costs $O(X/P)$ by $|J(\beta)|\ll\min(X,1/|\beta|)$.
+
+For $n\ne0$ the full arithmetic factor is $\Sg(n)$ by Euler products.
+Indeed $c_\ell(n)=\ell\ind_{\ell\mid n}-1$. For squarefree $r$,
+$|c_r(n)|\le(r,n)$. Using $\varphi(r)^{-2}\ll r^{-7/4}$,
+the absolute tail beyond $P$ is at most
+\[
+ \ll P^{-1/4}\sum_{d\mid |n|}d\sum_{r\ge1:\ d\mid r}r^{-3/2}
+ \ll P^{-1/4}\tau(|n|).
+\]
+The full absolute sum is $O(\tau(|n|))$ by the same bound without
+the power of $P$. Now use $\sum_{n\le4X}\tau(n)^2\ll XL^3$ and
+choose $K$ large enough. This proves both estimates.
+\end{proof}
+
+
+\section{Averaging local factors}
+Write $u_\ell=\ell/(\ell-1)$ and $v_\ell=1-1/(\ell-1)^2$.
+The two values of $s_\ell$ are $u_\ell$ at zero and $v_\ell$
+elsewhere. Its mean on residues is one. Write
+\[
+ m_\ell=\frac{u_\ell^2+(\ell-1)v_\ell^2}{\ell}
+       =1+\frac{1}{(\ell-1)^3},\qquad
+ J_m=\prod_{\ell\nmid m}m_\ell,\quad B_m=m/\varphi(m).
+\]
+The following estimates will also be used for a second problem.
+For bounds write $W(t)=\log(3+t)$ and $D=\log(3+L)$.
+Throughout this section $m\le X$ and $1\le H\le X$.
+
+\begin{lemma}\label{local}
+Let $w$ have absolute value and total variation bounded by an absolute
+constant, with support in $[-5,5]$. Put
+$F_m(n)=\prod_{\ell\nmid m}s_\ell(n)$ for $n\ne0$.
+For $j=1,2$ and $c\mid m$,
+\[
+ \sum_{n\ne0} w(n/H)F_m(n)^j\ind_{(n,c)=1}
+ = H\int_{\mathbb R}w(t)\,dt\,
+       \frac{\varphi(c)}c\,J_m^{j-1}
+   +O(\tau(c)W(H)^{C_0})
+\]
+for an absolute constant $C_0$. The same rule holds if for any
+subset of primes dividing $m$ one includes a single additional
+factor $s_\ell(n)$ at each such prime, provided none divides $c$.
+\end{lemma}
+\begin{proof}
+At 2 the local factor is either absent or a constant times the
+even indicator. At odd primes write the product as a bounded
+constant times $\prod_{\ell\mid n,\ \ell>2}(1+b_\ell)$, where
+$b_\ell$ is zero or $(u_\ell/v_\ell)^i-1$ with $i=1,2$.
+Thus $0\le b_\ell\le C/\ell$. The constant comes from the convergent
+product of the nonzero baseline factors. Expand into squarefree
+divisors $d$ with coefficients $b(d)=\prod_{\ell\mid d}b_\ell$.
+Mertens' bound gives $\sum_{d\le y}b(d)\ll W(y)^{C_0}$,
+so $\sum_{d>y}b(d)/d\ll W(y)^{C_0}/y$ by dyadic summation.
+Expand coprimality by inclusion-exclusion over divisors of $c$.
+On each resulting lattice of step $r$ the weight sums to
+$(H/r)\int w+O(1)$, also when zero is excluded.
+The preceding bounds control both the rounding errors and the tail
+past $5H$. The resulting main term is the product of the local
+means by the Chinese remainder theorem. Each additional single
+factor has mean one.
+\end{proof}
+We will use $B_m\ll D$ and $\Sg(n)\ll D$ for $0<|n|\le 5X$.
+These follow by splitting prime divisors at $\log(5X)$ and using
+Mertens' bound below it. Also
+$|\mathcal A_q(N)|^{-1}\ll D^2/q$ for even $N$.
+
+\section{Variance for a common modulus}
+Expanding the square and counting pairs of representations of
+the same sum gives the exact identity
+\begin{equation}\label{energy}
+ V(q)=D_X+\sum_{\substack{0<|h|\le X\\q\mid h}} C(h)^2
+ -\sum_{N\ {\rm even}}\frac{R(N)^2}{A_q(N)}
+ +\sum_{N\ {\rm even}}\frac{(R(N)-M(N))^2}{A_q(N)} .
+\end{equation}
+Here target sums are over $2X<N\le4X$. Indeed if the two first
+primes differ by $h$, the two second primes differ by $-h$.
+The residue is the same precisely when $q\mid h$, and $h=0$ gives
+$D_X$. This argument accounts for both signs of the difference.
+
+For any $A>0$ the total error, summed in absolute value over $q\sim Q$,
+in replacing $C(h)^2$ off the diagonal by $U(h)^2\Sg(h)^2$
+is $\ll_A X^3L^{-A}$. In fact it is at most
+\[
+ \sum_{0<|h|\le X}\tau(|h|)|C(h)-U(h)\Sg(h)|
+                      (|C(h)|+|U(h)\Sg(h)|).
+\]
+Use Cauchy--Schwarz, Lemma~\ref{circle} with a larger exponent,
+$\sum_{h\le X,\ h>0}\tau(h)^2\ll XL^3$, and the trivial bound
+$O(XL^2)$ on the last factor. Likewise we may replace $R^2$ by
+$M^2$ and drop the last sum with the same total error, since
+$\sum_{q\sim Q}1/A_q(N)\ll D^2$.
+
+Put $H=X/q$. For the difference term,
+$\Sg(qk)^2=B_q^2 F_q(k)^2$. For the sum term,
+\[
+ q\,\Sg(N)^2/A_q(N)=B_q^2 F_q(N)^2\prod_{\ell\mid q}s_\ell(N)
+ \quad(N\ {\rm even}).
+\]
+The right side vanishes at odd $N$ even when $2\mid q$.
+Since $\int_{-1}^1(1-|t|)^2\,dt=2/3$, Lemma~\ref{local}
+gives the same leading term for both expressions after summation:
+\begin{align*}
+ \sum_{0<|k|\le H}U(qk)^2\Sg(qk)^2
+ &=\tfrac23 X^2 H B_q^2 J_q+O(X^2 D^2 W(H)^{C_0}),\\
+ \sum_{N\ {\rm even}}\frac{M(N)^2}{A_q(N)}
+ &=\tfrac23 X^2 H B_q^2 J_q+O(X^2 D^2 W(X)^{C_0}/q).
+\end{align*}
+Consequently for any $A>0$,
+\[
+ \sum_{q\sim Q}|V(q)-D_X|\ll_A X^3L^{-A}
+ +X^2D^2\{Q W(X/Q)^{C_0}+W(X)^{C_0}\}.
+\]
+For $Q\ge X/L^B$, take $A>B+2$ and use $W(X/Q)\ll_B D$.
+For the all-range upper bound use the asymptotic above
+$X/L^{A+C_0+5}$ and absorb the last two errors below that cutoff.
+This proves Theorem~\ref{main}.
+
+\begin{corollary}\label{iff}
+For the full range $2X<N\le4X$ of even targets, the fraction of
+admissible triples represented tends to one if and only if
+$Q=o(X/L^2)$.
+\end{corollary}
+\begin{proof}
+Sufficiency follows by excluding endpoint strips of relative width
+$\epsilon$, using Corollary~\ref{bulk}, and then taking $\epsilon$
+to zero. Conversely if $Q\ge cX/L^2$ along a subsequence, consider
+$2X<N\le(2+t)X$ for fixed small $t>0$. The argument for
+Corollary~\ref{bulk} gives $\gg tXQ^2$ triples with an absolute
+constant. Both primes must lie in $(X,(1+t)X]$, so by the prime
+number theorem at most $(1+o(1))Qt^2 X^2/L^2$ triples are represented.
+Choosing $t$ sufficiently small in terms of $c$ leaves a positive
+fraction of all triples missing.
+\end{proof}
+This converse uses the edge of the triangle and makes no such claim
+in the interior at a fixed multiple of the critical scale.
+
+
+
+\section{Two moments at the transition}
+Suppose $QL^2/X\to c$,
+where $0<c<\infty$ is fixed. Pick an admissible triple uniformly
+as in Corollary~\ref{iff}, and let $K$ denote its unweighted
+number of ordered representations. Put
+\[
+ \alpha=\prod_\ell\left(1+\frac{t_\ell-1}{\ell}\right),
+ \qquad \gamma=\prod_\ell\left(m_\ell+
+                      \frac{u_\ell^2-m_\ell}{\ell}\right),
+ \quad t_2=\tfrac12,\quad t_\ell=(1-1/\ell)^2\quad(\ell>2).
+\]
+Both products converge to strictly positive numbers.
+\begin{theorem}\label{transition}
+At this scale
+\[
+ \mathbb E K\longrightarrow \mu_c=\frac{2}{3\alpha c},
+ \qquad
+ \mathbb E[K(K-1)]\longrightarrow \nu_c=
+              \frac{4\gamma\log 2}{9\alpha c^2}.
+\]
+In particular
+\[
+ 0<\frac{\mu_c^2}{\mu_c+\nu_c}
+ \le\liminf\Pr(K>0)\le\limsup\Pr(K>0)<1 .
+\]
+\end{theorem}
+\begin{proof}
+For fixed $q$, averaging $A_q(N)/q$ over even $N$ gives
+$\prod_{\ell\mid q}t_\ell+O(\tau(q)/X)$.
+Indeed at $2\mid q$ the factor is constantly $1/2$. Expand the
+remaining factors
+$1-2/\ell+\ind_{\ell\mid N}/\ell$ and count multiples among even
+numbers, with error at most one per divisor before normalization.
+
+For any $b_\ell=1+O(1/\ell)$, the mean of
+$\prod_{\ell\mid q} b_\ell$ for $q\le y$ tends to
+$\prod_\ell(1+(b_\ell-1)/\ell)$. This follows by expanding over
+squarefree divisors and dominated convergence since
+$\prod_\ell(1+|b_\ell-1|/\ell)<\infty$.
+Apply this fact and partial summation with $b_\ell=t_\ell$ and
+then with $b_\ell=u_\ell^2/m_\ell$. It follows that the number of
+triples is asymptotic to $\tfrac32\alpha XQ^2$ and that
+$\sum_{q\sim Q} B_q^2 J_q/q\to\gamma\log 2$.
+
+The sum of $K$ over all triples is exactly $Q$ times the square
+of the number of primes in $I$. For the second factorial moment
+remove $h=0$ in the energy calculation. Each remaining ordered
+pair of distinct representations has weight $L^4(1+O(1/L))$.
+By the difference estimate in Section 4, its total weighted count
+over all triples is
+\[
+ \tfrac23 X^3\sum_{q\sim Q}B_q^2J_q/q+
+ O_A(X^3L^{-A}+X^2QD^2W(X/Q)^{C_0})
+ =(\tfrac23\gamma\log 2+o(1))X^3 .
+\]
+Divide by $L^4$ and by the number of triples. The lower bound
+on the probability follows by Cauchy--Schwarz, and the strict
+upper bound by the strip argument of Corollary~\ref{iff}.
+\end{proof}
+For example, at $c=1$ the estimates imply
+\[
+ .35<\liminf\Pr(K>0)\le\limsup\Pr(K>0)<.904 .
+\]
+Indeed the two outer strips each of width $tX$, $0<t<1$, together
+contain a proportion $t+o(1)$ of the triples by the same divisor
+expansion for $A_q$. Together they contain at most a proportion
+$2t^2\mu_1+o(1)$ of all triples as represented triples by counting
+prime pairs in the two end intervals. Take $t=1/(4\mu_1)$.
+The resulting upper bound is $1-3\alpha/16$. The lower bound
+simplifies to $1/(\alpha(3/2+\gamma\log 2))$.
+For transparency, the rational calculations in \texttt{moments.py}
+give $.513<\alpha<.515$ and $\gamma<5.74$.
+For primes $p>2000$, the factor of $\alpha$ is between $1-2/p^2$
+and one, and that of $\gamma$ is between one and $1+4/p^2$.
+Thus the tails are bounded below by $1-2/2000$ for $\alpha$
+and above by $(1-4/2000)^{-1}$ for $\gamma$, by summing over
+all integers beyond 2000. Use $\log 2<.694$.
+
+These two moments do not establish a Poisson law or the existence
+of a limiting representation probability.
+
+\section{A second application to two variable coefficients}
+Here the primes need not belong to the same interval. Take positive
+integers $A,B$ with $4AB\le X$ and $\max(A,B)\le X^{1-\eta}$ for
+fixed $0<\eta<1$. Let $\mathcal B$ consist of coprime pairs $a\sim A$,
+$b\sim B$. Put $m=ab$, $Y=X/a$, $Z=X/b$, $H=X/m$ for each pair.
+In particular $Y>b$, $Z>a$. We take $X$ sufficiently large that
+$Y,Z\ge X^\eta/2>4$, so both primes are odd. Write
+\[
+ R_{a,b}(N)=\sum_{\substack{ap+bp'=N\\ap,bp'\in I}}\log p\log p',
+ \qquad
+ M_{a,b}(N)=\frac{T(N)}m B_m \ind_{(N,m)=1} F_m(N).
+\]
+At a prime dividing $m$ one variable is forced to be nonzero,
+giving the factor $\ell/(\ell-1)$ on allowed targets.
+Admissibility means $(N,m)=1$ and $N\equiv a+b\bmod 2$.
+Define
+\[
+ V_{a,b}=\sum_{2X<N\le4X}(R_{a,b}(N)-M_{a,b}(N))^2,\qquad
+ D_{a,b}=C_Y(0)C_Z(0)
+\]
+where $C_y$ denotes the difference correlation of Lemma~\ref{circle}
+with $(y,2y]$ in place of $I$. This lemma holds unchanged for real
+$y\ge 4$, since all the cutoffs in its proof may be real.
+By the prime number theorem $D_{a,b}\sim YZ\log Y\log Z$ uniformly.
+
+\begin{theorem}\label{scaled}
+For fixed $K>0$, if $AB\ge X/L^K$, then
+\[
+ \sum_{(a,b)\in\mathcal B}|V_{a,b}-D_{a,b}|=o_{\eta,K}(X^2L^2).
+\]
+Throughout the indicated coefficient range, for every $J>0$,
+\[
+ \sum_{(a,b)\in\mathcal B}V_{a,b}
+ \ll_{\eta,J} X^2L^2+\frac{X^3}{AB}L^{-J}.
+\]
+\end{theorem}
+\begin{proof}
+All estimates below with an arbitrary logarithmic saving may depend
+on $\eta$. Equality of two weighted sums forces the prime differences
+to be $bk,-ak$ for an integer $k$. Hence
+\[
+ \sum_N R_{a,b}(N)^2=D_{a,b}+
+       \sum_{0<|k|\le H} C_Y(bk)C_Z(ak).
+\]
+Replace the correlations by $(Y-|bk|)\Sg(bk)$ and
+$(Z-|ak|)\Sg(ak)$, respectively. The sum of absolute errors
+over the box is $O_{\eta,J}(X^3 L^{-J}/(AB))$.
+Indeed for fixed $a$ the first replacement costs at most
+\[
+ \frac{X L^2}B\sum_{0<|h|\le Y}\tau(|h|)
+   |C_Y(h)-(Y-|h|)\Sg(h)|
+ \ll_{\eta,J}\frac{X}{B}Y^2 L^{-J}
+\]
+up to an absolute constant on the left, by Lemma~\ref{circle} and
+$\log Y\gg_\eta L$. Sum over $a$ and exchange roles for the other
+replacement. Now
+$\Sg(bk)\Sg(ak)=B_m F_m(k)^2\prod_{\ell\mid m}s_\ell(k)$.
+By Lemma~\ref{local}, the substituted sum equals
+\begin{equation}\label{scalelead}
+ \mathcal L_{a,b}+O(YZ D W(H)^{C_0}),\qquad
+ \mathcal L_{a,b}=\tfrac23 YZ H B_m J_m .
+\end{equation}
+The same lemma with $c=m$ gives
+\[
+ \sum_N M_{a,b}(N)^2
+ =\mathcal L_{a,b}+O(H^2D^2\tau(m)W(X)^{C_0}).
+\]
+Since $YZ=XH$, this last error is $O_J(YZH L^{-J})$ for every $J$.
+
+It remains to estimate the mixed term. Every represented $N$
+is coprime to $m$ since $p>b,p'>a$. We claim
+\begin{equation}\label{cross}
+ \sum_N R_{a,b}(N)M_{a,b}(N)
+ =\mathcal L_{a,b}+O_{\eta,J}(YZH L^{-J}).
+\end{equation}
+For this, expand the absolutely convergent product
+\[
+ F_m(n)=\sum_{(r,m)=1}\frac{\mu^2(r)c_r(n)}{\varphi(r)^2}.
+\]
+Truncate at $P=L^s$. The omitted terms cost
+$\ll H D P^{-1/4}\sum_N R_{a,b}(N)\tau(N)$ by the tail estimate
+in Lemma~\ref{circle}. For each $N$, the possible $p$ form a subset
+of one residue class modulo $b$ in an interval of length $Y$,
+so $R_{a,b}(N)\ll H L^2$. Thus the cost is
+$\ll YZH D L^3 P^{-1/4}$, acceptable for sufficiently large $s$.
+
+For $r\le P$ coprime to $m$, Siegel--Walfisz in the two prime
+variables gives, with $w_1(t)=(1-|t-3|)_+$,
+\begin{align*}
+ &\sum_{p\in(Y,2Y]}\sum_{p'\in(Z,2Z]}
+    \log p\log p'\, w_1(p/Y+p'/Z)c_r(ap+bp')\\
+ &\qquad=\tfrac23 YZ\,
+   \frac1{\varphi(r)^2}\sum_{u,v\bmod r}^{*}c_r(au+bv)
+   +O_{\eta,s,F}(YZ L^{-F})
+\end{align*}
+for arbitrary $F$. Indeed fix residues and integrate first in one
+variable, then the other. The slices and their integrals have bounded
+variation uniformly. The double integral on $[1,2]^2$ is $2/3$.
+At most $P^2$ residue pairs and the bound $|c_r|\le P$ are absorbed
+by increasing the initial Siegel--Walfisz saving.
+Expanding $c_r$ into primitive frequencies gives
+$\sum_{u,v}^{*}c_r(au+bv)=\varphi(r)\mu(r)^2$. Consequently the
+arithmetic factor after summing over $r$ is
+\[
+ \sum_{\substack{r\le P\\(r,m)=1}}\frac{\mu^2(r)}{\varphi(r)^3}
+ = J_m+O(P^{-1}).
+\]
+Multiplication by $HB_m$ proves \eqref{cross}.
+Combining the three terms cancels $\mathcal L_{a,b}$ exactly.
+The error from \eqref{scalelead} sums to
+$O(X^2D W(X/(AB))^{C_0})$ since $\sum_{a,b}YZ\ll X^2$ on the box.
+The same split into large and small products as for Theorem~\ref{main}
+proves both claims.
+\end{proof}
+
+\begin{corollary}\label{weighted}
+Among equally weighted admissible triples $(a,b,N)$ with
+$(a,b)\in\mathcal B$ and $2X<N\le4X$, the fraction with a prime
+representation $ap+bp'=N$, $ap,bp'\in I$, tends to one if and only
+if $AB=o(X/L^2)$. For $AB L^2/X\to\infty$ the fraction tends to zero.
+\end{corollary}
+\begin{proof}
+The number of admissible triples is $\asymp XAB$. Here are details
+for the lower bound. A positive fraction of pairs are coprime,
+uniformly over dyadic boxes. If $A\le B$ and $A$ grows, counting
+common divisors by M\"obius inversion gives $AB/\zeta(2)+
+O(B\log(2A))$. For bounded $A$ count integers coprime to $a$ in
+the second interval, or use consecutive integers if $A=B>1$.
+In any finite box with $A<B$ one can also take $a=A$ and choose
+$b\equiv1\bmod A$ in $[B,2B)$. The case $A=B=1$ is immediate.
+The average of $\sum_{\ell\mid ab}1/\ell$ over the full box is
+bounded. Taking the Markov threshold larger than twice this bound divided
+by the coprime proportion, a positive fraction of all pairs are
+coprime with
+$B_m=O(1)$. Inclusion-exclusion then gives $\gg t X$ admissible
+targets in each fixed subinterval of length $tX$ of the target
+range for large $X$, with absolute implied constant and error
+$O(\tau(2m))$. For odd $m$ impose even parity separately.
+
+On admissible targets with $|N-3X|\le (1-\epsilon)X$ we have
+$M_{a,b}(N)\gg_\epsilon X/(AB)$ by the convergent product of
+the odd-prime lower bounds. Theorem~\ref{scaled} gives a missing
+fraction relative to all triples of
+$O_{\eta,\epsilon,J}(AB L^2/X+L^{-J})$ there. Let $\epsilon$ tend
+to zero after $X\to\infty$. Conversely in the lower strip of width
+$tX$ both scaled primes are in $(X,(1+t)X]$, so the number of
+represented triples is $O_\eta(t^2X^2/L^2)$ by the prime number
+theorem for fixed $t$. Compare with $\gg tXAB$ as before.
+The same upper bound with $t=1$ proves the last assertion.
+\end{proof}
+
+
+\section{Scope and verification}
+The two problems use the same correlation estimate, but equality
+of two weighted sums imposes two different steps $a,b$ on the
+prime differences. In particular Theorem~\ref{scaled} does not
+follow by taking a residue class in Theorem~\ref{main}.
+The conclusions are averaged. Neither theorem rules out a sparse
+set of even integers with no Goldbach partition. At $q=1$ our
+input already includes the classical almost-all result.
+No claim of priority or independent verification is made.
+This working paper was developed with substantial assistance from
+OpenAI Codex.
+
+The accompanying \texttt{verify.py} and \texttt{moments.py} test identities using integer
+weights and exact rationals. They compare the energy with the signed
+difference expansion in both settings, check admissibility, and
+compare local averages with the factors in the text. They also
+report an illustrative numerical ratio for logarithmic weights.
+The finite tests do not establish the limiting estimates.
+
+\begin{thebibliography}{9}
+\bibitem{Sal} J. Salmensuu, The Goldbach conjecture with summands in
+arithmetic progressions, Quart. J. Math. 73 (2022), no. 4.
+\href{https://arxiv.org/abs/2106.00778}{arXiv:2106.00778}, Theorem 1.1.
+\bibitem{V} H. Davenport, Multiplicative Number Theory, third edition,
+revised by H. L. Montgomery, Springer, 2000, Chapters 22 and 25.
+See also P. Zorin-Kranich, \href{https://arxiv.org/pdf/1403.4085}{arXiv:1403.4085},
+Theorems 5.3 and 5.4 for both estimates in the form used here.
+\end{thebibliography}
+\end{document}

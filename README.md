@@ -1,12 +1,21 @@
-# Refining linear programs for factor patterns in the binary Goldbach problem
+# Studies on the binary Goldbach problem
 
-[Read the paper (PDF)](paper.pdf) · [LaTeX source](main.tex)
+**Authors**  ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae
 
-Research draft by **ScareofDark**, **Shenlin**, **uouoi**, and **Kun**. For the continuous optimization problem defined in the paper, the bounds are **0.1278686 < C∞ < 0.196025**. These bounds apply to a factor-pattern model. They do not establish a positive lower bound for Goldbach representations.
+These four working papers received substantial assistance from OpenAI Codex. They have not undergone independent peer review. None proves the binary Goldbach conjecture.
 
-The manuscript discloses substantial assistance from OpenAI Codex in developing the argument, searching for coefficients, writing code and drafting the paper. It has not undergone independent peer review.
+| Paper | Files |
+| --- | --- |
+| Individual coefficients in the binary prime equation N=p+kq | [PDF](individual-coefficients/paper.pdf) · [LaTeX](individual-coefficients/main.tex) |
+| A variance formula for binary Goldbach representations in residue classes and with variable coefficients | [PDF](goldbach-variance/paper.pdf) · [LaTeX](goldbach-variance/main.tex) |
+| A mean-square parity barrier for target-dependent divisor weights on Goldbach pairs | [PDF](parity-barrier/paper.pdf) · [LaTeX](parity-barrier/main.tex) |
+| Refining linear programs for factor patterns in the binary Goldbach problem | [PDF](paper.pdf) · [LaTeX](main.tex) |
 
-To build the paper, run `pdflatex -no-shell-escape main.tex` twice.
+To build any paper, run `pdflatex -no-shell-escape main.tex` twice in its directory. The factor-pattern paper and its verification scripts remain in the repository root.
+
+## Factor-pattern bounds
+
+For the continuous optimization problem in the fourth paper, **0.1278686 < C∞ < 0.196025**. These bounds apply to a factor-pattern model. They do not establish a positive lower bound for Goldbach representations.
 
 ## Reproducing the calculations
 

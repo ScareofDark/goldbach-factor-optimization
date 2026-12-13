@@ -1,0 +1,905 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\SSg}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{3em}
+\title{Individual coefficients in the binary prime equation\\ $N=p+kq$}
+\author{ScareofDark \quad Shenlin \quad uouoi\\[4pt]Kun \quad CZillion \quad Folium Perillae}
+\hypersetup{pdfauthor={ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae},pdftitle={Individual coefficients in the binary prime equation N=p+kq}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $L=\log(2X)$ and fix $0<\epsilon<1$. For a given
+coefficient $k\le X\exp(-L^\epsilon)$ we relate a maximal
+mean-square Goldbach estimate at the scale $X/k$ to prime variance
+bounds for the moduli $kr$, with $r$ squarefree and at most a power
+of $\log X$. With arbitrary logarithmic savings the implication goes
+both ways, even when the first prime has arbitrary bounded weights.
+A nonnegative weighted example shows why nonsquarefree multipliers
+are excluded. For prime coefficients in $[K,2K)$ we obtain the estimate
+outside $O((1+K^2/X)(\log X)^C)$ exceptions. We also give a
+version for coefficients with no small prime factors. Independently,
+a square-root divisor identity on negative M\"obius complements
+gives an aggregate estimate using Davenport's bound and the
+Barban--Davenport--Halberstam theorem. For every individual $k$ the same prime count can also be
+replaced in maximal mean square by a signed count supported
+on squarefree composite complements. All these assertions retain
+an average over the additive target.
+\end{abstract}
+
+\section{A fixed coefficient and its local obstructions}
+Let $X$ be a large integer, $Y=2X$, $L=\log Y$ and $0<\epsilon<1$ fixed.
+Put $K_*=X\exp(-L^\epsilon)$. This exceeds $X^{1-\delta}$ eventually
+for every fixed $\delta>0$. Let $1\le k\le K_*$ be an integer, possibly varying with
+$X$. Letters $p,q,\ell$ denote primes. For $X<N\le Y$ put
+\[
+ R_k(N,z)=\sum_{\substack{p+kq=N\\p\le z}}\log p\log q,\qquad
+ \SSg_k(N)=\frac{\ind_{(N,k)=1}}{k}
+ \prod_{\ell\mid Nk}(1-1/\ell)^{-1}
+ \prod_{\ell\nmid Nk}(1-(\ell-1)^{-2}).
+\]
+Call $N$ admissible for $k$ when $(N,k)=1$ and $2\mid Nk$.
+On this set $\SSg_k(N)\gg1/k$ by the convergent odd-prime
+product. Elsewhere it is zero. Our two normalized errors are
+\begin{align*}
+ \GG(k)&=\frac{k}{X^{3/2}}
+  \left(\sum_{X<N\le Y}\sup_{0\le z\le N}
+      |R_k(N,z)-z\SSg_k(N)|^2\right)^{1/2},\\
+ \VV(m)&=\frac{\sqrt m}{X}
+    \left(\sum_{a\bmod m}^{*}\sup_{0\le z\le Y}
+     \left|\theta(z;m,a)-\frac{z}{\varphi(m)}\right|^2\right)^{1/2}.
+\end{align*}
+Here $\theta$ counts primes up to $z$ in the specified class with
+weight $\log p$ and a star restricts to reduced classes.
+In $\GG$ the cutoff can vary with $N$. In $\VV$ it can vary with the
+reduced class. In both cases the supremum precedes the summation.
+
+For a weight $\omega$ on primes with $|\omega|\le2$, multiply
+$\log p$ by $\omega(p)$ in $R_k$ and $\theta$, keeping the same
+main terms. Denote the two errors by $\GG_\omega,\VV_\omega$.
+The weight may depend on $X,k$ but is held fixed over $N,z,r$.
+The second prime always retains its usual weight.
+
+\begin{theorem}[Transfer in both directions]\label{equiv}
+Uniformly for any family of coefficients in the indicated range,
+the following two properties are equivalent:
+\begin{enumerate}
+\item For every $A>0$, $\GG(k)\ll_{\epsilon,A} L^{-A}$.
+\item For every $A,B>0$,
+$\max_{r\le L^B,\ \mu^2(r)=1}\VV(kr)\ll_{\epsilon,A,B} L^{-A}$.
+\end{enumerate}
+The same equivalence holds for $\GG_\omega,\VV_\omega$.
+The implied constants may depend on the family. More precisely,
+given $A>0$ there is $C>0$ such that
+\begin{equation}\label{forward}
+ \GG(k)\ll_{\epsilon,A}
+ L^{-A}+L^C\max_{r\le L^C,\ \mu^2(r)=1}\VV(kr).
+\end{equation}
+Given $A,B>0$ there is $C'>0$ such that
+\begin{equation}\label{back}
+ \max_{r\le L^B,\ \mu^2(r)=1}\VV(kr)
+ \ll_{\epsilon,A,B} L^{-A}+L^{C'}\GG(k).
+\end{equation}
+Both inequalities hold with subscripts $\omega$, uniformly in the
+indicated weights. The proofs below suppress these subscripts and
+read $\log p$ as $\omega(p)\log p$ on the first prime only.
+\end{theorem}
+
+\begin{theorem}[Exceptional coefficients]\label{rough}
+For the ordinary prime weights and every $A>0$ there is $C=C(A,\epsilon)$ with the following
+property. In $K\le k<2K$, $k\le X\exp(-L^\epsilon)$, the number of
+prime coefficients with $\GG(k)>L^{-A}$ is
+\[
+                  \ll_{\epsilon,A}(1+K^2/X)L^C .
+\]
+More generally, given $2\le U\le K$, the number of such exceptional
+integers $k$ with all prime factors at least $U$ is
+$\ll_{\epsilon,A}(K/U+K^2/X)L^C$.
+\end{theorem}
+In particular for $X^\delta\le K$ and $2K\le X^{1-\delta}$,
+the exceptional fraction among primes is
+$O_{\epsilon,A,\delta}(X^{-\delta}L^{C+1})$.
+This uses the prime number theorem. No exceptional prime is
+asserted to exist.
+
+\begin{corollary}\label{rel}
+Fix $J,H,B>0$. Outside the exceptional set of prime coefficients
+in Theorem~\ref{rough} with suitably chosen $A$, each remaining
+$k$ has at most $O(XL^{-H})$ exceptional targets. For all other
+admissible targets,
+\[
+ R_k(N,z)=z\SSg_k(N)(1+O(L^{-J})),\qquad X/L^B\le z\le N .
+\]
+In particular such targets have a representation.
+\end{corollary}
+\begin{proof}
+Apply Chebyshev at threshold $(X/k)L^{-J-B}$ with
+$2A>2J+2B+H$ and use the lower bound on the singular series.
+\end{proof}
+
+\paragraph{Relation to previous work.}
+For $k=1$ this only gives a classical almost-all result,
+weaker in exceptional-set size than Montgomery and Vaughan
+\cite{MV}. The earlier version of this paper proves an
+absolute error bound summed over $k$ (Theorem~\ref{T} below).
+It already implies relative estimates for almost all coefficients
+in a block, with an exceptional fraction smaller than any fixed
+inverse power of $L$, by two applications of Markov's inequality.
+Here the prime-coefficient exceptional fraction has a power saving
+in polynomial-sized blocks. Theorem~\ref{equiv} instead concerns
+a prescribed coefficient. Its converse explains the role of
+distribution in progressions even though the motivating problem
+is additive.
+
+Huang and Li \cite{HL} study a pointwise implication under ordinary
+and M\"obius-twisted distribution assumptions. Our variance on
+progressions averages over residues, and our conclusion averages
+over $N$. Salmensuu \cite{Sal} treats two primes in prescribed
+progressions for a common modulus with different quantifiers.
+Here $p\equiv N\bmod k$, but the other prime is the quotient
+$(N-p)/k$. The progression variance input is related to
+Barban--Davenport--Halberstam \cite{BDH}. That theorem averages
+over moduli. We do not deduce an unconditional estimate for every
+individual modulus from it. Sections 2--4 use prime exponential
+sums and characters, whereas the final sections give a separate
+parity proof of the aggregate bound and a composite replacement
+(Theorem~\ref{switch}). For a different converse, Bhowmik,
+Halupczok, Matsumoto and Suzuki \cite{BHMS} relate errors in
+averaged Goldbach formulas for progressions to zeros of
+Dirichlet $L$-functions. Our converse instead recovers maximal
+progression variance by a finite inversion in the target variable.
+
+
+\section{From progressions to prime pairs}
+Write $\ee(t)=\exp(2\pi i t)$ and
+$c_r(n)=\sum_{a\bmod r}^*\ee(an/r)$. Use the truncated Ramanujan sum
+\[
+ W_P(n)=\sum_{r\le P}\frac{\mu(r)}{\varphi(r)}c_r(n).
+\]
+\begin{lemma}\label{approx}
+Let $M=Y/k$. For every $D>0$ we may take $P=L^b$ with $b$
+arbitrarily large in terms of $D,\epsilon$ so that
+\[
+ \sup_{\alpha\in\mathbb R}
+ \left|\sum_{n\le M}\big(\ind_{n\ {\rm prime}}\log n-W_P(n)\big)
+                     \ee(n\alpha)\right|\ll_{\epsilon,D,b} M L^{-D}.
+\]
+\end{lemma}
+\begin{proof}
+Choose a reduced $u/s$ with $s\le M/P^4$ and
+$|\beta|=|\alpha-u/s|\le P^4/(Ms)$ by Dirichlet approximation.
+For every frequency $a/r$ of the model other than $-u/s\bmod1$,
+$\|\alpha+a/r\|_{\mathbb R/\mathbb Z}\ge1/(2rs)$ for large $X$.
+Geometric summation over $n$ and then the reduced classes costs
+$\ll sP^2\le M/P^2$. If $s>P$, the Vinogradov--Vaughan estimate
+\cite{V} for the prime exponential sum gives
+\[
+ \ll (M/\sqrt s+M^{4/5}+\sqrt{Ms})L^5 ,
+\]
+using $|\beta|\le1/s^2$, with higher prime powers absorbed.
+If $s\le P$ the remaining model term is
+$\mu(s)\sum_{n\le M}\ee(n\beta)/\varphi(s)$.
+Siegel--Walfisz \cite{V} in the reduced classes modulo $s$
+and partial summation give this same expression for the prime
+sum with error $O_{\epsilon,b,D}(ML^{-D})$.
+Indeed $\log M\ge L^\epsilon$, so $P\le(\log M)^{b/\epsilon}$
+and arbitrary logarithmic savings at scale $M$ absorb
+$1+M|\beta|\ll P^4$ and the sum over classes.
+For uniform partial sums one uses the trivial bound below $\sqrt M$,
+and the difference between the integral and the discrete phase
+sum costs $O(1+M|\beta|)$. Primes dividing $s$ cost at most $\log s$.
+\end{proof}
+
+\begin{corollary}[An unconditional model for every coefficient]\label{emp}
+Allow the same bounded weight on the first prime as in
+Theorem~\ref{equiv}. For $P=L^b$ with $b$ sufficiently large in terms of $A,\epsilon$,
+put
+\[
+ \widetilde R_k(N,z)=
+ \sum_{\substack{p<N,\ p\le z\\ p\equiv N\bmod k}}
+       \log p\,W_P((N-p)/k).
+\]
+Then uniformly for every $k$ in the stated range,
+\[
+ \frac{k}{X^{3/2}}\left(\sum_{X<N\le Y}
+   \sup_{0\le z\le N}|R_k(N,z)-\widetilde R_k(N,z)|^2\right)^{1/2}
+ \ll_{\epsilon,A,b} L^{-A}.
+\]
+This approximation uses actual primes only on the first side.
+The model may have either sign. Its closeness to the singular
+series prediction is a separate question.
+\end{corollary}
+\begin{proof}
+Put $f(n)=\ind_{n\ {\rm prime}}\omega(n)\log n$ on $[1,Y]$,
+extended by zero. For any dyadic interval $I$ in a binary partition
+of $[1,Y]$ padded to a power of two, Parseval bounds the squared
+target norm of the corresponding convolution error by
+\[
+ \ll M^2 L^{-2D}\sum_{n\in I}|f(n)|^2
+\]
+by Lemma~\ref{approx}, since dilation by $k$ preserves the supremum.
+Every prefix splits into $O(L)$ such intervals. Cauchy--Schwarz
+bounds the squared maximum by $O(L)$ times the sum of the squared
+errors over the whole tree. Summing over levels costs another
+$O(L)$. Now $\sum_n|f(n)|^2\ll XL^2$ and $D>A+2$ suffices.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{forward}]
+Use Corollary~\ref{emp} with the desired saving. When $z=N$ the condition $p<N$ excludes a
+possible boundary prime. Adding it to the model with argument zero
+costs at most $PL$ per target since $|W_P(0)|\le P$.
+
+For each squarefree $r\le P$, sum the model over $p\equiv N\bmod k$
+by classes $a\bmod kr$. Primes dividing $kr$ cost $O(\log(kr))$
+per target after multiplication by $\mu(r)/\varphi(r)$, since
+$|c_r|\le\varphi(r)$. Write
+$D_m(a,z)=\theta(z;m,a)-z/\varphi(m)$ on reduced classes,
+extended by zero on the others.
+The contribution to the error from reduced classes at this $r$
+is bounded by
+$\sum_{a\equiv N\bmod k,\ a\bmod kr}|D_{kr}(a,z)|$.
+Its squared target norm, even taking the supremum over $z$ first, is bounded by
+\[
+ \ll \frac{X}{k}r\sum_{a\bmod kr}\sup_{0\le t\le Y}|D_{kr}(a,t)|^2
+ \le \frac{X^3}{k^2}\VV(kr)^2
+\]
+up to an absolute factor, since each residue modulo $k$ occurs
+$O(X/k)$ times.
+
+There are no reduced classes if $(N,k)>1$. Otherwise write
+$a=N-kt$ with $t\bmod r$. The sum of $c_r(t)$ over
+$(N-kt,kr)=1$ factors over $\ell\mid r$.
+If $\ell\mid k$, the local sum is zero. Otherwise all but
+$t=N/k\bmod\ell$ are allowed and the local sum is $-c_\ell(N)$.
+Thus the main term obtained is
+\[
+ \frac{z\ind_{(N,k)=1}}{\varphi(k)}
+ \sum_{\substack{r\le P\\(r,k)=1}}
+       \frac{\mu^2(r)c_r(N)}{\varphi(r)^2}.
+\]
+The full series gives $z\SSg_k(N)$ by Euler products. The absolute
+tail of the series without the prefactor is
+$\ll P^{-1/4}\tau(N)$, where $\tau$ counts divisors. Indeed use
+$|c_r(N)|\le(r,N)$ for squarefree $r$,
+$\varphi(r)^{-2}\ll r^{-7/4}$ and
+$\sum_{r\ge1}(r,N)r^{-3/2}\ll\sum_{d\mid N}d^{-1/2}$.
+Since $\sum_{N\le Y}\tau(N)^2\ll XL^3$ and $k/\varphi(k)\ll L$,
+this costs $\ll L^{5/2}P^{-1/4}$ after normalization.
+
+Sum the error norms over the at most $P$ moduli. Taking $b$
+large enough also absorbs the tail. The boundary and omitted primes
+cost $O(PL)$ per target and hence $O(kPL/X)$ after normalization,
+which is negligible since $k/X\le \exp(-L^\epsilon)$.
+This gives \eqref{forward}.
+\end{proof}
+
+
+\section{Recovering the progression errors}
+For squarefree $r$ put $m=kr$. Define the operator on all residues
+by
+\[
+ (T_{k,r}v)(a)=\sum_{\substack{b\bmod m\\b\equiv a\bmod k}}
+           \ind_{((a-b)/k,r)=1}v(b).
+\]
+In each class modulo $k$ this is cyclic convolution on
+$\mathbb Z/r\mathbb Z$ with the indicator of the units.
+Its Fourier multipliers are $c_r(j)$, each of absolute value at
+least one, since $c_\ell(j)$ is either $-1$ or $\ell-1$.
+Consequently
+\begin{equation}\label{invert}
+             \|v\|_2\le\|T_{k,r}v\|_2
+\end{equation}
+for counting norms. For a family $v_z$ of inputs there is a sharper
+maximal estimate than the crude Frobenius bound:
+\[
+ \|\sup_z |v_z|\|_2\le \kappa(r)\|\sup_z|T_{k,r}v_z|\|_2,
+ \qquad \kappa(r)=\prod_{\ell\mid r}\left(2-\frac1{\ell-1}\right)
+ \le\sqrt r .
+\]
+Indeed by the Chinese remainder theorem each block has inverse
+$\bigotimes_{\ell\mid r}(\mathbf J_\ell/(\ell-1)-I_\ell)$,
+where $\mathbf J_\ell$ is the all-ones matrix. Its entrywise
+absolute value has every row and column sum equal to $\kappa(r)$,
+so bounds the map on coordinatewise suprema with this norm.
+The product bound follows factor by factor, treating $2,3$ separately.
+This constant is exact on unrestricted finite families. In a single
+block take as output vectors the signs of the rows of the inverse,
+assigning sign one to zero entries. Their coordinatewise maximum
+in modulus is one, whereas each input coordinate attains $\kappa(r)$.
+This optimality need not hold on families of prime errors.
+It is important to retain output residues
+which need not be units modulo $m$. For $r=4$ the multiplier
+$c_4(1)$ vanishes. Even on inputs supported on units, for $k=1$
+the vector $(0,1,0,-1)$ is killed. This limits this inversion,
+without ruling out other approaches to prime powers.
+
+\begin{lemma}\label{average}
+Let $r\le L^B$ be squarefree. Let $\mathcal I\subset(X,Y]$
+be an interval of length $W$, and $v_m(b)=\ind_{(b,m)=1}$.
+Uniformly in $a\bmod m$,
+\[
+ \sum_{\substack{N\in\mathcal I\\N\equiv a\bmod m}}\SSg_k(N)
+ = \frac{W}{k\varphi(r)\varphi(m)} (T_{k,r}v_m)(a)
+       +O(L^{C_0}/k)
+\]
+for an absolute $C_0$.
+\end{lemma}
+\begin{proof}
+Both sides vanish apart from the error if $(a,k)>1$.
+For $(a,k)=1$ write
+\[
+ \SSg_k(N)=\varphi(k)^{-1}\prod_{\ell\nmid k}s_\ell(N),\qquad
+ s_\ell(N)=\frac{1-(2-\ind_{\ell\mid N})/\ell}{(1-1/\ell)^2}.
+\]
+The factors for $\ell\mid r$, $\ell\nmid k$ are fixed at $s_\ell(a)$.
+All remaining factors have residue mean one and are independent
+of the class modulo $m$ in the following sense. For odd
+$\ell\nmid m$ expand the baseline $1-1/(\ell-1)^2$ times
+$1+\ind_{\ell\mid N}/(\ell-2)$. The resulting nonnegative divisor
+coefficients $b(d)$ have partial sums $\ll(\log(2y))^{C_1}$ up to
+$y$, by the product of $1+1/(\ell-2)$ and Mertens' estimate.
+Count each lattice using $W/(md)+O(1)$ and handle a free factor
+at 2 by the even indicator times two. Extending the main term
+past $Y$ costs $\ll (W/m)L^{C_1}/Y$ by partial summation.
+The Euler means are one, so the leading term is
+\[
+ \frac{W}{m\varphi(k)}
+       \prod_{\ell\mid r,\ \ell\nmid k}s_\ell(a).
+\]
+The fixed factors have product $\ll L^{O(1)}$, and
+$1/\varphi(k)\ll L/k$. Finally the local count in $T_{k,r}v_m$
+is $\ell-1$ when $\ell\mid k$, and
+$\ell-2+\ind_{\ell\mid a}$ otherwise. Substitution gives the claim,
+also when $k,r$ share primes.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{back}]
+Take $W=X/L^J$, $\mathcal I=(Y-W,Y]$, and fix $0\le z\le Y-W$.
+Sum $R_k(N,z)$ on $\mathcal I$ in each class $a\bmod m$.
+For a fixed prime $p\le z$ with $p\equiv a\bmod k$, the second
+prime lies in an interval of length $W/k$ inside $(0,Y/k]$
+in class $(a-p)/k\bmod r$. Uniformly in $p,a$, its total
+log-weight is
+\[
+ \frac W{k\varphi(r)}\ind_{((a-p)/k,r)=1}
+       +O_{B,F,\epsilon}((X/k)L^{-F})
+\]
+for any fixed $F$, by Siegel--Walfisz at both endpoints
+(use the trivial bound below $\sqrt{X/k}$).
+Here $\log(X/k)\ge L^\epsilon$, so the logarithmic exponent
+in that theorem can be increased in terms of $B,F,\epsilon$.
+Nonunits contribute at most $\log r$. There are $O(X/k)$ possible
+$p$ in the class modulo $k$. Removing primes dividing $m$ in
+the leading term costs $O((X/k)\log m)$.
+Subtract $z$ times Lemma~\ref{average}. With $F$ enlarged to absorb
+logarithms, the result for any $D>0$ is
+\[
+ \sum_{\substack{N\in\mathcal I\\N\equiv a\bmod m}}
+ (R_k(N,z)-z\SSg_k(N))
+ =\frac{W}{k\varphi(r)}(T_{k,r}D_m(\cdot,z))(a)
+   +O_{\epsilon,B,D}((X/k)^2 L^{-D}).
+\]
+Here the error $O(XL^{C_0}/k)$ is admissible since $X/k\ge\exp(L^\epsilon)$.
+The vector of coordinatewise absolute suprema over $0\le z\le Y-W$
+on the left has norm at most
+$O(\sqrt{W/m}\, X^{3/2}\GG(k)/k)$ by Cauchy--Schwarz.
+Apply the maximal version of \eqref{invert}, using $\kappa(r)\le\sqrt r$, and multiply by $k\varphi(r)\sqrt m/(WX)$:
+\[
+ \frac{\sqrt m}{X}\|\sup_{z\le Y-W}|D_m(\cdot,z)|\|_2
+ \ll_{\epsilon,B,D}\sqrt r\,\varphi(r)L^{J/2}\GG(k)+r^{3/2}\varphi(r)L^{J-D}.
+\]
+For $Y-W<z\le Y$, comparing with $Y-W$ costs
+$\ll L^{1-J}+mL/X$ in the normalized norm by counting
+$O(1+W/m)$ integers per class and using $m/\varphi(m)\ll L$.
+Take $J>A+2$ and then $D>A+J+3B+2$. This proves
+\eqref{back} and completes Theorem~\ref{equiv}.
+\end{proof}
+
+\begin{proposition}[Limits of the multiplier set]\label{limit}
+Fix $k$ and a nonsquarefree integer $r_0$. There exists a nonnegative
+weight $0\le\omega\le2$ on the first prime such that
+$\GG_\omega(k)\ll_{k,r_0,A}L^{-A}$ for every $A>0$, whereas
+$\liminf_{X\to\infty}\VV_\omega(kr_0)>0$.
+\end{proposition}
+\begin{proof}
+Choose a prime $\ell$ with $\ell^2\mid r_0$ and put
+$j=v_\ell(k)+2$, $b=\ell^j$. Take
+$\omega(p)=1+\cos(2\pi(p-1)/b)$.
+For squarefree $r$, the exponent of $\ell$ in $m=kr$ is at
+most $j-1$. In any reduced class modulo $m$, lift to reduced
+classes modulo $[b,m]$. Translation by $[b,m]/\ell$ permutes these
+lifts, preserves reduction since $j\ge2$, and multiplies the complex
+phase by a nontrivial $\ell$th root of unity. Thus the cosine
+averages to zero. For $r\le L^B$, Siegel--Walfisz applies uniformly
+to the lifted moduli, with the finitely many omitted prime factors
+harmless. This yields $\VV_\omega(kr)\ll_{A,B,k,r_0}L^{-A}$ for
+every $A,B$, hence the asserted Goldbach bound by
+Theorem~\ref{equiv}. But on $p\equiv1\bmod kr_0$ the weight is
+two, since $b\mid kr_0$. At $z=Y$ this class alone contributes
+a normalized error tending to $2\sqrt{kr_0}/\varphi(kr_0)$.
+\end{proof}
+For $k=1,r_0=4$ the construction doubles the primes $1\bmod4$
+and removes those $3\bmod4$. This is an obstruction for a weighted
+extension, not a failure of equidistribution of ordinary primes.
+
+
+\section{Counting the exceptional coefficients}
+From this section onward both prime weights are ordinary.
+Write $\mathcal I$ for the tree of all dyadic intervals up to the
+next power of two above $Y$, with prime weights zero beyond $Y$.
+For $d\ge2$ put
+\[
+ \mathcal H(d)= X^{-2}\sum_{\chi\bmod d}^{\rm primitive}
+      \sum_{I\in\mathcal I}\left|\sum_{p\in I,\ p\le Y}\log p\,\chi(p)\right|^2 .
+\]
+The following two bounds, for any fixed $B,F>0$, suffice:
+\begin{align}
+ \sum_{2\le d\le T}\mathcal H(d)&\ll(1+T^2/X)L^4,\label{sieve}\\
+ \VV(m)^2&\ll_{B,F} L^{-F}
+    + L^2\sum_{\substack{d\mid m\\d>L^B}}\mathcal H(d)
+                  \qquad(m\le X). \label{char}
+\end{align}
+For \eqref{sieve} the multiplicative large sieve is applied on
+dyadic subintervals. Here is a proof of the bound we need.
+For $f(t)=\sum_{n\le Y}a_n\ee(nt)$, primitive Gauss sums and
+character orthogonality give
+\[
+ \sum_{\chi\bmod d}^{\rm primitive}\Big|\sum_n a_n\chi(n)\Big|^2
+ \le\frac{\varphi(d)}{d}\sum_{a\bmod d}^* |f(a/d)|^2 .
+\]
+The reduced fractions of denominator at most $T$ are spaced by
+at least $T^{-2}$ on the circle. Integrating $|f|^2$ and its
+derivative on disjoint intervals of length $T^{-2}$ around them
+bounds the sum by $T^2\|f\|_2^2+2\|f\|_2\|f'\|_2
+\ll (T^2+Y)\sum |a_n|^2$.
+Summing this bound over the disjoint intervals at one level costs
+no extra factor. There are $O(L)$ levels. For the prime weights
+$\sum |a_n|^2\ll XL^2$, proving \eqref{sieve}.
+
+For \eqref{char} first expand the reduced-class errors into
+characters modulo $m$. Remove the principal term using the prime
+number theorem. Also remove the nonprincipal characters with
+primitive conductor $d\le L^B$. Each has arbitrarily high logarithmic
+savings by Siegel--Walfisz for its primitive character, uniformly
+in the endpoint. There are at most $\sum_{d\le L^B}\varphi(d)$
+such characters. Even the triangle inequality after division by
+$\varphi(m)$ suffices, since $m/\varphi(m)\ll L$.
+
+For the remaining characters split each prefix into $O(L)$ tree
+intervals, possibly different for each residue. Majorize the
+squared maximum by $O(L)$ times the sum over the whole tree.
+Now use character orthogonality at each fixed interval. The
+normalizing multiplier is $O(Lm/(X^2\varphi(m)))$.
+Each character is induced by a unique primitive character of
+conductor $d\mid m$. Prime omissions in replacing it by that
+character have total absolute weight at most $\log m$ at each
+tree level. Thus summing their squares over the tree and all
+characters costs $O(m L^4/X^2)$ after normalization. The primitive
+terms give the second term of \eqref{char}.
+This use of the tree avoids interchanging a residue-dependent
+maximum with character orthogonality.
+
+\begin{proof}[Proof of Theorem~\ref{rough}]
+Take \eqref{forward} with exponent $A+2$, and put $P=L^{C_2}$
+for its exponent in the maximum, increasing $C_2$ if needed.
+An exceptional $k$ must have $\VV(kr)>L^{-C_3}$ for some
+$r\le P$, where $C_3$ depends only on $A,\epsilon$.
+Apply \eqref{char} with $B=C_2$ and $F>2C_3+2$.
+Every contributor $d\mid kr$ with $d>P$ has
+$d/(d,r)>1$ dividing $k$. Hence $d\ge U$ for the rough
+coefficients. For fixed $r,d$ there are at most $2Kr/d$
+eligible multiples in the block. Consequently, with $C_4$
+depending only on $A,\epsilon$, the exceptional count is
+\[
+ \ll L^{C_4}\sum_{r\le P}\sum_{U\le d\le 2Kr}
+                           \frac{Kr}{d}\mathcal H(d)
+ \ll L^{C_4+4}\sum_{r\le P}
+                  \left(\frac{Kr}{U}+\frac{(Kr)^2}X\right).
+\]
+The second inequality follows by dyadic summation of \eqref{sieve}.
+Absorb $P$ into the logarithmic power and take $U=K$ for primes
+when $K\ge2$. Bounded $K$ follows directly from Siegel--Walfisz
+and \eqref{forward}.
+\end{proof}
+
+\begin{corollary}[All coefficients in a block]\label{bulk}
+For every fixed $A>0$ we have, uniformly in $K\ge1$,
+\[
+ \sum_{\substack{K\le k<2K\\k\le K_*}}\GG(k)^2
+ \ll_{\epsilon,A} K L^{-A}.
+\]
+Consequently Theorem~\ref{T} below also holds with its summation
+limit replaced by $K_*$.
+\end{corollary}
+\begin{proof}
+Use \eqref{forward} with exponent $A+2$ and write $P=L^{C_2}$
+as before. Square and bound the squared maximum by the sum of
+squares. For fixed $r\le P$ use \eqref{char} with an independently
+chosen conductor cutoff $L^B$. Counting multiples as above and
+using \eqref{sieve} yields
+\[
+ \sum_{\substack{k\sim K\\k\le K_*}}\VV(kr)^2
+ \ll_{B,F} KL^{-F}+L^6\left(KrL^{-B}+(Kr)^2/X\right).
+\]
+Here $k\sim K$ denotes $K\le k<2K$.
+In a nonempty block $K/X\le\exp(-L^\epsilon)$, so the last term
+absorbs every fixed logarithmic loss after division by $K$.
+Choose $B,F>A+4C_2+10$ to cover the sum over $r$ and the
+factor $L^{2C_2}$. For the final assertion sum the target norms
+using the triangle inequality and
+$\sum_{k\sim K,k\le K_*}\GG(k)/k\ll_{\epsilon,A}L^{-A/2}$
+by Cauchy--Schwarz, then sum over $O(L)$ dyadic blocks with a
+larger initial exponent.
+\end{proof}
+
+\paragraph{A restriction on the range.}
+For $1\le k\le X$ and every admissible $N$, the interval
+$[N-k,N]$ contains no first prime from a representation,
+since $q\ge2$. Hence the maximum error is at least
+$k\SSg_k(N)/2\gg1$. For even $k$ the number of admissible
+targets is $X\varphi(k)/k+O(\tau(k))$ and for odd $k$ half this
+main term with the same error, by inclusion-exclusion.
+Thus $\GG(k)\gg (k/X)L^{-1/2}$ for all large $X$.
+In particular the individual arbitrary-saving estimate cannot
+hold at $k\asymp X/L^b$ with $b$ fixed. This does not locate
+the optimal subpower cutoff.
+
+\paragraph{What would remove the coefficient exceptions?}
+For example, the uniform square-root estimate
+$\sup_{z\le Y}|\sum_{p\le z}\log p\,\chi(p)|\ll\sqrt X L^2$
+for nonprincipal primitive characters of conductors at most $X$
+would suffice. In fact, summing over the at most $\varphi(m)$
+characters at $m=kr$ at each common endpoint costs $O((m/X)L^4)$ in squared
+normalized error apart from the principal term and omissions.
+For the residue-dependent maximum take $\lceil L^J\rceil+1$
+equally spaced endpoints and use monotonicity between them, at
+additional normalized error $O(L^{1-J})$. The grid costs at most
+$O(L^J)$ in the squared estimate, with $J$ arbitrarily large but fixed.
+For $r\le L^B$ this gives the required savings since
+$m\le X\exp(-L^\epsilon)L^B$. This is a conditional observation.
+Even this input would leave an exceptional set of targets.
+
+
+\section{An independent parity argument for the aggregate bound}
+Return to the notation of Section 1. The following proof requires
+neither Theorem~\ref{equiv} nor Theorem~\ref{rough}. In particular,
+it does not approximate the second prime by a Fourier model.
+\begin{theorem}\label{T}
+For $A>0$,
+\[
+ \sum_{X<N\le Y}\left(
+ \sum_{k\le X^{1-\epsilon}}\sup_{0\le z\le N}
+ |R_k(N,z)-z\SSg_k(N)|\right)^2
+ \ll_{\epsilon,A}X^3L^{-A}.
+\]
+\end{theorem}
+In particular the inner sum is $O(XL^{-B})$ except for
+$O(XL^{-H})$ targets, for any fixed $B,H>0$, by taking $A=2B+H$.
+This aggregate estimate does not give relative accuracy at each
+large $k$. At $k=1$ it recovers a classical almost-all Goldbach
+conclusion. It does not improve the known exceptional-set bounds.
+
+For the mechanism, write $\mu$ for the M\"obius function and
+$P$ for the prime indicator. For every $n\ge1$,
+\begin{equation}\label{id}
+ P(n)\log n=\ind_{\mu(n)=-1}
+     \sum_{\substack{d\mid n\\d\le\sqrt n}}\mu(d)\log(n/d^2).
+\end{equation}
+Indeed all primes have negative sign. On this class $n$ is squarefree
+and $\mu(n/d)=-\mu(d)$. Pairing complementary divisors in
+$-\sum_{d\mid n}\mu(d)\log d=\Lambda(n)$ proves the formula,
+since on squarefree numbers the von Mangoldt weight counts primes.
+In particular squarefree products of three or more primes of negative
+sign contribute exactly zero after cancellation.
+
+Put
+\[
+ A_{k,d}(N,z)=\sum_{\substack{p<N,\ p\le z,\ kd\mid N-p\\
+                \mu((N-p)/k)=-1}}\log p,\qquad
+ \rho_{k,d}=\ind_{(kd,N)=1}\mu^2(d)
+      \sum_{(r,N)=1}\frac{\mu(r)}{\varphi(k[d,r^2])},
+\]
+where brackets denote the least common multiple. Let
+$E_{k,d}(z)=A_{k,d}(N,z)-z\rho_{k,d}/2$ and define
+\[
+ J_k(N,z)=\sum_{d\le\sqrt{N/k}}\mu(d)
+ \int_{kd^2}^N E_{k,d}(\min(z,N-t))\,\frac{dt}t.
+\]
+Integration of \eqref{id} gives the exact decomposition
+\begin{align}
+ R_k(N,z)&=J_k(N,z)+\int_0^z F_{k,N}((N-u)/k)\,du,\label{exact}\\
+ F_{k,N}(x)&=\frac12\sum_{d\le\sqrt x}\mu(d)\rho_{k,d}\log(x/d^2).
+ \label{F}
+\end{align}
+Empty sums are zero. Indeed each prime contributes on
+$kd^2\le t\le N-p$ and $\min(z,N-t)=\int_0^z\ind_{u\le N-t}\,du$.
+
+Section~\ref{density} shows uniformly for even $N$ that
+\[
+ R_1(N,N)=N\SSg_1(N)+J_1(N,N)+O_A(NL^{-A}).
+\]
+Since $\SSg_1(N)\gg1$, a sufficient pointwise condition for Goldbach
+at all sufficiently large even $N$ is
+$J_1(N,N)\ge-(1-\xi)N\SSg_1(N)$ for some fixed $\xi>0$.
+A stronger, unsigned sufficient test is
+\[
+ \sum_{d\le\sqrt N}\log(N/d^2)
+     \sup_{0\le u\le N}|E_{1,d}(u)|
+     \le (1-\xi)N\SSg_1(N).
+\]
+The first condition already implies a positive fraction of the
+predicted weight. No bound of this kind for every even target is
+proved here. The twisted distribution conjectures of Huang and Li
+\cite{HL} concern related but differently centered sums.
+
+\section{Distribution after division by a coefficient}
+\begin{lemma}\label{distribution}
+For fixed $0<\eta<1$ and $A>0$,
+\[
+ \sum_{X<N\le Y}\left(\sum_{kd\le X^{1-\eta}}
+            \sup_{0\le z\le N}|E_{k,d}(z)|\right)^2
+ \ll_{\eta,A} X^3 L^{-A}.
+\]
+\end{lemma}
+\begin{proof}
+Use $2\ind_{\mu(n)=-1}=\mu^2(n)-\mu(n)$.
+We can discard $p\mid N$, $p<N$, at total cost $X^{o(1)}$
+per target since the number of factorizations $kd\mid N-p$
+is at most $\tau(N-p)^2$, where $\tau$ counts divisors.
+In particular the remaining pairs have $(kd,N)=1$.
+
+For the signed term fix $h=kd$ and write $M=Y/h\ge X^\eta$.
+For a fixed $z$ the unrestricted signed sum is a convolution of
+the prime weight up to $\min(z,Y)$ with the sequence of weights
+$\mu(dj)$ at $hj$, $1\le j\le M$. For every $D>0$,
+\[
+ \sup_\alpha\left|\sum_{j\le M}\mu(dj)\e^{2\pi i j\alpha}\right|
+ \ll_{D,\eta} ML^{-D}.
+\]
+For squarefree $d$ divide by $\mu(d)$ and write
+$\mu(j)\ind_{(j,d)=1}$ as the Dirichlet convolution of $\mu$
+with the indicator of integers $b$ supported on primes dividing $d$.
+For $b\le\sqrt M$ use Davenport's bound \cite{Dav} with exponent
+$D+2$ and sum $1/b$. The remaining cost is
+$\le M^{3/4}\prod_{\ell\mid d}(1-\ell^{-1/2})^{-1}
+\le M^{3/4}\exp(O(\sqrt L))$, by ordering the $O(L)$ distinct
+prime factors. For nonsquarefree $d$ the sum vanishes.
+
+Parseval bounds the target $\ell^2$ norm by
+$O_{D,\eta}(X^{3/2}L^{1-D}/h)$, since the prime weights have
+norm $\le\sqrt Y L$. Sum norms over $k,d$, at cost
+$\sum_{h\le X}\tau(h)/h\ll L^2$. For a maximum over endpoints
+first sum the bounds for $\lceil L^B\rceil+1$ equally spaced
+endpoints on $[0,Y]$. The error per target between neighboring
+endpoints is at most
+\[
+ L\sum_{h\le X^{1-\eta}}\tau(h)(Y/(hL^B)+1)
+ \ll XL^{3-B}+X^{1-\eta}L^2.
+\]
+Choose $B$ and then $D$ sufficiently large. The signed estimate
+also allows reinserting the previously discarded primes.
+
+For the unsigned term we use the following consequence of the
+Barban--Davenport--Halberstam theorem. With
+$Q_0=X^{1-\eta/2}$ and
+$\theta(z;q',a)=\sum_{p\le z,\ p\equiv a\bmod q'}\log p$, write
+\[B_{q'}(N)=\sup_{z\le Y,\ z\ge0}|\theta(z;q',N)-z/\varphi(q')|.\]
+Then for any $D>0$,
+\begin{equation}\label{bdh}
+ \left\|\sum_{\substack{q'\le Q_0\\(q',N)=1}}\tau(q') B_{q'}(N)
+ \right\|_{\ell^2_N}\ll_{\eta,D} X^{3/2} L^{-D}.
+\end{equation}
+For each positive grid endpoint $z$ as above enlarge $Q_0$ to
+$z/(\log z)^{F+2}$, which is larger for sufficiently large $X$.
+The classical theorem \cite{BDH} yields squared error
+$O_F(X^2L^{-F})$ summed over $q'\le Q_0$ and reduced residues.
+Removing higher prime powers costs $O(Q_0XL^4)$ in squared norm
+by summing their weights before squaring for each modulus.
+On a dyadic block $q'\asymp Q$ apply Cauchy--Schwarz with
+$\sum_{q'\asymp Q}\tau(q')^2\ll QL^3$ and count each residue
+$O(X/Q)$ times. Sum norms over blocks and endpoints. Interpolation
+by monotonicity costs per target
+$\ll Y L^{-B}\sum_{q'\le Q_0}\tau(q')/\varphi(q')\ll XL^{4-B}$
+using $q'/\varphi(q')\le\tau(q')$. Choose $B$ and then $F$
+large enough. This proves \eqref{bdh}.
+
+For squarefree $d$ expand $\mu^2((N-p)/k)$ by summing $\mu(r)$
+over $kr^2\mid N-p$. Truncate at $R=L^C$.
+The total tail over $k,d$ for one target is bounded by
+\[
+ L\sum_{k\le X}\sum_{r>R}\sum_{j\le Y/(kr^2)}\tau(r^2j)
+ \ll XL^3 R^{-1/2}
+\]
+using $\tau(r^2)\ll r^{1/2}$. The retained moduli are
+$q'=k[d,r^2]\le Q_0$. At fixed $r,q'$, $q'/(kd)\mid r^2$,
+so there are at most $\tau(r^2)\tau(q')$ pairs. Reintroducing
+$p\mid N$ with $p<N$ costs $R X^{o(1)}$ per target. The endpoint
+$p=N$ if prime costs at most $O(R X^{1-\eta}L^2)$ over all pairs.
+Apply \eqref{bdh} with $D$ large after $C$ to replace progression
+counts by $z/\varphi(q')$. The density tail before multiplication
+by $z$ is
+\[
+ \le\sum_{k\le X}\frac1{\varphi(k)}
+ \sum_{r>R}\frac1{\varphi(r^2)}
+ \sum_{d\le X}\frac{\varphi((d,r^2))}{\varphi(d)}
+ \ll L^2 R^{-1/2}.
+\]
+First, $\varphi(ku)\ge\varphi(k)\varphi(u)$. Grouping the inner sum by the greatest common divisor gives an upper bound of
+$\ll L\tau(r^2)$ using
+$\sum_{j\le X}1/\varphi(j)\ll L$, and
+$r^2/\varphi(r^2)\le\tau(r^2)\ll r^{1/4}$.
+Taking $C$ sufficiently large completes the proof.
+\end{proof}
+
+\section{Uniform evaluation of the density}\label{density}
+Assume $(k,N)=1$, as otherwise both the density and proposed
+main term vanish. Write
+\[
+ c_\ell=\begin{cases}1-1/\ell^2&\ell\mid k,\\
+ 1-1/(\ell(\ell-1))&\ell\nmid k,\end{cases}\quad
+ g(\ell)=\begin{cases}
+ 0&\ell\mid N,\\
+ 1/(\ell+1)&\ell\mid k,\\
+ 1/(\ell c_\ell)&\ell\nmid Nk.
+ \end{cases}
+\]
+Let $g$ be multiplicative supported on squarefree numbers.
+The Euler factors of the density yield
+$\rho_{k,d}=\rho_{k,1}g(d)$ with
+$\rho_{k,1}=\varphi(k)^{-1}\prod_{\ell\nmid N}c_\ell$, where the
+division by $\varphi(k)$ occurs once. Indeed for $\ell\nmid N$
+the normalized local factor when $\ell\mid d$ becomes
+$1/\ell-1/\ell^2$ if $\ell\mid k$, and
+$1/(\ell-1)-1/(\ell(\ell-1))=1/\ell$ otherwise.
+In particular no squarefreeness restriction on $k$ is needed.
+
+Define a multiplicative $h$ by
+$h(\ell^j)=(1-\ell g(\ell))\ell^{-j}$ for $j\ge1$.
+Euler factors give $\mu(d)g(d)=\sum_{ab=d}h(a)\mu(b)/b$.
+The classical quantitative prime number theorem in M\"obius form
+gives, for every $D>0$,
+\[
+ P_0(v)=\sum_{b\le v}\frac{\mu(b)}b\log(v/b)
+       =1+O_D((\log(2v))^{-D}),\qquad v\ge1.
+\]
+Indeed $\sum\mu(b)/b=0$ and $\sum\mu(b)\log b/b=-1$ by the
+simple zero of $1/\zeta$ at 1, with tails by partial summation
+from $\sum_{b\le v}\mu(b)\ll_D v/\log^{D+3}(2v)$.
+
+Uniformly for $N,k\le Y$,
+\[
+ \sum_a|h(a)|\ll L^2,\qquad
+ \sum_a |h(a)|a^{1/2}\le\exp(O(\sqrt L)).
+\]
+For the first bound use $\prod_{\ell\mid N}(1-1/\ell)^{-1}
+\le\sum_{d\mid N}1/\varphi(d)\ll L$ and absolute convergence
+away from $N$ since $1-\ell g(\ell)=O(1/\ell)$ there.
+For the second order the distinct prime factors of $N$ as before.
+With $v=\sqrt{x}$, \eqref{F} now reads
+\[
+ F_{k,N}(x)=\rho_{k,1}\sum_{a\le v}h(a)P_0(v/a).
+\]
+If $X^{\epsilon/2}\le x\le Y$, replace $P_0$ by one for
+$a\le\sqrt v$ using an arbitrarily high log saving and bound the
+tail by $O(v^{-1/4}\exp(O(\sqrt L)))$. Therefore
+\[
+ F_{k,N}(x)=\rho_{k,1}
+ \prod_\ell \frac{1-g(\ell)}{1-1/\ell}
+ +O_{\epsilon,D}(L^{-D}/\varphi(k))
+ =\SSg_k(N)+O_{\epsilon,D}(L^{-D}/\varphi(k)).
+\]
+For $\ell\mid k$ the factor $c_\ell(1-g(\ell))/(1-1/\ell)$
+is one. For $\ell\nmid Nk$ it is $1-(\ell-1)^{-2}$.
+For smaller $x$ both functions are $O(L^2/\varphi(k))$
+by the absolute bounds. The short omitted range in the integral
+has length $\le k X^{\epsilon/2}$. Thus
+\[
+ \sum_{k\le X^{1-\epsilon}}\sup_{z\le N}
+ \left|\int_0^z F_{k,N}((N-u)/k)\,du-z\SSg_k(N)\right|
+ \ll_{\epsilon,D} XL^{1-D}+X^{1-\epsilon/2}L^3.
+\]
+Finally $kd\le\sqrt{kN}\le X^{1-\epsilon/3}$ for large $X$
+throughout \eqref{exact}. The sum of the suprema of $|J_k|$
+is bounded by $L$ times the inner sum in Lemma~\ref{distribution}
+with $\eta=\epsilon/3$. This proves Theorem~\ref{T}.
+
+
+
+\section{What remains of parity for an individual coefficient?}
+The square-root identity has another consequence which does not
+use any distribution result on primes in progressions. Define
+\[
+ H(n)=\sum_{\substack{d\mid n\\d\le\sqrt n}}\mu(d)\log(n/d^2),
+ \qquad B(n)=\ind_{\mu(n)=1}H(n).
+\]
+Then $B$ vanishes at every prime and at one. It is supported on
+squarefree composites with an even number of prime factors.
+For distinct primes $p<q$ one has $B(pq)=2\log p$, but
+$B(210)=-2\log4$. The sign of the weight matters.
+
+\begin{theorem}[Replacement by composite complements]\label{switch}
+For every $k\le K_*$, any sequence $f$ supported on $[1,Y]$,
+and any fixed $A>0$,
+\[
+ \left\|\sup_{0\le z\le N}
+ \left|\sum_{\substack{n+kt=N\\n\le z,\ t\ge1}}
+ f(n)\big(P(t)\log t-B(t)\big)\right|\right\|_{\ell^2_{X<N\le Y}}
+ \ll_{A,\epsilon} \frac{X}{k}L^{-A}\|f\|_2 .
+\]
+In particular with $f(p)=\omega(p)\log p$ supported on primes,
+the normalized maximal errors for the prime count and the
+composite count differ by $O_{A,\epsilon}(L^{-A})$ for every $A$.
+Thus Theorem~\ref{equiv} applies equally to this composite count.
+\end{theorem}
+\begin{proof}
+By \eqref{id}, $P(t)\log t-B(t)=-\mu(t)H(t)$ exactly.
+Set $M=Y/k$. Upon expanding $H$, the Fourier polynomial of the
+difference up to $M$ is
+\[
+ -\sum_{d\le\sqrt M}\mu(d)
+     \sum_{d\le j\le M/d}\mu(dj)\log(j/d)\ee(dj\alpha).
+\]
+For every $D>0$, uniformly in $d$ and frequency, the unweighted
+partial sums in the inner range are $O_D((M/d)(\log M)^{-D})$.
+Indeed the Davenport convolution argument of
+Lemma~\ref{distribution} applies at ambient scale $M$ with
+$d\le\sqrt M$, subtracting two prefixes. In that argument
+the bound is uniform for prefixes up to $M/d$, using the trivial
+estimate for very short prefixes. Partial summation costs
+$O(\log M)$ and summing $1/d$ costs the same.
+Since $\log M\ge L^\epsilon$, the resulting Fourier supremum
+is $\ll_{A,\epsilon} M L^{-A-2}$ by choosing $D$ sufficiently large.
+Apply the dyadic prefix argument of Corollary~\ref{emp} with this
+polynomial dilated by $k$ and the given $f$. The norm comparison
+follows from the reverse triangle inequality and
+$\|f\|_2\ll \sqrt X L$, increasing $A$ as needed.
+\end{proof}
+The replacement does not imply positivity at a prescribed target.
+It shows why the signed part can be discarded at this level of
+averaging, even for individual $k$. A pointwise use would require
+a lower bound for the composite expression and adequate control
+of its difference from the prime count at the same target.
+
+\paragraph{Status and finite checks.}
+This local research draft was prepared with substantial assistance
+from OpenAI Codex. Neither priority nor external review is claimed.
+The scripts \texttt{check\_parity.py} and \texttt{check\_transfer.py}
+verify finite divisor, density and operator identities. They do not
+verify the analytic estimates or their asymptotic uniformity.
+
+\begin{thebibliography}{9}
+\bibitem{BHMS} G. Bhowmik, K. Halupczok, K. Matsumoto and Y. Suzuki,
+\href{https://arxiv.org/abs/1704.06103}{Goldbach representations in arithmetic progressions and zeros of Dirichlet $L$-functions}.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan,
+\href{https://doi.org/10.4064/aa-27-1-353-370}{The exceptional set of Goldbach's problem},
+Acta Arith. 27 (1975), 353--370.
+\bibitem{Sal} J. Salmensuu,
+\href{https://arxiv.org/abs/2106.00778}{The Goldbach conjecture with summands in arithmetic progressions},
+Quart. J. Math. 73 (2022), Theorem 1.1.
+\bibitem{V} H. Davenport, Multiplicative Number Theory, 3rd ed.,
+revised by H. L. Montgomery, Springer, 2000, Chapters 22 and 25.
+For both estimates see also P. Zorin-Kranich,
+\href{https://arxiv.org/pdf/1403.4085}{Variation estimates for averages along primes and polynomials},
+Theorems 5.3 and 5.4.
+\bibitem{Dav} H. Davenport, On some infinite series involving
+arithmetical functions (II), Quart. J. Math. 8 (1937), 313--320.
+\bibitem{BDH} E. Smith, A generalization of the Barban--Davenport--Halberstam
+theorem to number fields, \href{https://arxiv.org/abs/1210.3862}{arXiv:1210.3862},
+equation (1) for the classical theorem.
+\bibitem{HL} J.-J. Huang and H. Li,
+On the connection between the Goldbach conjecture and the
+Elliott--Halberstam conjecture,
+\href{https://arxiv.org/abs/2005.03811}{arXiv:2005.03811}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,727 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\T}{\mathbb T}
+\newcommand{\D}{\mathcal D}
+\newcommand{\M}{\mathcal M}
+\newcommand{\R}{\mathcal R}
+\newcommand{\ee}{\mathrm e}
+\setlength{\emergencystretch}{2em}
+\title{A mean-square parity barrier for target-dependent\\divisor weights on Goldbach pairs}
+\author{ScareofDark \quad Shenlin \quad uouoi\\[4pt]Kun \quad CZillion \quad Folium Perillae}
+\hypersetup{pdfauthor={ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae},pdftitle={A mean-square parity barrier for target-dependent divisor weights on Goldbach pairs}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study pointwise minorants for the indicator of two primes on
+$n+m=N$. On all pairs, and separately on pairs with squarefree product,
+we compare counting measure
+with a nonnegative weight vanishing on prime pairs. We obtain arbitrary
+logarithmic savings in mean square for the sum of absolute discrepancies
+over simultaneous divisibilities $d\mid n$, $e\mid m$ in the range
+$de\le X\exp(-(\log(2X))^\delta)$ for any fixed $0<\delta<1$,
+for $X<N\le2X$. On square boxes $d,e\le Z$ we characterize
+the admissible growth exactly for both measures. Arbitrary logarithmic
+savings hold if and only if $Z^2/X$ decays faster than every
+negative power of $\log X$.
+The absolute values allow a separate choice of coefficients and intervals
+for every target and divisor pair. The proof uses an autocorrelation estimate
+for independently translated rational grids and Davenport's bound.
+In total absolute error over even targets, the best admissible approximation
+to the prime-pair indicator improves on zero by less than any fixed
+inverse power of the logarithm in relative terms.
+We give consequences for products of short divisor squares and for
+M\"obius sums over prime complements. We also derive a common main
+term for both signs of squarefree prime complements in a mean-square
+distribution estimate up to modulus $X^{1-\eta}$. The result restricts a class of
+minorants and gives no new lower bound for Goldbach representations.
+\end{abstract}
+
+\section{The separation problem}
+Write $P$ for the prime indicator, $\mu$ for the M\"obius function,
+$\lambda$ for Liouville's function and $\tau$ for the divisor function.
+For positive summands put
+\[
+ S_N(T)=\sum_{n+m=N}\mu^2(nm)T(n,m),\qquad
+ S_N^-(T)=S_N((1-\lambda(n)\lambda(m))T).
+\]
+The second functional is nonnegative on nonnegative tests and annihilates
+$P\otimes P$. Their difference has the simple form
+\[
+ \D_N(T)=\sum_{n+m=N}\mu(n)\mu(m)\ind_{(n,m)=1}T(n,m).
+\]
+If $T\le P\otimes P$ on the support of $S_N$, then $S_N(T)\le\D_N(T)$.
+The key issue is uniformity. An exceptional set depending on the chosen
+minorant would not constrain a search conducted separately for each $N$.
+
+Throughout, $Y=2X$, $L=\log Y$, $X\ge3$, $0<\eta,\delta<1$, $C\ge1$.
+Define
+\[
+ T_\delta=\exp(L^\delta),\qquad
+ \R=\{(d,e)\in\mathbb N^2:de\le X/T_\delta\}.
+\]
+This contains $de\le X^{1-\eta}$ for all sufficiently large $X$
+and every fixed $\eta>0$. In particular, both divisors can range
+up to $X^{1/2-\epsilon}$ for any fixed $0<\epsilon<1/2$.
+The letters $d,e$ denote divisors, not necessarily primes. Fix one
+array of complex functions $G_{d,e}$ on the integers in $[1,Y]$
+satisfying $|G_{d,e}(v)|\le L^C\tau(v)^C$. The array may depend on
+$X$ but is fixed across targets. Set $(u,v)=(n,m)$ for $d\ge e$ and
+$(u,v)=(m,n)$ otherwise. Thus $v$ carries the smaller modulus. Put
+\[
+ B_{d,e,I}(n,m)=\ind_{d\mid n}\ind_{e\mid m}\ind_{u\in I}G_{d,e}(v),
+ \qquad w_{d,e}=L^C\tau(d)^C\tau(e)^C,
+\]
+where $I$ ranges over integer intervals in $[1,Y]$.
+\begin{theorem}\label{main}
+For every $A>0$, uniformly in the fixed array,
+\[
+ \sum_{X<N\le Y}\left(
+   \sum_{(d,e)\in\R}w_{d,e}\max_I|\D_N(B_{d,e,I})|
+                         \right)^2
+ \ll_{A,C,\delta} X^3 L^{-A}.
+\]
+\end{theorem}
+The maximum is inside both sums. In particular, the theorem controls
+without an entropy loss the value of any signed linear combination
+whose coefficients at $(d,e)$ have total absolute mass at most $w_{d,e}$.
+Allowing several intervals per pair is equivalent up to a constant
+to controlling the sum of total variation and the absolute value
+at one endpoint, by expansion in initial intervals.
+A second array with the opposite orientation on the diagonal can be
+handled by adding the two bounds.
+
+\begin{corollary}\label{barrier}
+For each $K,H>0$, outside $O_{K,H,C,\delta}(XL^{-H})$ targets, every
+real combination $T_N$ as above satisfying $T_N\le P\otimes P$ on
+squarefree-product pairs has $S_N(T_N)<XL^{-K}$. More generally,
+if $T_N+E_N$ is such a minorant with sum at least $XL^{-K}$, then
+$\D_N(E_N)\ge XL^{-K}/2$ outside the same exceptional set.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{main} with $A=H+2K$ and threshold $XL^{-K}/2$.
+Use $S_N^-(T_N+E_N)\le0$ and linearity.
+\end{proof}
+
+\paragraph{Context.}
+The unrestricted version and its approximation consequence appear in
+Section~\ref{all}. The sign device is the zero-shift case of Tao's Goldbach obstruction
+\cite{Tao}. Ford and Maynard \cite{FM} optimize prime detection under
+Type I and Type II hypotheses. Here the information being tested consists
+of concrete divisor sums, with the comparison made on integers averaged
+over the additive target. Shao \cite{Shao} proves averaged Gowers
+uniformity in progressions, including a choice of reduced residue for
+each modulus. Shao and Ter\"av\"ainen \cite{ST} study distribution
+twisted by nilsequences. Our grid estimate concerns a sum of squares
+over frequencies with one common translation per denominator. It does
+not give arbitrary, independently modulated estimates in each residue
+class. Huang and Li \cite{HL} motivate the prime-complement application
+in Section~\ref{app}. No optimality or priority claim is made.
+
+\section{A translated-grid inequality}
+
+For a sequence $a$ supported on the integers in $[1,M]$ write
+$U(t)=\sum_k a(k)\ee(kt)$ on $\T=\mathbb R/\mathbb Z$, with
+$\ee(t)=\exp(2\pi it)$. Define
+\[
+ H_q(U)=\max_{\theta\in\T}\sum_{j=0}^{q-1}|U(\theta+j/q)|^2 .
+\]
+\begin{lemma}\label{grid}
+For $M\ge2$, $Q\ge1$,
+\[
+ \sum_{q\le Q}H_q(U)
+ \ll Q^2\|a\|_2^2+
+ Q\sqrt M\log^{3/2}(2M)\|U\|_\infty\|a\|_2 .
+\]
+\end{lemma}
+\begin{proof}
+Extend $a$ by zero. The Fourier coefficients of $|U|^2$ are
+$C(h)=\sum_k a(k+h)\overline{a(k)}$. Orthogonality gives
+\[
+ \sum_{j=0}^{q-1}|U(\theta+j/q)|^2
+ =q\sum_{q\mid h} C(h)\ee(h\theta).
+\]
+Separate $h=0$ before taking absolute values on the remaining terms.
+The diagonal contributes $\sum_{q\le Q}q\|a\|_2^2$.
+For every nonzero difference, the sum of eligible denominators
+is at most $Q\tau(|h|)$. Thus even with independent translations
+the total off-diagonal contribution in absolute value is at most
+\[
+ Q\sum_{0<|h|<M}\tau(|h|)|C(h)|
+ \le Q\left(2\sum_{h\le M,\ h\ge1}\tau(h)^2\right)^{1/2}
+         \left(\int_\T |U|^4\right)^{1/2}.
+\]
+Use the divisor moment bound proved below and
+$\|U\|_4^2\le\|U\|_\infty\|a\|_2$.
+\end{proof}
+For bounded coefficients with $M\le Y$ and $\|U\|_\infty\ll_D ML^{-D}$ for
+all $D$, only the diagonal imposes a range restriction at this step.
+In particular we do not need a pointwise estimate for $C(h)$.
+
+\begin{lemma}\label{mob}
+For positive integers $s\le Y$, $M=Y/s\ge T_\delta^{1/2}$ and any interval $J_0$, put
+\[
+ U(t)=\sum_{k\le M,\ sk\in J_0}\mu(sk)\ee(kt).
+\]
+Then
+$\|U\|_\infty\ll_{D,\delta} ML^{-D}$ for every $D>0$.
+\end{lemma}
+\begin{proof}
+We may assume $s$ squarefree. Apart from the factor $\mu(s)$ the
+coefficient is $\mu(k)\ind_{(k,s)=1}$. By Euler factors this is the
+Dirichlet convolution of $\mu$ with the indicator of integers $h$
+all of whose prime factors divide $s$. For $h\le\sqrt M$ use
+Davenport's bound \cite{D} on the resulting sums with frequency $ht$.
+For endpoints below $M^{1/4}$ use the trivial bound. The cost per $h$
+is $O_{D,\delta}((M/h)L^{-D-2})$ since $M/h\ge\sqrt M$.
+Here $\log M\ge L^\delta/2$, so Davenport's logarithmic exponent
+can be chosen greater than $(D+2)/\delta$. Summing $1/h$ costs $O(L)$.
+For $h>\sqrt M$ put $\kappa=\delta/2$. The trivial bound summed
+over the support is at most
+\[
+ M^{1-\kappa/2}\prod_{p\mid s}(1-p^{-1+\kappa})^{-1}
+ \le M^{1-\kappa/2}\exp(O_\delta(L^\kappa))\ll_{D,\delta}ML^{-D}.
+\]
+Indeed the $j$th distinct prime divisor is at least $j+1$ and there
+are $O(L)$ of them. Both contributions suffice.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+We use $\|\cdot\|_2$ for counting measure on targets or normalized
+Haar measure on $\T$, as appropriate. All fixed moments of $\tau$
+have logarithmic mean bounds. In detail,
+$\tau(n)^j\le\tau_{2^j}(n)$ for positive integral $j$, where the
+right side counts ordered factorizations. On $p^a$ encode a tuple
+$(b_1,\ldots,b_j)$ of integers in $[0,a]$ by the counts of each
+subset $\{i:b_i\ge t\}$ for $1\le t\le a$. This is injective.
+Summing the ordered factorization function by fixing all but one
+factor gives $\sum_{k\le Z}\tau(k)^j\ll_j Z\log^{2^j-1}(2Z)$.
+Below, fixed powers of $L$ may depend on $C$.
+
+\paragraph{Interval selection.}
+Work with $d\ge e$, the other case following by exchange.
+Discard $(d,e)>1$, which contributes zero by coprimality.
+For each pair put
+$W_{d,e}(N)=\sum_{n+m=N,\ d\mid n,\ e\mid m}|G_{d,e}(m)|^2$.
+Summing without the diagonal condition gives
+\[
+ \sum_{X<N\le Y} W_{d,e}(N)\ll
+ \frac{X^2}{de}\tau(e)^{2C}L^{O_C(1)}.
+\]
+Take $J=\lceil L^B\rceil$ equal bins on $[0,Y]$, assigning endpoints
+consistently. Replace an arbitrary interval by the union of its full
+bins. The omitted portion meets at most two bins, with at most
+$O(X/(Jde)+1)$ admissible summands by the Chinese remainder theorem.
+Here $X/(Jde)\ge T_\delta/J\to\infty$.
+Consequently the maximal error for the pair, in target $\ell^2$ norm,
+is at most
+\[
+ \ll \frac{X^{3/2}}{de\sqrt J}\tau(e)^C L^{O_C(1)}
+\]
+by Cauchy--Schwarz on the omitted summands. Summation with $w_{d,e}$
+costs only further logarithms by the moment bounds and partial summation.
+Choose $B$ sufficiently large. There remain $O(J^2)$ possible intervals,
+so it suffices to prove arbitrary logarithmic savings for a common fixed
+interval $I$, with absolute values still inside the divisor sum.
+Indeed the sum of maxima is bounded by the sum over all these choices
+of the corresponding sums of absolute values.
+
+\paragraph{Removing common factors.}
+Expand $\ind_{(n,m)=1}=\sum_{r\mid(n,m)}\mu(r)$ and truncate at
+$R=L^F$. After the weighted sum over $d,e$, the discarded part at
+each target is bounded by the diagonal sum of
+\[
+ H(n,m)= L^{O_C(1)}(\tau(n)\tau(m))^{O_C(1)}
+             \ind_{\exists r>R:\ r\mid(n,m)} .
+\]
+Here fixed exponents can be chosen by counting divisor pairs and
+common divisors. The support has size $O(X^2/R)$, by summing
+$\lfloor Y/r\rfloor^2$. The fourth moment is $O(X^2L^{O_C(1)})$.
+Cauchy--Schwarz on diagonals and then on the support bounds the
+squared norm by $Y\sum H^2\ll X^3L^{O_C(1)}R^{-1/2}$.
+Choose $F$ after $B$. It remains to obtain arbitrary savings for
+a fixed $r\le R$.
+
+\paragraph{Sampling the convolution.}
+Fix $d$ and group $e$ into $E\le e<2E$ with $E$ a power of two.
+All sums over $e$ below are restricted to admissible pairs.
+Set $s=[r,d]$, $t=[r,e]$, $M=Y/s$ and $q=t/(s,t)$.
+Crucially, $q=e/(e,r)$ since $(d,e)=1$. Write
+\[
+ U(\alpha)=\sum_{k\le M,\ sk\in I}\mu(sk)\ee(k\alpha),\qquad
+ V_e(\alpha)=\sum_{\ell\le Y/t}\mu(t\ell)G_{d,e}(t\ell)\ee(\ell\alpha).
+\]
+The truncated summand for this $r$ without $\mu(r)$, denoted $Z_e(N)$,
+is the $N$th coefficient of $U(s\alpha)V_e(t\alpha)$.
+Parseval and averaging the integral over shifts $j/t$ give
+\begin{align*}
+ \sum_N|Z_e(N)|^2
+ &=\int_\T |V_e(t\alpha)|^2
+   \frac1q\sum_{j=0}^{q-1}|U(s\alpha+j/q)|^2\,d\alpha\\
+ &\le\frac{H_q(U)}q\,\|V_e\|_2^2
+ \ll \frac{X}{E^2} L^{O_{C,F}(1)}\tau(e)^{2C} H_q(U).
+\end{align*}
+We used $q\ge E/R$, $t\ge E$, $\tau(t)\le\tau(e)\tau(r)$
+and the divisor moments. No cancellation is required from $V_e$.
+
+Here $M\ge 2T_\delta/R\ge T_\delta^{1/2}$ for large $X$, and
+$E/M\le R/(2T_\delta)$. Each $q$ occurs at most $R$ times since
+$e/q\mid r$. Apply Lemmas~\ref{grid} and \ref{mob} with $Q=2E$,
+using $\|a\|_2\le\sqrt M$. For every $D>0$,
+\[
+ \sum_e H_{e/(e,r)}(U)
+ \ll_{D,F,\delta} R(E^2M+EM^2L^{-D-2F})
+ \ll_{D,F,\delta} EM^2 L^{-D}.
+\]
+The use of a single $U$ for the entire
+block is essential. The interval discretization made this possible.
+By the triangle inequality and Cauchy--Schwarz,
+\[
+ \left\|\sum_e w_{d,e}|Z_e|\right\|_2
+ \ll \frac{\sqrt X}E L^{O_{C,F}(1)}\tau(d)^C
+ \left(\sum_{e\sim E}\tau(e)^{4C}\right)^{1/2}
+ \left(\sum_e H_{e/(e,r)}(U)\right)^{1/2}.
+\]
+This is $\ll X^{3/2}\tau(d)^C d^{-1} L^{-D'}$ for arbitrary $D'$
+on choosing $D$ large enough. Sum over $d$, the blocks, $r$ and
+the discretized intervals, then square. This proves the theorem.
+\hfill$\square$
+
+
+\section{Removing the squarefree restriction}\label{all}
+Write
+\[
+ \Delta_N(T)=\sum_{n+m=N}\lambda(n)\lambda(m)T(n,m),
+ \qquad R(N)=\sum_{n+m=N}P(n)P(m).
+\]
+Here the sum includes every ordered positive decomposition, including
+a repeated prime. Complete multiplicativity simplifies the Fourier
+sum but introduces a common-divisor issue in both the maximal step
+and the grid spacing.
+
+\begin{theorem}\label{full}
+Theorem~\ref{main} holds with $\Delta_N$ in place of $\D_N$,
+with the same region, even when $(d,e)>1$ is allowed.
+Consequently Corollary~\ref{barrier} also holds with ordinary counting
+measure, $\Delta_N$ and a minorant valid on all positive decompositions.
+\end{theorem}
+\begin{proof}
+Again assume $d\ge e$. In the interval selection argument put
+$g=(d,e)$. Compatible summands now have spacing $de/g$, and
+incompatible congruences contribute zero. The resulting extra factor
+$\sqrt g$ in the norm is harmless. Indeed, for any fixed $k\ge 0$,
+\[
+ \sum_{d,e\le Y}\frac{\tau(d)^k\tau(e)^k\sqrt{(d,e)}}{de}
+ \le \sum_{g\ge1}\frac{\tau(g)^{2k}}{g^{3/2}}
+       \left(\sum_{a\le Y}\frac{\tau(a)^k}{a}\right)^2
+ \ll_k L^{O_k(1)}.
+\]
+After fixing the interval there is no common-factor exclusion to
+expand. Use $s=d$, $t=e$, $M=Y/d$ and replace $\mu$ by $\lambda$
+in both Fourier sums. Uniformly in $I$,
+\[
+ \sup_\alpha\left|\sum_{k\le M,\ dk\in I}\lambda(dk)\ee(k\alpha)\right|
+ \ll_{D,\delta}ML^{-D}.
+\]
+Indeed factor out $\lambda(d)$ and expand
+$\lambda(k)=\sum_{h^2\mid k}\mu(k/h^2)$, as follows on prime powers.
+For $h\le M^{1/4}$ apply Davenport directly at scale
+$M/h^2\ge M^{1/2}$ as in Lemma~\ref{mob}, and sum $h^{-2}$.
+The remaining terms cost $O(M^{3/4})$.
+
+Fix $d,E$ as before and separate the terms by $g\mid d$, $g<2E$.
+For a fixed $g$ put $e=gh$, so $q=h$ in the shift projection.
+The analogue of the Parseval bound is
+\[
+ \|Z_e\|_2^2\ll \frac{Xg}{E^2}\tau(e)^{2C}L^{O_C(1)}H_h(U).
+\]
+The same $U$ works for every $h$. Since $E/M\le 1/(2T_\delta)$ in a nonempty
+block, the grid lemma up to $2E/g$ gives
+$\sum_{h\le 2E/g}H_h(U)\ll (E/g)M^2L^{-D}$ for arbitrary $D$.
+Also $\sum_{h\le 2E/g}\tau(gh)^{4C}
+\ll \tau(g)^{4C}(E/g)L^{O_C(1)}$. Cauchy--Schwarz therefore gives
+\[
+ \left\|\sum_{\substack{e\sim E\\(d,e)=g}} w_{d,e}|Z_e|\right\|_2
+ \ll \frac{X^{3/2}}{d\sqrt g}\tau(d)^C\tau(g)^{2C}L^{-D'}
+\]
+for arbitrary $D'$, still restricting to admissible pairs.
+Summing over $g\mid d$ costs at most an extra $\tau(d)^{2C+1}$.
+Finish as in Theorem~\ref{main}. The comparison measure now has
+density $1-\lambda(n)\lambda(m)$ on all pairs.
+\end{proof}
+
+\subsection{An absolute approximation problem}
+Let $\mathcal T_N$ be the real combinations from Theorem~\ref{full},
+with the array held fixed. Define
+\[
+ \mathcal E(N)=\inf_{T\in\mathcal T_N}
+      \sum_{n+m=N}|P(n)P(m)-T(n,m)|.
+\]
+\begin{corollary}\label{distance}
+For every $A>0$,
+\[
+ 0\le R(N)-\mathcal E(N)\le\sup_{T\in\mathcal T_N}|\Delta_N(T)|,
+ \qquad
+ \sum_{\substack{X<N\le 2X\\2\mid N}}
+ (R(N)-\mathcal E(N))\ll_{A,C,\delta} X^2 L^{-A}.
+\]
+In particular the total optimal error divided by the total error of
+the zero predictor over these even targets is $1+O_A(L^{-A})$
+for any $A$, with $C,\delta$ fixed.
+\end{corollary}
+\begin{proof}
+Zero is admissible. For the reverse bound test the residual against
+$\lambda(n)\lambda(m)$, of modulus one and equal to one on prime
+pairs. Sum and apply Cauchy--Schwarz and Theorem~\ref{full}.
+The denominator is $\gg X^2/L^2$ by taking both primes in
+$(X/2,X]$ and using the prime number theorem.
+\end{proof}
+This conclusion requires no one-sided approximation assumption.
+It also applies when primality on one side is known exactly. Take
+only $e=1$ and $G_{d,1}=P$. The error then reduces to
+\[
+ \sum_{p<N}|P(N-p)-f_N(N-p)|,\qquad
+ f_N(n)=\sum_{d\le X^{1-\eta}}\ind_{d\mid n}
+                  \sum_I a_{d,I,N}\ind_{n\in I},
+\]
+where $\sum_I|a_{d,I,N}|\le w_{d,1}$. The same obstruction follows
+in this special case from the one-modulus Fourier estimate alone.
+The ratio is an aggregate statement and does not assert relative
+control when $R(N)$ is small.
+
+\section{Arithmetic consequences and limits}\label{app}
+\subsection{A prime-complement estimate}
+\begin{corollary}
+For every $A>0$, $0<\eta<1$,
+\[
+ \sum_{X<N\le2X}
+ \left(\sum_{d\le X^{1-\eta}}\max_{z\le N}
+ \left|\sum_{\substack{p<N,\ p\le z\\p\equiv N\bmod d}}
+       \log p\,\mu(N-p)\right|\right)^2\ll_{A,\eta} X^3L^{-A}.
+\]
+\end{corollary}
+\begin{proof}
+Take $e=1$, $G_{d,1}(m)=-P(m)\log m$ and $I=[N-z,N-1]\cap[1,Y]$.
+The omitted primes divide $N$. Their contribution after summing over
+$d$ is at most $\sum_{p\mid N,\ p<N}\log p\,\tau(N-p)=X^{o(1)}$
+by the divisor bound.
+\end{proof}
+This special case also follows directly from Lemma~\ref{mob}
+and Parseval with interval discretization. It concerns almost all
+targets, not the pointwise twisted hypothesis of \cite{HL}.
+
+\subsection{A distribution formula for each parity}
+
+The last corollary controls a difference. We can also evaluate the
+two terms separately. For $\sigma\in\{-1,1\}$ write
+\[
+ A_\sigma(N,d,z)=\sum_{\substack{p<N,\ p\le z\\d\mid N-p\\
+                             \mu(N-p)=\sigma}}\log p,\qquad
+ c_N=\prod_{\ell\nmid N}\left(1-\frac{1}{\ell(\ell-1)}\right)
+\]
+with $\ell$ prime. Define the multiplicative density
+\[
+ g_N(d)=\frac{\mu^2(d)\ind_{(d,N)=1}}{d}
+          \prod_{\ell\mid d}\left(1-\frac1{\ell(\ell-1)}\right)^{-1}.
+\]
+\begin{theorem}\label{dist}
+For every fixed $\eta\in(0,1)$, $A>0$ and either sign,
+\[
+ \sum_{X<N\le2X}\left(
+ \sum_{d\le X^{1-\eta}}\sup_{0\le z\le N}
+ \left|A_\sigma(N,d,z)-\frac{z}{2}c_N g_N(d)\right|
+ \right)^2\ll_{A,\eta}X^3 L^{-A}.
+\]
+\end{theorem}
+In particular, taking $d=1$ and $z=N$ gives a common main term
+$Nc_N/2$ with error $O_K(XL^{-K})$ apart from $O_{H,K}(XL^{-H})$
+targets for any fixed $H,K>0$. Compare the divisibility restrictions
+on squarefree complements studied in \cite{HJ}. The result here
+separates the signs at the cost of an exceptional set.
+The sum over moduli is an absolute error estimate, not a relative
+asymptotic for each modulus.
+
+\begin{proof}
+By $2\ind_{\mu(k)=\sigma}=\mu^2(k)+\sigma\mu(k)$ it remains to
+evaluate the squarefree sum. We detail the averaging input first.
+Let $\vartheta(z;q,a)$ count primes up to $z$ in the indicated
+progression with weight $\log p$, and set
+$E(z;q,a)=\vartheta(z;q,a)-z/\varphi(q)$ for reduced classes.
+For $Q_0=X^{1-\eta/2}$ one has, for every $D>0$,
+\[
+ \sum_{X<N\le Y}\left(\sum_{\substack{q\le Q_0\\(q,N)=1}}
+       \sup_{0\le z\le Y}|E(z;q,N)|\right)^2\ll_{D,\eta} X^3L^{-D}.
+                                                               \tag{1}
+\]
+Indeed take $J=\lceil L^B\rceil$ and first fix a nonzero endpoint
+$z=jY/J$ with $1\le j\le J$. The Barban--Davenport--Halberstam
+theorem \cite{BDH} gives for arbitrary $F>0$
+\[
+ \sum_{q\le Q_0}\sum_{a\bmod q}^{*}|E(z;q,a)|^2\ll_{B,F,\eta}X^2L^{-F}.
+\]
+To see the range, enlarge $Q_0$ to $z/(\log z)^{F+2}$ and use the
+classical bound $O_F(zQ\log z)$ there. Passing from von Mangoldt
+weights costs $O(Q_0 X L^4)$ in the squared norm by the trivial
+prime power count. For $Q\le q<2Q$, $q\le Q_0$, Cauchy--Schwarz
+costs $O(Q)$ and each residue occurs $O(X/Q)$ times as $N$ varies.
+Thus the squared target norm for this block is $O(X^3L^{-F})$.
+There are $O(L)$ blocks. Sum norms over endpoints as well.
+By monotonicity the interpolation cost per target is at most
+$(Y/J)\sum_{q\le Q_0}1/\varphi(q)\ll XL/J$, using
+$q/\varphi(q)=\sum_{b\mid q}\mu^2(b)/\varphi(b)$ and the convergence
+of $\sum_b1/(b\varphi(b))$. Choose $B$ and then $F$ large enough.
+
+Only squarefree $d$ matter. Remove all $p\mid N$, at total cost
+$X^{o(1)}$ per target over $d$, as above. Expand
+$\mu^2(N-p)=\sum_{r^2\mid N-p}\mu(r)$ up to $R=L^B$.
+The total absolute truncation error over $d$ is at most
+\[
+ L\sum_{r>R}^{\sqrt Y}\sum_{k\le Y/r^2}\tau(r^2 k)
+ \ll X L^2 R^{-1/2}
+\]
+since $\tau(r^2)\ll r^{1/2}$. We can choose $B$ anew.
+For the remaining primes the modulus $q=[d,r^2]$ is coprime to
+$N$ and at most $Q_0$. Reintroducing primes $p<N$ dividing $N$ into the
+reduced progression counts costs at most $R X^{o(1)}$ per target.
+For each fixed $r,q$, $q/d$ divides $r^2$, so the multiplicity
+is at most $\tau(r^2)$. Thus (1) with a larger saving replaces all
+counts by $z/\varphi(q)$. At $z=N$ the strict condition $p<N$
+is automatic for composite $N$; for prime $N$ the single boundary
+prime can be removed separately. For every $q$ with $(q,N)=1$ it is
+counted at $z=N$, so this correction costs at most
+$R X^{1-\eta} L$ per target.
+
+Extending the density series to infinity costs, before multiplying
+by $z$, at most
+\[
+ \sum_{r>R}\frac1{\varphi(r^2)}
+ \sum_{d\le X^{1-\eta}}\frac{\varphi((d,r^2))}{\varphi(d)}
+ \ll L\sum_{r>R}\frac{\tau(r^2)}{\varphi(r^2)}
+ \ll L R^{-1/2}.
+\]
+For the first bound group by $b=(d,r^2)$ and use
+$\varphi(bk)\ge\varphi(b)\varphi(k)$. For the second use
+$r^2/\varphi(r^2)\le\tau(r^2)\ll r^{1/4}$.
+For squarefree $d$ coprime to $N$ the resulting coefficient is
+\[
+ \sum_{(r,N)=1}\frac{\mu(r)}{\varphi([d,r^2])}
+ =\frac1{\varphi(d)}\prod_{\ell\mid d}(1-1/\ell)
+ \prod_{\ell\nmid dN}\left(1-\frac1{\ell(\ell-1)}\right)
+ =c_Ng_N(d).
+\]
+For $(d,N)>1$ it is zero by the reduced-class restriction.
+This proves the assertion.
+\end{proof}
+
+For even $N$ all prime factors of $N-p$ except the exceptional
+case $p=2$ are odd. Although primes belong to the negative sign,
+so do squarefree products of three, five or more primes. In particular
+Theorem~\ref{dist} cannot isolate the prime contribution by sign alone.
+
+\subsection{Products of divisor squares}
+Let $D_1,D_2\ge1$ satisfy
+\[
+ (D_1D_2)^2\le X/T_\delta .
+\]
+For complex coefficients of modulus at most one, chosen afresh for
+each $N$, consider
+\[
+ W_N(n,m)=\left|\sum_{i\mid n,\ i\le D_1}a_{i,N}\right|^2
+          \left|\sum_{j\mid m,\ j\le D_2}b_{j,N}\right|^2 .
+\]
+Then $\sum_N\sup_{a,b}|\D_N(W_N)|^2\ll X^3L^{-A}$ on the stated
+target range for every $A$. Indeed collecting least common multiples
+gives $d\le D_1^2$, $e\le D_2^2$ with coefficients bounded by
+$\tau(d)^2\tau(e)^2$. Use Theorem~\ref{main} with $G=1$.
+In particular both lengths may be $X^{1/4-\epsilon}$ for fixed $0<\epsilon<1/4$.
+The same bound holds with $\Delta_N$ by Theorem~\ref{full}.
+A positive square need not be a minorant. Corollary~\ref{barrier}
+applies to signed combinations satisfying the pointwise inequality,
+including polylogarithmically many bounded multiples of these products.
+
+\subsection{An endpoint obstruction to extending the estimate}
+The squarefree maximal theorem cannot hold with arbitrary logarithmic savings
+if the long divisor is allowed up to $D=X/L^B$ for fixed $B>0$.
+Take $e=1$, $G=1$ and $I_d=\{d\}$. Each admissible pair
+$n=d\le D$, $m=N-d$ with $\mu^2(dm)=1$ contributes one to the sum
+of absolute values. There are $\gg DX$ such pairs even with $N$ even.
+Indeed take odd $d\le D$ and odd $X<m\le 3X/2$.
+For each odd prime $p$, violations require $p^2\mid d$, $p^2\mid m$
+or $p\mid d,m$. Each fixed finite list of local conditions has
+positive limiting density by the Chinese remainder theorem, bounded
+below independently of the list by $\prod_{p>2}(1-3/p^2)>0$ relative
+to odd pairs. The number of violations at primes above $Z$ is
+$O(DX\sum_{p>Z}p^{-2})$ by counting multiples in the enclosing box.
+Cauchy--Schwarz now gives a lower bound $\gg XD^2$ for the squared
+norm. This example uses the freedom to select a singleton interval.
+
+\begin{proposition}\label{edge}
+For the unrestricted sum the obstruction persists in a balanced
+box. Fix $B>0$ and put $Z=\lfloor\sqrt{X/L^B}\rfloor$. For every
+$X<N\le2X$ one has, with $G=1$,
+\[
+ \sum_{Z/2<d,e\le Z}\max_I|\Delta_N(B_{d,e,I})|\gg Z^2.
+\]
+\end{proposition}
+\begin{proof}
+There are $\gg Z^2$ coprime pairs in this box by M\"obius inversion
+(the count is $Z^2/(4\zeta(2))+O(Z\log Z)$). For each such pair
+choose the unique $1\le n\le de$ with $d\mid n$, $e\mid N-n$.
+We have $de<N$, so $m=N-n>0$. Select the singleton containing
+the required coordinate $u$. The summand has modulus one.
+\end{proof}
+Thus the squared norm is $\gg X^3/L^{2B}$ even on even targets.
+No fixed logarithmic buffer permits arbitrary savings in this
+maximal estimate. This argument does not constrain fixed intervals.
+
+\begin{theorem}[Square boxes]\label{sharp}
+Let $Z=Z(X)\ge1$. In either Theorem~\ref{main} or
+Theorem~\ref{full} replace $\R$ by the full box $d,e\le Z$.
+The estimate holds for every $A>0$ uniformly over the prescribed
+arrays if and only if
+\[
+                 Z^2 L^B/X\longrightarrow0\qquad
+                    \text{for every fixed } B>0 .
+\]
+Necessity holds already for $G=1$ on even targets, omitting the
+weights $w_{d,e}$ and using one common prefix per scale $X$.
+\end{theorem}
+\begin{proof}
+For sufficiency, eventually $Z\le\sqrt X$. In the two proofs take
+$\delta=1/2$ in Lemma~\ref{mob}. Its length requirement holds since
+$M\ge2\sqrt X/R$ even after the common-divisor expansion.
+Every other use of $T_\delta$ in the interval and Fourier estimates
+can be replaced by $X/Z^2$. Indeed $X/(Jde)\ge X/(JZ^2)$ and
+$E/M\le RZ^2/(2X)$, with $R=1$ in the unrestricted proof.
+The assumed limit absorbs every fixed logarithmic loss.
+
+If the condition fails, along a sequence tending to infinity
+$Z^2\ge X/L^B$ for some fixed $B>0$, increasing $B$ to absorb a
+constant. Put $W=\lfloor\sqrt{X/L^B}\rfloor$ and $H=X/W$.
+Consider odd quadruples $(d,e,k,l)$ with
+\[
+  3W/4<d,e\le W,\qquad 3H/4<k,l\le H,
+  \qquad \mu^2(dekl)=1 .
+\]
+There are $\gg W^2H^2=X^2$ such quadruples. Indeed for any odd
+prime $p$ the allowed local density is
+$(1-1/p)^4(1+4/p)$, since at most one coordinate can have
+valuation one and all others must have valuation zero. The product
+is positive. Impose finitely many restrictions by the Chinese
+remainder theorem. For $p>P$ count the four possible square
+divisibilities and six pairwise common factors in the enclosing
+box starting at one. Their total cost is
+$O(X^2\sum_{p>P}p^{-2})$. Take $P$ sufficiently large and fixed.
+
+Each quadruple gives $n=dk$, $m=el$ and an even $X<N=n+m\le2X$.
+By symmetry keep $d\ge e$ at a loss of at most a factor two.
+Partition $[1,X]$ into $O(X/W^2)$ consecutive bins of length
+at most $W^2/2<de$. Some common bin contains the first coordinate
+of $\gg XW^2$ such quadruples. Since $(d,e)=1$, each $(N,d,e)$
+admits at most one solution with $n$ in that bin. Thus its discrepancy
+has modulus one there for either measure. Writing the bin as the
+difference of two prefixes and summing absolute values, one common
+prefix retains at least half the lower bound. Cauchy--Schwarz over
+targets gives a squared norm $\gg XW^4\gg X^3L^{-2B}$, contradicting
+the estimate for $A>2B$ along this sequence.
+\end{proof}
+The equivalence is for the maximal discrepancy. It asserts no
+converse for the construction of useful prime minorants.
+
+\paragraph{Scope of the result.}
+For comparison, Theorem 1.1 of the
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Ordinary-two-point-correlations-of-multiplicative-functions-September-24-2026/final.pdf}{OpenAI two-point manuscript}
+uses fixed positive slopes and fixed intercepts. The reflected
+form $N-n$ has negative slope and moving intercept. We use neither
+that assertion nor GRH. Our averaging over targets still leaves
+exceptional values. Nor can $G$ be freely reselected for each $N$:
+at $d=e=1$ the choice $G_N(m)=\mu(m)\mu(N-m)$ for $m<N$
+removes all signs on the support. No claim about the full Chen
+sieve, the optimum of a continuous program, or a proof for every
+even target follows.
+
+\paragraph{Status.}
+This is a local exploratory manuscript developed and written with
+substantial assistance from OpenAI Codex. Neither priority nor
+independent peer review is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BDH} E. Smith, A generalization of the Barban--Davenport--Halberstam theorem to number fields, \href{https://arxiv.org/abs/1210.3862}{arXiv:1210.3862}, equation (1) in the introduction.
+\bibitem{HJ} S. Hathi and D. R. Johnston, On the sum of a prime and a
+square-free number with divisibility conditions,
+\href{https://arxiv.org/abs/2109.11883}{arXiv:2109.11883}.
+\bibitem{D} H. Davenport, On some infinite series involving arithmetical
+functions (II), Quart. J. Math. 8 (1937), 313--320.
+\bibitem{FM} K. Ford and J. Maynard, On the theory of prime producing
+sieves, \href{https://arxiv.org/abs/2407.14368}{arXiv:2407.14368}.
+\bibitem{HL} J.-J. Huang and H. Li, On the connection between the Goldbach
+conjecture and the Elliott--Halberstam conjecture,
+\href{https://arxiv.org/abs/2005.03811}{arXiv:2005.03811}.
+\bibitem{Shao} X. Shao, Gowers norms of multiplicative functions in
+progressions on average, \href{https://arxiv.org/abs/1607.01814}{arXiv:1607.01814}.
+\bibitem{ST} X. Shao and J. Ter\"av\"ainen, The Bombieri--Vinogradov
+theorem for nilsequences, \href{https://arxiv.org/abs/2006.05954}{arXiv:2006.05954}.
+\bibitem{Tao} T. Tao,
+\href{https://terrytao.wordpress.com/2014/07/09/the-parity-problem-obstruction-for-the-binary-goldbach-problem-with-bounded-error/}{The parity problem obstruction for the binary Goldbach problem with bounded error}, 2014.
+\end{thebibliography}
+
+\clearpage
+\appendix
+\section{Finite checks and their scope}
+Run \texttt{python verify.py} with Python 3.10 or later and assertions
+enabled. Also run \texttt{python verify\_product.py}.
+For all $3^6$ ternary sequences of length six, the latter checks
+the autocorrelation identity at four quarter-turn shifts for
+$q=1,\ldots,7$ by exact residue sums. It checks the bound before
+Cauchy--Schwarz for maxima over those four shifts and constructs
+25,364 witnesses for Proposition~\ref{edge}. These finite tests
+do not replace the uniform argument for all real shifts.
+No third-party libraries are required. The script uses exact
+rational arithmetic for an auxiliary collision test and local
+densities. It checks the following identities or bounds.
+\begin{itemize}
+\item For each $J=37,64,101$ and $1\le q,r\le32$, the number of
+ordered pairs in a common arc is at most $(q,r)+2qr/J$ for the
+chosen translations (seed 247). This gives 3,072 tests.
+\item For $d,e,r\le33$ with $(d,e)=1$, the multiset of shifts
+$sj\bmod t$ for $0\le j<t$ has precisely $e/(e,r)$ values with
+equal multiplicity (22,671 tests). A second loop checks the
+unrestricted projection with $s=d,t=e$.
+\item Restricting the Euler products and squarefree divisors to
+$2,3,5,7$ gives 256 exact comparisons, including nonreduced cases.
+\end{itemize}
+
+For an illustration of Theorem~\ref{dist} take
+$N_j=X+2\lfloor jX/200\rfloor$, $1\le j\le100$.
+For each sign we average the 100 individual ratios
+$2A_\sigma(N_j,1,N_j)/(N_jc_{N_j})$. Logarithms and the product
+are evaluated in floating point. Truncating the product at $10^5$
+changes it by at most $10^{-5}$ times the truncated product, since
+$\sum_{k>10^5}1/(k(k-1))=10^{-5}$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$X$ & $\sigma=+1$ & $\sigma=-1$\\
+\midrule
+500 & 0.890772 & 1.022537\\
+2,000 & 0.934807 & 1.016084\\
+8,000 & 0.975542 & 1.001659\\
+32,000 & 0.991167 & 0.997836\\
+\bottomrule
+\end{tabular}
+\end{center}
+The targets have structured spacing and may share local factors.
+The smallest sample shows an appreciable deficit for the positive
+sign. These averages neither measure the maximal error over moduli
+nor certify an asymptotic rate. The proofs use none of these data.
+
+
+\end{document}
