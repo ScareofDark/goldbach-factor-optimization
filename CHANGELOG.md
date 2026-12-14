@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-14 · Research progress
+
+- Added a [public summary of the internal review](research/2026-12-14.md), including the scope of finite checks and the remaining pointwise question. No manuscript, registered claim, or review status changed.
+
 ## 2026-12-13 · Reproduction and review infrastructure
 
 - Moved the four public manuscripts into numbered directories. Retained the original PDF and TeX contents. [Prior layout and immutable paper links](https://github.com/ScareofDark/goldbach-factor-optimization/tree/d4fdb08f2924528cc0c76e0ef1141e6bb4d9c5ad).

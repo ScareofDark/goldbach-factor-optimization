@@ -2,7 +2,7 @@
 
 Four AI-assisted working papers in analytic number theory and optimization. **The binary Goldbach conjecture remains open in this project.** All manuscripts await independent mathematical review.
 
-[Claim register](references/README.md) · [Research log · 2026-12-13](research/2026-12-13.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Review protocol](reviews/README.md)
+[Claim register](references/README.md) · [Research log](research/2026-12-14.md) · [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) · [Review protocol](reviews/README.md)
 
 ## Research tracks
 
@@ -15,9 +15,13 @@ Four AI-assisted working papers in analytic number theory and optimization. **Th
 
 The factor-pattern draft gives $0.1278686<C_\infty<0.196025$ for a continuous model. These constants give no positive lower bound for the actual count of prime pairs.
 
-### 12.13 · 研究进展
+### 12.14 · 研究进展
 
-四篇工作稿共 46 页。另有一份未公开草稿，尝试把 [Akeno 的分布估计](https://arxiv.org/abs/2606.29559v2) 从 $\theta<1/6$ 扩展到 $\theta<5/24$。该推导仍待独立复核。这个指数衡量几乎所有目标下能研究的模数范围，仍允许例外偶数，无法换算为证明完成度。[阅读完整记录](research/2026-12-13.md)
+今天的内部审查修正了一处估计的适用条件，并记录了 27 条通过 Lean 检查的有限命题。它们只覆盖局部推导。我们仍无法排除个别偶数没有素数表示的可能。
+
+The four public papers and their 37 registered statements are unchanged. The Lean checks belong to a separate internal project. Public CI does not run them or certify the analytic arguments.
+
+[12 月 14 日 · 审查与验证范围](research/2026-12-14.md) · [12 月 13 日 · 四篇工作稿](research/2026-12-13.md)
 
 ## Reproduce the work
 
