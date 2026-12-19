@@ -1,6 +1,6 @@
 # Working on Goldbach Research
 
-Only four public manuscripts belong here. Keep unpublished drafts, private reviews and credentials outside every public branch. Preserve author order and disclosure. Record substantial AI assistance.
+Five public manuscripts belong here. The two-frequency supplement accompanies paper 05. Keep unpublished drafts, private reviews and credentials outside every public branch. Preserve author order and disclosure. Record substantial AI assistance.
 
 1. Research proposes a statement and its quantifiers. Check the existing register before assigning a permanent ID.
 2. Proof work spells out each input, its exact range, and every change to constants or exceptional sets.

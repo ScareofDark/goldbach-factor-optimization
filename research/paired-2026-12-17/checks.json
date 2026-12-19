@@ -1,0 +1,126 @@
+{
+  "tables": 18564,
+  "moment_classes": 18354,
+  "limit": 4096,
+  "full_unit_support": {
+    "tested": 2046,
+    "linear_positive": 1217,
+    "quadratic_positive": 1464,
+    "cubic_score_positive": 2046,
+    "a_minus_h_positive": 2046,
+    "a_minus_half_c_positive": 2046,
+    "a_minus_quarter_d_positive": 2046,
+    "cubic_interval_positive": 2046,
+    "exact_positive": 2046
+  },
+  "witness": {
+    "N": 1872,
+    "cases": [
+      {
+        "pairs": [
+          [
+            5,
+            1867
+          ],
+          [
+            3,
+            1869
+          ],
+          [
+            17,
+            1855
+          ],
+          [
+            105,
+            1767
+          ],
+          [
+            273,
+            1599
+          ],
+          [
+            429,
+            1443
+          ],
+          [
+            561,
+            1311
+          ],
+          [
+            357,
+            1515
+          ]
+        ],
+        "prime_pairs": [
+          [
+            5,
+            1867
+          ]
+        ],
+        "moments": [
+          16,
+          16,
+          16,
+          24,
+          16,
+          24,
+          40,
+          24,
+          24,
+          40
+        ],
+        "fourth": 40
+      },
+      {
+        "pairs": [
+          [
+            257,
+            1615
+          ],
+          [
+            563,
+            1309
+          ],
+          [
+            607,
+            1265
+          ],
+          [
+            827,
+            1045
+          ],
+          [
+            195,
+            1677
+          ],
+          [
+            627,
+            1245
+          ],
+          [
+            651,
+            1221
+          ],
+          [
+            759,
+            1113
+          ]
+        ],
+        "prime_pairs": [],
+        "moments": [
+          16,
+          16,
+          16,
+          24,
+          16,
+          24,
+          40,
+          24,
+          24,
+          40
+        ],
+        "fourth": 32
+      }
+    ]
+  }
+}

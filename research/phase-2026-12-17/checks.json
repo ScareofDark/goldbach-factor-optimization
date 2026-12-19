@@ -1,0 +1,16 @@
+{
+  "crt": 124,
+  "exponent_cases": 9575,
+  "rank_counts": {
+    "0": 736,
+    "1": 1796,
+    "2": 1475,
+    "3": 4154
+  },
+  "rank_ratios": {
+    "2": "805/499",
+    "3": "1215/1519"
+  },
+  "signed_rounding": 158175,
+  "vaughan_formal_log": 7086
+}

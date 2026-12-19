@@ -1,0 +1,629 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\Sg}{\mathfrak S}
+\newcommand{\e}{\mathrm e}
+\newcommand{\ii}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\LL}{\mathcal L}
+\setlength{\emergencystretch}{2em}
+\title{Shifted prime sums and the distribution of\\Goldbach primes in residue classes}
+\author{ScareofDark \quad Shenlin \quad uouoi\\[4pt]Kun \quad CZillion \quad Folium Perillae}
+\hypersetup{pdfauthor={ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae},pdftitle={Shifted prime sums and the distribution of Goldbach primes in residue classes}}
+\date{Working paper 05, 19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine a rational spacing estimate of Akeno with the exponential
+sum theorem of Maynard, Pandey and Radziwi\l\l. The resulting estimate
+for translated rational grids gives a proposed improvement of the
+level of distribution of Goldbach primes in Akeno v2 from $1/6$ to every exponent
+below $5/24$. The residue class may depend on the target and the modulus.
+An application of Akeno's polynomial sieve gives at most ten prime
+factors for $2p_1p_2+1$ for almost all targets divisible by six.
+These arguments use no zero hypothesis. Separately, assuming (Z) for all
+Dirichlet characters, we propose levels below $1/4$ with a maximal
+cutoff and below $1/3$ for a fixed pair of classes. All results
+allow exceptional additive targets.
+\end{abstract}
+
+\section{Results and scope}
+Write $L=\log(2X)$, $\e(t)=\exp(2\pi i t)$,
+$c_s(t)=\sum_{u\bmod s}^*\e(ut/s)$, and
+\[
+ \Sg(N)=\sum_{s\ge1}\frac{\mu^2(s)c_s(N)}{\varphi(s)^2},
+ \qquad \psi_N(d)=\#\{l\bmod d:(l(N-l),d)=1\}.
+\]
+A maximum over these classes is zero if the set is empty. In particular
+no quotient by zero is evaluated. Put $P_0(n)=\ii_{n\ {\rm prime}}\log n$.
+For a weight $w(m,n)$ define
+\[
+ R_{d,l}(N;w)=
+ \sum_{\substack{m+n=N\\m\equiv l\bmod d}}
+ P_0(m)P_0(n)w(m,n)
+ -\frac{\Sg(N)}{\psi_N(d)}\sum_{m+n=N} w(m,n)
+\]
+with positive integer summands. Throughout $X/2<N\le X$.
+\begin{theorem}\label{adaptive}
+Let $w=w_1(m/X)w_2(n/X)$ with fixed smooth functions supported in
+$[\eta,1]$, $\eta>0$. For fixed $A>0$, $j\ge0$, $0<\theta<5/24$,
+outside $O(XL^{-A})$ integers $N$,
+\begin{equation}\label{goal}
+ \sum_{d\le X^\theta}\tau(d)^j
+ \max_{(l(N-l),d)=1}|R_{d,l}(N;w)|\ll XL^{-A}.
+\end{equation}
+The same holds with both $P_0$ replaced by $\Lambda$.
+Using only the classical prime exponential sum exponent in the
+minor-arc argument gives $\theta<1/5$.
+\end{theorem}
+The benchmark is \cite[Theorem 1.1]{A}, version 2. We use its major-arc
+lemmas and change the minor-arc estimate. The saving comes from
+retaining the distance to the rational approximant at \emph{each}
+translated frequency. In particular the major arcs need only have
+parameter $X^{\theta+\rho}$, for small $\rho>0$.
+Theorem~\ref{adaptive} is independent of the zero hypothesis used later.
+Throughout, implicit constants may depend on fixed exponents and weights.
+An upper bound on the number of prime powers with exponent at least two
+gives a total cost $O(X^{1/2+\theta+o(1)})$ in changing the prime weights.
+
+\begin{corollary}\label{poly}
+Let $f\in\mathbb Z[x,y]$ have total degree $g\ge1$, be irreducible
+over $\mathbb Q$, depend on both variables and not be a polynomial in
+$x+y$. Restrict to $N$ for which at every prime $\ell$ some units
+$a,b\bmod\ell$ satisfy $a+b=N\bmod\ell$ and $f(a,b)\ne0\bmod\ell$.
+For any integer
+\[
+ k>\frac{24g}{5}-1+\frac{\log4}{\log3}
+\]
+all but $O_{A,f,k}(XL^{-A})$ such $N$ have a representation $N=p_1+p_2$
+by primes with $f(p_1,p_2)\ne0$ and $\Omega(|f(p_1,p_2)|)\le k$,
+counting multiplicities. For $f=2xy+1$ this gives $k=10$.
+\end{corollary}
+For this example the local conditions are exactly $6\mid N$.
+At 2 they force evenness, at 3 the product of the two units must be
+$-1$, and at $\ell\ge5$ there are at least $\ell-2>2$ choices before
+excluding at most two roots. The polynomial is irreducible by primitivity
+as a linear polynomial in $y$. The general bound in \cite[Theorem 1.3]{A}
+is $6g+1$, giving 13 here. We make no improvement claim for Akeno's
+separate switched result on $x-y+1$.
+
+\section{Counting the rational approximants}
+For $D\le X$, $d\sim D$ means $D\le d<2D$. We include all classes,
+including zero. We give the counting argument to expose the dependence
+on the approximation error.
+\begin{lemma}\label{count}
+Suppose $|\alpha-a/q|\le q^{-2}$, $(a,q)=1$, $1\le R,D\le X$ and
+$0<\Delta\le1$. The number of tuples $(d,b,r,u)$ with $d\sim D$,
+$0\le b<d$, $r\sim R$, $u\in\mathbb Z$ and
+$|\alpha+b/d-u/r|\le\Delta$ is
+\[
+ \ll_\epsilon X^\epsilon RD(1/q+q\Delta+RD\Delta).
+\]
+\end{lemma}
+\begin{proof}
+This is the counting bound of \cite[Lemma 2.4]{A}. We include a proof
+that groups equal fractions before applying spacing.
+Reduce $u/r-b/d=c/h$ with $h>0$. Then $h<4RD$. For fixed $c/h,d,b$,
+write $r_0$ for the reduced denominator of $c/h+b/d$. Only multiples
+of $r_0$ can occur as $r$, giving at most $2R/r_0$ choices, each
+determining $u$. Set $g=(h,d)$, $v=cd/g+bh/g$, $t=(v,hd/g)$.
+Then $r_0=hd/(gt)$. As $(v,h/g)=1$, we have $t\mid d$ and $(t,h/g)=1$.
+For each possible $t$, the condition $t\mid v$ specifies one class of
+$b$ modulo $t$. Hence the multiplicity for a fixed reduced fraction is
+\[
+ \le \frac{2R}h\sum_{d\sim D}\tau(d)(h,d)
+ \ll X^{o(1)} RD/h .
+\]
+Indeed $(h,d)=\sum_{z\mid h,z\mid d}\varphi(z)$ and the number of
+multiples of $z$ is at most $2D/z$. For $H\le h<2H$ the reduced
+fractions are $1/(4H^2)$-separated. Thus there are
+$O(1+H^2\Delta)$ of them. When $H\ge q/4$ the first term costs
+$O(X^{o(1)}RD/q)$. Otherwise any such fraction satisfies
+$\Delta\ge1/(hq)-1/q^2\ge1/(2hq)$, so the first term costs
+$O(X^{o(1)}RDq\Delta)$. The second term costs
+$O(X^{o(1)}RDH\Delta)$. Sum the dyadic blocks.
+\end{proof}
+
+\begin{lemma}\label{grid}
+With $\alpha,a,q,D$ as above and $S(\xi)=\sum_n\Lambda(n)w_1(n/X)\e(n\xi)$,
+\[
+ \sum_{d\sim D}\sum_{b\bmod d}|S(\alpha+b/d)|^2
+ \ll_\epsilon X^{2+\epsilon}
+ (D/q+qD/X+D^2X^{-5/12}).
+\]
+\end{lemma}
+\begin{proof}
+By partial summation and Minkowski it suffices to use sharp sums over
+$n<T$ for $\eta X\le T\le X$. For each $\xi=\alpha+b/d$ choose
+$(u,r)=1$, $r\le\sqrt T$, $|\xi-u/r|\le1/(r\sqrt T)$ by Dirichlet.
+Write $B=r\max(1,T|\xi-u/r|)$ and $Y=T^{5/12}$.
+Theorem 1.1 of \cite{MPR} gives
+\[
+ T^{-2}\left|\sum_{n<T}\Lambda(n)\e(n\xi)\right|^2
+ \ll T^{o(1)}(B^{-1}+Y^{-1}).
+\]
+The floor $Y^{-1}$ and all $B>Y$ cost $O(T^{o(1)}D^2/Y)$.
+For $B\asymp U\le Y$, $r\asymp R$, apply Lemma~\ref{count} with
+$\Delta=2U/(RT)$ and multiply by $1/U$. Up to $X^{o(1)}$ this gives
+\[
+ \frac{RD}{Uq}+\frac{qD}T+\frac{RD^2}T
+ \ll \frac Dq+\frac{qD}X+\frac{D^2}Y
+\]
+since $R\le2U$ and $Y^2\le T$. The dyadic losses are absorbed in
+$X^\epsilon$. Using instead equation (1.1) of \cite{MPR} gives the same
+proof with $Y=T^{2/5}$.
+\end{proof}
+
+\section{Passing to the distribution theorem}
+\begin{proof}[Proof of Theorem~\ref{adaptive}]
+Take $D=X^\theta$, $P=DX^\rho$ with $\rho>0$ sufficiently small that
+$\theta\le9/40-2\rho$, $2\theta+\rho<5/12$ and $\theta+\rho<1/2$.
+Use the arcs of \cite[(23)]{A}, of radii $P/(qX)$ about reduced fractions
+of denominators $q\le P$. On the complement $\mathfrak m$ choose
+$P\le q\le X/P$ approximating $\alpha$ to $q^{-2}$. Lemma~\ref{grid}
+summed over dyadic $d$ gives uniformly there
+\[
+ \sum_{d\le D}\sum_{b\bmod d}|S(\alpha+b/d)|^2
+ \ll X^{2+o(1)}(X^{-\rho}+X^{2\theta-5/12}).
+\]
+Set $T_2(\alpha)=\sum_n\Lambda(n)w_2(n/X)\e(n\alpha)$ and
+$I_{d,b}(N)=\int_{\mathfrak m} S(\alpha+b/d)T_2(\alpha)\e(-N\alpha)\,\dd\alpha$.
+The sum of the maximal minor-arc errors is bounded by
+$\sum_{d\le D}d^{-1}\sum_b |I_{d,b}(N)|$. Its squared target norm
+by Cauchy and Bessel is at most
+\[
+ \left(\sum_{d\le D}1/d\right)
+ \int_{\mathfrak m}|T_2(\alpha)|^2
+       \sum_{d\le D}\sum_b |S(\alpha+b/d)|^2\,\dd\alpha
+ \ll X^{3-\rho/2},
+\]
+since $\int |T_2|^2\ll XL^2$. This replaces \cite[Lemma 3.9]{A}.
+For the major-arc comparison we now use $P_0$ in the first factor and retain $\Lambda$ in the second. The same minor-arc estimate holds on removing higher prime powers from the first factor since their
+Fourier sum is $O(\sqrt X L^2)$ and $D^2X L^4$ is harmless.
+
+For clarity we specify precisely the external major-arc input.
+Use \cite[Lemmas 3.11 and 3.12]{A} with the one-factor choice
+$\beta=\Lambda$ in that paper. These give numbers $M_1(d,N)$ independent
+of $l$ such that the sum over $N,d$ of the maximum over admissible $l$
+of the absolute major-arc error from $M_1$ is $\ll_B X^2 L^{-B}$
+for every $B$. The restriction of Lemma 3.12 is $\theta\le9/40-2\rho$,
+and $P\le X^{9/40-\rho}$, $PD\le X^{9/20-3\rho}$ as required.
+This choice of the two weights agrees with \cite[(22)]{A}. We use
+the range reset at the beginning of \cite[Section 3.3]{A} and the
+individual hypotheses of the two major-arc lemmas.
+Consequently outside $O_B(XL^{-B})$ targets the unweighted sum of
+maximum errors from $M_1$ is $\ll_B XL^{-B}$, by first taking
+the major-arc exponent larger than $2B$.
+
+Combine the major and minor arcs first. Replacing $\Lambda$ by
+$P_0$ in the second factor of the full convolution then costs at most
+$O(D\sqrt X L^3)$ in the sum of maxima, by counting higher prime
+powers at each fixed target. This step needs no separate pointwise
+estimate of a major-arc integral for prime powers.
+At each modulus replace $M_1$ by the average over admissible classes
+at a cost at most twice the maximum error. With prime-only weights all
+summands are in admissible classes since $\eta X>D$.
+The total mass equals $\Sg(N)\sum_{m+n=N}w(m,n)+O_B(XL^{-B})$
+outside $O_B(XL^{-B})$ targets. Indeed for even $N$ apply
+\cite[Lemma 3.13, (31)]{A} for one factor. The right side there
+retains $\Lambda(n)$ inside the smooth sum. Replace it by 1 by the
+prime number theorem and partial summation, uniformly in $N$ since
+the translated product of weights has bounded variation. For odd
+$N$ the prime-only sum vanishes for large $X$ and $\Sg(N)=0$.
+Here and below one can increase $B$ at will. For nonempty classes
+$1/\psi_N(d)\ll\tau(d)^2/d$ by the local factors.
+This proves the unweighted assertion. The individual error is
+$\ll XL^{O(1)}\tau(d)^2/d$ by trivial counting and $\Sg(N)\ll L^{O(1)}$.
+Cauchy applied to $\sum_d\tau(d)^j\max_l|R_{d,l}|$ and the standard
+bound $\sum_{d\le X}\tau(d)^C/d\ll_C L^{O_C(1)}$ give \eqref{goal}.
+For the fallback exponent replace $5/12$ throughout by $2/5$.
+\end{proof}
+
+\section{The polynomial application}
+\begin{proof}[Proof of Corollary~\ref{poly}]
+In the notation of \cite[Section 4.1]{A}, set
+\[
+ Y=\max_{1\le m,n\le X}|f(m,n)|\asymp X^g .
+\]
+Choose
+$0<\gamma<5/(24g)$ sufficiently close to the upper limit.
+Take $\alpha=\gamma/4$ and $\alpha<\beta<\gamma$ close to $\gamma$.
+Use the function
+\[
+ F(u)=\frac{(\beta-u)_+}{(k+1)\beta-1}\quad(u\ge0).
+\]
+The denominator is positive. Choose $g\gamma<\theta<5/24$. We give the parameter change
+in the proof of \cite[Lemma 4.6]{A}, whose statement requires
+$\gamma<1/(6g)$. Let $z=Y^\alpha$, $D=Y^\gamma\le X^\theta$.
+Use the nonnegative smooth $w$ of \cite[Section 4.1]{A}, positive
+on $(1/10,2/10)$ and supported on its closure. Insert a smooth
+$w_1$ supported on $[1/20,19/20]$, equal to one on $[1/10,9/10]$.
+Weight each $|f(m,n)|$ for $m+n=N$ by $P_0(m)P_0(n)w(n/X)$.
+For the sieve, zero values can be moved to the product of all
+primes up to $D$, preserving every squarefree divisibility test
+used below and leaving them excluded by the small primes.
+
+Let $\Omega(d;N)$ be the set of admissible classes $l$ satisfying
+$f(l,N-l)\equiv0\bmod d$, and $G(d)=|\Omega(d;N)|/\psi_N(d)$
+on squarefree integers. Then $G$ is multiplicative there and
+$0\le G(p)<1$. By \cite[Lemma 4.3]{A} and CRT,
+$|\Omega(d;N)|\ll_f\tau(d)^{C_f}$.
+With $x=X\Sg(N)\int w$, denote by $R_d$ the mass on multiples
+of $d$ minus $xG(d)$. The two primes exceed $D$, and summing the
+smooth weight over all positive pairs gives $X\int w+O(1)$. Hence
+\[
+ |R_d|\ll_f \tau(d)^{C_f}\max_l|R_{d,l}(N;w_1w)|
+          +\Sg(N)G(d),
+\]
+where the maximum is over admissible classes and $w_1w$ denotes
+the product weight. Theorem~\ref{adaptive} now gives
+$\sum_{d\le D}\mu^2(d)|R_d|\ll_B XL^{-B}$ outside $O_B(XL^{-B})$
+targets for every $B$, the analogue of \cite[(37)]{A}.
+
+Apply \cite[Lemma 4.1]{A} at level $D$ for the lower bound and
+level $D/p$ for the upper bound on the mass divisible by each
+$z\le p\le Y^\beta$ with $G(p)>0$. The other primes contribute
+zero. The sieve parameters lie in the fixed compact interval
+$[(\gamma-\beta)/\alpha,\gamma/\alpha]$. The upper remainders
+$R_{dp}$ have $d$ supported on primes below $z$, so $dp$ is
+squarefree and each modulus occurs at most $\gamma/\alpha$ times.
+The product estimate (33) follows as on page 27 of \cite{A}
+with parameter $O_f(L^{1/50})$, giving error
+$O_f(L^{1/10-1/3})$ for fixed sieve parameters.
+In the conversion of the prime sum to the integral use
+\cite[Lemma 4.4]{A} and partial summation. The required range is
+$Y^\beta\le Y^\gamma<X^{1/3}$, within that lemma.
+Absorb the common factor $\exp(\gamma_{\rm Euler})$ in both
+sieve functions of \cite[Lemma 4.1]{A}, denoting the rescaled
+functions by $\omega^\pm$. The resulting lower bound has sign
+determined by
+\[
+ \omega^-(4)-\int_\alpha^\beta F(u)
+           \omega^+((\gamma-u)/\alpha)\frac{\dd u}{u}.
+\]
+For $C=2\exp(\gamma_{\rm Euler})$ the first term is $C\log(3)/4$
+and $\omega^+(s)=C/s$ for $0<s\le3$. As $\beta\uparrow\gamma$
+the integral tends to $C\log(4)/(4(k+1-1/\gamma))$ by dominated
+convergence, using $(\beta-u)_+\le\gamma-u$ on this range.
+The strict inequality on $k$ ensures positivity with fixed parameters.
+More explicitly, for $v=\beta/\gamma$ the integral equals
+\[
+ \frac{C}{4}\frac{v\log(4v)+(1-v)\log(4(1-v)/3)}
+ {(k+1)v-1/\gamma}.
+\]
+Maximising $(k+1)v\log3-v\log(4v)-(1-v)\log(4(1-v)/3)$ gives
+$v=3^k/(1+3^k)$, the choice used in \cite[p.~28]{A}.
+With this choice positivity holds when
+$\gamma>\log3/\log((3^{k+1}+3)/4)$.
+For $g=2$, $k=10$, one may also take
+$\gamma=0.104$, $\beta=0.99999\gamma$ and $\theta=0.2081$.
+By \cite[Lemma 4.5]{A} the positive weighted lower bound is
+$\gg XL^{-O_f(1)}$ for almost all locally admissible targets, with
+arbitrary logarithmic savings in the exceptional set.
+
+For completeness, on values sifted up to $Y^\alpha$ the weight
+$1-\sum_{p\mid f}F(\log p/\log Y)$ is nonpositive when there are
+at least $k+1$ prime factors counted with multiplicity, unless
+$p^2\mid f$ for some $Y^\alpha\le p\le Y^\beta$. This follows by
+summing the linear lower bound for $F$ over $k+1$ factors.
+By \cite[Lemma 4.2]{A}, the total contribution of such squares over
+the box is $\ll L^2(X^{2-a}+X^{1+b}+X^{2b})\ll_B X^2L^{-B}$ for every $B$,
+by enlarging the prime range to $[X^a,X^b)$ with fixed
+$0<a<g\alpha$ and $g\beta<b<1/3$. Zero values are excluded by sifting. Markov's
+inequality finishes the proof.
+\end{proof}
+
+\section{A separate route via Dirichlet zeros}
+For the rest of this paper we explicitly use the input
+\[
+ \tag{Z} L(s,\chi)\ne0\quad(\Re s>1/2)
+\]
+for every Dirichlet character, with the principal pole excluded.
+We take (Z) as an explicit hypothesis throughout Sections 5 and 6.
+We have not rebuilt the external development in \cite{Lean}.
+The next arguments use the zero statement alone. They do not
+transfer the theta-lift construction to additive correlations.
+
+\begin{theorem}\label{quarter}
+Using (Z), \eqref{goal} holds for $\theta<1/4$ with the maximum also
+over every interval $I$ and $w(m,n)=\ii_{m\in I}$.
+In fact for $1\le D\le X^{1/4}$ the squared target norm of the left
+side with $d\le D$ is $\ll_j D^2 X^{5/2} L^{O_j(1)}$.
+The polynomial application then allows $k=4g+1$, in particular
+$k=9$ for $2xy+1$.
+\end{theorem}
+
+\begin{theorem}\label{third}
+Using (Z), fix any $1\le r\le X^{1/3}$ and any reduced classes
+$a,b\bmod r$. For even $N\equiv a+b\bmod r$ in our range, put
+$E(N)=\sup_I |R_{r,a}(N;\ii_{m\in I})|$. Then
+\[
+ \sum_N E(N)^2\ll X (X/r)^{3/2}L^{O(1)}.
+\]
+In particular at most $O_A(\sqrt{Xr}\,L^{C+2A})$ of these targets
+have $E(N)>(X/r)L^{-A}$, with an absolute $C$. This gives a power
+saving relative to $X/r$ for $r\le X^{1/3-\epsilon}$.
+\end{theorem}
+The quantifiers differ. Theorem~\ref{third} allows the exceptional set
+to depend on both fixed classes. Compare \cite[Theorem 1.2 and remark
+following Theorem 1.3]{Sal}, which discusses exponent $1/4$ on GRH
+for the fixed-pair problem. No simultaneous conclusion for every
+pair at a given target follows here.
+
+\subsection{A Fourier approximation}
+Let $1\le a\le r$, $(a,r)=1$, $M=\lfloor X/r\rfloor$,
+$1\le r\le X^{1/3}$ and $P=\max(1,\lfloor M^{1/4}/\sqrt r\rfloor)$.
+On $1\le n\le M$ define
+\[
+ F_a(n)=\frac{\varphi(r)}r P_0(rn+a),\qquad
+ W_a(n)=\sum_{\substack{s\le P\\(s,r)=1}}
+       \frac{\mu(s)}{\varphi(s)}c_s(n+\bar r a),
+\]
+where $\bar r$ denotes inversion modulo $s$. Extend by zero elsewhere.
+Write $\widehat f(\xi)=\sum_n f(n)\e(n\xi)$.
+\begin{lemma}\label{model}
+Using (Z),
+\[
+ \|\widehat F_a-\widehat W_a\|_\infty\ll \sqrt X M^{1/4}L^{O(1)},
+ \qquad \|W_a\|_2+\|F_a\|_2\ll\sqrt M L^{O(1)} .
+\]
+\end{lemma}
+\begin{proof}
+For $\xi=u/s+\beta$ choose $(u,s)=1$, $s\le\sqrt M$,
+$|\beta|\le1/(s\sqrt M)$. On the units modulo $rs$ expand
+$\ii_{m\equiv a\bmod r}\e(u(m-a)/(rs))$ in multiplicative characters.
+By Parseval its coefficients have sum of absolute values at most
+$\sqrt{\varphi(rs)/\varphi(r)}\le\sqrt s$.
+For $(s,r)=1$ the principal coefficient is
+$\mu(s)\e(-u\bar r a/s)/\varphi(rs)$ by summing over the units modulo $s$.
+If $\ell\mid(s,r)$ is prime, translation of $(m-a)/r$ by $s/\ell$
+preserves the unit condition and rotates the phase nontrivially,
+so the principal coefficient vanishes.
+
+Here is the analytic estimate for an individual character. For an
+interval $J\subset[1,2X]$, $|\lambda|X\ll\sqrt X$ and character modulus $Q\le2X$, the error in
+\[
+ \sum_{m\in J}\Lambda(m)\chi(m)\e(\lambda m)
+ =\ii_{\chi\ {\rm principal}}\int_J\e(\lambda t)\,\dd t
+ +O\big(\sqrt X(1+X|\lambda|)^{1/2}L^{O(1)}\big)
+\]
+follows by Mellin inversion under (Z). A bound on the conductor
+alone would not control primes removed by imprimitive characters.
+For details use a smooth cutoff equal to the interval indicator on
+integers, with transitions of width $1/4$ at half-integers, changing
+the integral by $O(1)$. Split smoothly at scales $U\asymp t$.
+For the Mellin transform on $\sigma=1/2+1/L$, after extracting
+$U^\sigma$, the integrand in $v=\log(t/U)$ is a compactly supported
+amplitude times $\e(\lambda U e^v)$. The amplitude has bounded
+variation and bounded supremum, with second derivative of $L^1$ norm
+$O(U+1)$. For $|y|\le C(1+U|\lambda|)$ the transform has $L^1$
+norm $O(\sqrt{1+U|\lambda|})$ by Plancherel and Cauchy. Beyond this,
+the first derivative test gives $O(1/|y|)$ up to $X^4$, and two
+integrations by parts give $O(X^2/y^2)$ thereafter.
+In moving the Mellin line from 2, the pole gives the displayed integral.
+The standard partial fraction formula for $-L'/L$ and unit-interval
+zero count (see \cite{Dav}) give
+$O(L\log(2X(2+|y|)))$ on the new line, since every nearby nontrivial
+zero is at distance $\ge1/L$. Euler factors at primes removed from
+the inducing character cost at most
+$\sum_{p\mid Q}(\log p)/(p^\sigma-1)\ll L$ there. These bounds also justify
+the horizontal limits at infinity. Sum the scales geometrically.
+
+Apply this with $\lambda=\beta/r$. Removing higher prime powers
+and terms at primes dividing $rs$ costs $O(\sqrt X L^2)$ before
+the expansion. After normalisation and changing variables, the main
+term for $(s,r)=1$ is
+\[
+ \frac{\mu(s)}{\varphi(s)}\e(-u\bar r a/s)
+              \sum_{1\le n\le M}\e(\beta n).
+\]
+The integral-to-sum cost is $O(1+M|\beta|)$ and the character error
+is $\ll\sqrt{Xs(1+M|\beta|)}L^{O(1)}\ll\sqrt X M^{1/4}L^{O(1)}$.
+If $s>P$ the displayed term is $O(ML/P)$.
+In $\widehat W_a$ the matching frequency is exactly this term when
+present. Each other frequency of denominator $t\le P$ is at distance
+at least $1/(2st)$ from $-\xi$ for large $X$, giving total
+$O(sP^2)$ by geometric summation. We retain the factor
+$1/\varphi(t)$ and use spacing within each denominator to sharpen this
+bound. The closest term costs $O(s t/\varphi(t))$, all others
+$O(tL/\varphi(t))$. Thus the total is $\ll (s+L)PL\ll M^{3/4}L^2$.
+Finally $|W_a(n)|\ll L^2\tau(rn+a)$ alone need not give the desired
+short-progression norm. Expand the square instead. Equal frequencies
+give $\ll M\sum_{s\le P}1/\varphi(s)$ and distinct frequencies
+contribute $O(P^2 L^3)$ by the difference count below.
+\end{proof}
+
+For two denominators $s,t$, the differences of their frequencies are
+multiples of $1/[s,t]$, each with multiplicity at most $(s,t)$, as
+seen by first allowing all numerators. The sum of the absolute
+geometric bounds for nonzero differences on any interval, including
+the coefficients, is therefore $\ll st L/(\varphi(s)\varphi(t))$.
+We will also use
+\begin{equation}\label{tails}
+ \sum_{s>P}\frac{\mu^2(s)|c_s(N)|}{\varphi(s)^2}
+ \ll \tau(N)L^2/P\qquad(1\le N\le 4X).
+\end{equation}
+Indeed $|c_s(N)|\le(s,N)$, and summing $s^{-2}\log^2(2s)$
+over multiples of each divisor of $N$ gives this bound.
+
+\subsection{Maximal estimates}
+For sequences supported in $[1,H]$ one has
+\[
+ \left\|\sup_I\left|\sum_{n\in I}f(n)g(T-n)\right|\right\|_{\ell^2_T}
+ \ll \log(2H)\|f\|_2\|\widehat g\|_\infty .
+\]
+Split an interval into at most two dyadic pieces at each level.
+Bound the maximum by the square sum over the tree with Cauchy's
+factor $O(\log(2H))$ in the squared bound, then use Parseval on each
+piece. The same estimate holds with the roles interchanged since
+$T-I$ is an interval.
+
+\begin{proof}[Proof of Theorem~\ref{third}]
+Write $N=rT+a+b$. The contribution with a zero index costs $O(L^2)$.
+Replace $F_a,F_b$ successively by $W_a,W_b$ in the interval convolution.
+Lemma~\ref{model} and the maximal estimate cost
+$O(XM^{3/2} L^{O(1)})$ in squared norm.
+The nonmatching frequencies in the model cost $O(P^2L^3)$ per target.
+The matching frequencies give the number of allowed index pairs times
+\[
+ \sum_{\substack{s\le P\\(s,r)=1}}\mu^2(s)c_s(N)/\varphi(s)^2 .
+\]
+Indeed the argument in $c_s$ is $T+\bar r(a+b)$.
+For the tail in \eqref{tails} only divisors of the part $N'$ of $N$
+coprime to $r$ are needed. Use the squarefree tail bound with
+$2^{\omega(N')}$ in place of $\tau(N)$, since $s$ is squarefree.
+For $j=\omega(N')$, the product of the smallest $\lfloor j/2\rfloor$
+distinct prime factors is $\le\sqrt X$. Thus
+$4^j\le4\sum_{d\mid N',d\le\sqrt X}16^{\omega(d)}$.
+Each such $d$ selects at most $M/d+O(1)$ targets, giving the required
+mean bound for $4^j$ since $M\gg\sqrt X$. The squared tail cost is
+$\ll M^3 P^{-2}L^{O(1)}\ll XM^{3/2}L^{O(1)}$.
+On reverting the normalisation the number of index pairs is the
+unrestricted interval count divided by $r$, up to $O(1)$.
+The Euler product gives
+\[
+ \frac{r}{\varphi(r)^2}\sum_{(s,r)=1}
+ \frac{\mu^2(s)c_s(N)}{\varphi(s)^2}=\frac{\Sg(N)}{\psi_N(r)}.
+\]
+The extra log factors from normalisation and endpoint errors are
+harmless. Chebyshev gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{quarter}]
+Use Lemma~\ref{model} for $r=1$ with the index shifted by one,
+so $W(n)=\sum_{s\le P}\mu(s)c_s(n)/\varphi(s)$ on $[1,X]$,
+$P=\lfloor X^{1/4}\rfloor$. Take $X$ integral, with harmless
+endpoint changes otherwise. Replace only the second prime by $W$.
+For each $d$ apply the maximal estimate with
+$f(m)=P_0(m)\ii_{m\equiv l\bmod d}$ and $g=P_0-W$.
+Bounding the maximum over $l$ by the square sum over $l$ costs
+no extra power of $d$ since $\sum_l\|f\|_2^2\ll XL^2$.
+Thus the target norm for each $d$ is $\ll X^{5/4}L^{O(1)}$.
+
+Let $V$ count the unrestricted pairs in the interval. Expand
+$c_s(N-m)=\sum_{h\mid(s,N-m)}h\mu(s/h)$.
+The intersection of $m\equiv l\bmod d$ with $m\equiv N\bmod h$
+is empty or a single class modulo $[d,h]$. By (Z), on a reduced
+class the prime sum is $V/\varphi([d,h])+O(\sqrt X L^{O(1)})$
+uniformly in the interval, and on a nonunit class only a prime
+dividing the modulus can occur.
+The accumulated pointwise error is
+$\ll\sqrt X L^{O(1)}\sum_{s\le P}\sum_{h\mid s}h/\varphi(s)
+\ll\sqrt X P L^{O(1)}$.
+For a prime $\ell\mid d$ admissibility forces $\ell\nmid N-m$.
+For $\ell\nmid d$ the unit average of $c_\ell(N-m)$ is
+$-c_\ell(N)/(\ell-1)$. Thus the model main term is
+\[
+ \frac V{\varphi(d)}
+ \sum_{\substack{u\mid\mathrm{rad}(d),\ (v,d)=1\\uv\le P}}
+ \frac{1}{\varphi(u)}\frac{\mu^2(v)c_v(N)}{\varphi(v)^2}.
+\]
+Extending to infinity gives $V\Sg(N)/\psi_N(d)$. By \eqref{tails}
+the extension costs $\ll X\tau(N)\tau(d)L^{O(1)}/(dP)$,
+also for $u>P$ by the trivial full absolute bound.
+Since $\sum_{N\le X}\tau(N)^2\ll XL^3$, Minkowski and the divisor
+moment bounds give the claimed squared norm. Partial summation gives
+the fixed smooth weights, so the polynomial argument now uses
+$\gamma<1/(4g)$ and $k=4g+1$.
+\end{proof}
+
+\section{Returning to the individual coefficient}
+For $1\le k\le X$ put $M=\lfloor X/k\rfloor$ and
+\[
+ \Sg_k(N)=\frac{\ii_{(N,k)=1}}{\varphi(k)}
+ \sum_{(s,k)=1}\frac{\mu^2(s)c_s(N)}{\varphi(s)^2}.
+\]
+\begin{theorem}
+Using (Z), uniformly for integers $1\le k\le X$,
+\[
+ \sum_{X/2<N\le X}\sup_{0\le z\le N}
+ \left|\sum_{\substack{p+kq=N\\p\le z}}\log p\log q
+        -z\Sg_k(N)\right|^2
+ \ll XM^{3/2}L^{O(1)} .
+\]
+Here $p,q$ are prime. In particular at scale $ML^{-A}$ the number
+of exceptional targets is $O_A(X M^{-1/2}L^{C+2A})$.
+\end{theorem}
+\begin{proof}
+Use the ordinary model of the preceding proof at length $M$ and
+$P=\lfloor M^{1/4}\rfloor$. The maximal convolution bound with
+first factor $P_0$ costs $XM^{3/2}L^{O(1)}$ in squared norm,
+since dilation of the second factor by $k$ preserves the Fourier
+supremum. We may work with $p\le\min(z,N-1)$ and replace the length
+by $z$ in the main term at negligible cost.
+
+For one squarefree $s\le P$ and a fixed cutoff $t\le X$ put
+$D(a)=\theta(t;ks,a)-t/\varphi(ks)$ on units and zero elsewhere.
+Here $\theta$ denotes the prime log sum in that class. Character
+Parseval and (Z) give $\sum_a|D(a)|^2\ll XL^{O(1)}$ since each
+character error is $O(\sqrt X L^{O(1)})$.
+The corresponding error at residue $N\bmod ks$ is
+\[
+ \frac{\mu(s)}{\varphi(s)}\sum_{v\bmod s}c_s(v)D(N-kv).
+\]
+On each fibre modulo $k$ this is convolution with a kernel of
+operator norm at most $s/\varphi(s)$, by finite Fourier inversion.
+Each residue modulo $ks$ occurs $O(M/s)$ times. Thus its squared
+target norm is $\ll XM L^{O(1)}/s$. The discarded nonunits cost
+$O(L)$ per $s$ and target. For $(N,k)=1$ the allowed $v$ are those
+with $(N-kv,s)=1$. For primes dividing both $s$ and $k$ the local
+sum vanishes. Otherwise the unit sum gives $\mu(s)c_s(N)$ by CRT.
+This supplies the stated series truncated at $P$, and \eqref{tails}
+bounds its squared tail by $O(X M^2 P^{-2}L^{O(1)})$.
+
+To handle the cutoff use $J=\lceil M^{1/4}\rceil$ equal subdivisions
+of $[0,X]$. At each endpoint evaluate the periodic error just displayed
+on all residues, whether or not the endpoint is below $N$. Summing
+norms in $s$ and then squares over endpoints costs
+$\ll X M P J L^{O(1)}$. Use the same periodic Ramanujan formula even at nonpositive arguments when a grid point exceeds the target. The discrepancy from the true cutoff is bounded
+by the absolute sum of the model over a consecutive block of at most
+$M/J+2$ integers. On any block of length $H$,
+\[
+ \sum_{v\ {\rm in\ block}} |W(v)|
+ \le\sum_{s\le P}\frac1{\varphi(s)}
+       \sum_{h\mid s} h(H/h+1)
+ \ll (H+P)L^{O(1)} .
+\]
+This bound works between every pair of endpoints and requires no
+positivity. The main term changes by $O((M/J+1)L^{O(1)})$.
+Together the estimates prove the result.
+\end{proof}
+
+\section{Limitations and verification status}
+The first four statements use the stated results of two recent
+preprints, including the major-arc and sieve lemmas of \cite{A}.
+An independent check of those inputs is desirable. The numerical
+checks supplied with this draft test finite identities only.
+A local Lean 4.33.1 development checks the reduced denominator
+formula and a finite congruence multiplicity bound in
+Lemma~\ref{count}. The spacing and asymptotic estimates remain
+outside the formal development.
+No priority claim is made. In particular for $k=1$ the last
+theorem gives only a square-root scale up to logarithms for exceptional
+targets. It cannot exclude an individual exception. The arguments
+were developed and drafted with substantial assistance from OpenAI
+Codex and have not been independently peer reviewed.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\raggedright
+\bibitem{A} M. Akeno, \emph{On the level of distribution of Goldbach
+primes and its applications}, \href{https://arxiv.org/abs/2606.29559v2}{arXiv:2606.29559v2}.
+\bibitem{MPR} J. Maynard, M. Pandey and M. Radziwi\l\l,
+\emph{Exponential sums over primes},
+\href{https://arxiv.org/abs/2608.14777v1}{arXiv:2608.14777v1}.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory},
+3rd ed., revised by H. L. Montgomery, Springer, 2000.
+\bibitem{Sal} J. Salmensuu, \emph{The Goldbach conjecture with
+summands in arithmetic progressions}, Quart. J. Math. 73 (2022),
+1375--1401, \href{https://doi.org/10.1093/qmath/haac008}{doi:10.1093/qmath/haac008}.
+\bibitem{Lean} Lean community, \emph{Riemann hypothesis},
+\href{https://github.com/leanprover-community/riemann-hypothesis}{formalization repository},
+entry \texttt{LFunction\_ne\_zero\_of\_half\_lt\_re}.
+\end{thebibliography}
+\end{document}

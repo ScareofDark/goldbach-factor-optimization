@@ -1,0 +1,30 @@
+done 9999 0 0.225
+passed 9999 17012 714177 0.202
+cbdd2aabc19ae41710d350e81fdf618e79116f082b02638201a8484cf83dab1c  small.bin
+done 1 0 0.554
+passed 1 843632 929421 0.143
+f1055a5fb1425d47d39eba5e048709c03fc1be198697da89ae642463fe74c8eb  worst.bin
+done 1 0 0.822
+passed 1 1233482 926904 0.218
+80c6fb17088ff1a0782ec64db6fb83b680a15a300b8c8700205df8d54b39c575  old.bin
+done 11 0 3.281
+passed 11 4194296 891947 1.434
+35428b0a8e997401903a50bf5eaae00d23b134a787422e939a68df1f865fd511  edge.bin
+done 11 0 4.828
+passed 11 5999992 924923 2.148
+9414dde00ae76e128c1f33dadde81a43e9b71e4f3a4d15a10930768bf7b01fb2  limit.bin
+done 501 0 19.073
+passed 501 1250000 683325 19.469
+ab687f8538dad427f642b7c46684fef6e9dc5ba62bfd3b85509b8d417b656097  coarse.bin
+rejected offset
+rejected invalid-round
+rejected understated-loss
+rejected variable-count
+rejected block-count
+rejected empty
+rejected negative
+rejected first-pivot
+rejected overspend
+rejected truncated
+rejected trailing
+passed mutation controls 11

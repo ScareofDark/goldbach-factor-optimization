@@ -1,0 +1,33 @@
+{
+  "counts": {
+    "allowed_coordinates": 7745,
+    "deletion_targets": 22,
+    "exact_minimum_costs": 7,
+    "folded_corrections": 600,
+    "local_factors": 7260,
+    "omitted_carry_fails": 1482,
+    "omitted_shifts_fails": 1649,
+    "pairs_removed": 5684,
+    "price_supports": 21844,
+    "primitive_identities": 5256,
+    "row_identities": 2628,
+    "triangles": 2048,
+    "two_point_laws": 2500,
+    "wrong_normalisation_fails": 2376
+  },
+  "density_bounds": {
+    "11": [
+      1902313028,
+      1959809409
+    ],
+    "12": [
+      2113267465,
+      2177740086
+    ],
+    "8": [
+      1201340797,
+      1236868756
+    ]
+  },
+  "scale": 1000000000
+}

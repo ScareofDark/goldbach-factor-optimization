@@ -1,0 +1,78 @@
+{
+  "rows": 17083,
+  "uniform_fails": 17046,
+  "tests": [
+    {
+      "N": 110,
+      "ell": 73,
+      "field": 293,
+      "frequencies": 3,
+      "rows": 73,
+      "uniform_fails": 36
+    },
+    {
+      "N": 528,
+      "ell": 211,
+      "field": 2111,
+      "frequencies": 5,
+      "rows": 211,
+      "uniform_fails": 211
+    },
+    {
+      "N": 1390,
+      "ell": 397,
+      "field": 2383,
+      "frequencies": 7,
+      "rows": 397,
+      "uniform_fails": 397
+    },
+    {
+      "N": 2938,
+      "ell": 653,
+      "field": 1307,
+      "frequencies": 9,
+      "rows": 653,
+      "uniform_fails": 653
+    },
+    {
+      "N": 5340,
+      "ell": 971,
+      "field": 5827,
+      "frequencies": 11,
+      "rows": 971,
+      "uniform_fails": 971
+    },
+    {
+      "N": 13508,
+      "ell": 1801,
+      "field": 21613,
+      "frequencies": 15,
+      "rows": 1801,
+      "uniform_fails": 1801
+    },
+    {
+      "N": 27522,
+      "ell": 2897,
+      "field": 17383,
+      "frequencies": 19,
+      "rows": 2897,
+      "uniform_fails": 2897
+    },
+    {
+      "N": 48772,
+      "ell": 4241,
+      "field": 25447,
+      "frequencies": 23,
+      "rows": 4241,
+      "uniform_fails": 4241
+    },
+    {
+      "N": 78826,
+      "ell": 5839,
+      "field": 23357,
+      "frequencies": 27,
+      "rows": 5839,
+      "uniform_fails": 5839
+    }
+  ]
+}

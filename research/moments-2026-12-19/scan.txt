@@ -1,0 +1,17 @@
+limit 134217728 scale 8192 primes 7603552 triples 5337796
+through 4096 tested 2046 nonpositive 0 worst 2444 Dupper 32996910126 Alower 214013204480 ties 1
+through 8192 tested 4094 nonpositive 0 worst 5168 Dupper 103354075492 Alower 490539802550 ties 1
+through 16384 tested 8190 nonpositive 0 worst 11408 Dupper 212777950000 Alower 989282064472 ties 1
+through 32768 tested 16382 nonpositive 0 worst 29822 Dupper 751064774742 Alower 2889380600422 ties 1
+through 65536 tested 32766 nonpositive 0 worst 61664 Dupper 2073396371866 Alower 5542097697570 ties 1
+through 131072 tested 65534 nonpositive 0 worst 61664 Dupper 2073396371866 Alower 5542097697570 ties 1
+through 262144 tested 131070 nonpositive 0 worst 230336 Dupper 8164431631508 Alower 20704187046926 ties 1
+through 524288 tested 262142 nonpositive 0 worst 520768 Dupper 20087417276870 Alower 46001266483922 ties 1
+through 1048576 tested 524286 nonpositive 0 worst 981518 Dupper 41284249447367 Alower 88980614399262 ties 1
+through 2097152 tested 1048574 nonpositive 0 worst 2081852 Dupper 94675113002588 Alower 191057454846184 ties 1
+through 4194304 tested 2097150 nonpositive 0 worst 3985024 Dupper 194221120039732 Alower 357118076896430 ties 1
+through 8388608 tested 4194302 nonpositive 0 worst 7151422 Dupper 380062757657864 Alower 642770997338688 ties 1
+through 16777216 tested 8388606 nonpositive 0 worst 16513792 Dupper 936715173136308 Alower 1475072403346128 ties 1
+through 33554432 tested 16777214 nonpositive 0 worst 32601344 Dupper 1968874965452458 Alower 2903065299461652 ties 1
+through 67108864 tested 33554430 nonpositive 0 worst 66434938 Dupper 4332117806596225 Alower 5937389227599640 ties 1
+through 134217728 tested 67108862 nonpositive 0 worst 131085824 Dupper 9032454508659720 Alower 11650080673779820 ties 1

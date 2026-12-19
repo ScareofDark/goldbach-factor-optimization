@@ -27,16 +27,16 @@ def run(cmd, cwd, log):
         raise RuntimeError(f"{cmd[0]} exited {result.returncode}, see {log}")
 
 
-def compile_tex(folder, dest, log):
+def compile_tex(folder, dest, log, source="main.tex", output="paper.pdf"):
     with tempfile.TemporaryDirectory() as tmp:
-        shutil.copyfile(folder / "main.tex", Path(tmp) / "main.tex")
+        shutil.copyfile(folder / source, Path(tmp) / "main.tex")
         for _ in range(3):
             run(["pdflatex", "-no-shell-escape", "-halt-on-error",
                  "-interaction=nonstopmode", "main.tex"], tmp, log)
         info = (Path(tmp) / "main.log").read_text(errors="replace")
         if re.search(r"undefined (references|citations)|multiply defined|Rerun to get", info, re.I):
             raise RuntimeError(f"Unresolved LaTeX references in {folder}")
-        shutil.copyfile(Path(tmp) / "main.pdf", dest / "paper.pdf")
+        shutil.copyfile(Path(tmp) / "main.pdf", dest / output)
 
 
 def execute(task, names, output):
@@ -56,6 +56,8 @@ def execute(task, names, output):
             try:
                 if task == "build":
                     compile_tex(folder, work, log)
+                    if (folder / "supplement.tex").is_file():
+                        compile_tex(folder, work, log, "supplement.tex", "supplement.pdf")
                 elif task == "integrity":
                     run([sys.executable, "-B", "scripts/registry.py"], ROOT, log)
                     run([sys.executable, "-B", "scripts/test_registry.py"], ROOT, log)
@@ -67,6 +69,16 @@ def execute(task, names, output):
                 print(exc)
                 state = "FAILED"
             rows.append((name, f"[{job}]({name}/{log.name})", state))
+    if task == "finite" and len(names) == len(DB):
+        log = dest / "research.txt"
+        log.write_bytes(b"")
+        try:
+            run([sys.executable, "-B", "research/verify.py"], ROOT, log)
+            state = "OK"
+        except Exception as exc:
+            print(exc)
+            state = "FAILED"
+        rows.append(("research", "[portable checks](research.txt)", state))
     status = "FAILED" if any(r[-1] == "FAILED" for r in rows) else (
         "OK" if any(r[-1] == "OK" for r in rows) else "N/A")
     print(task, status, flush=True)

@@ -11,4 +11,4 @@ authors:
   - name: Folium Perillae
 repository-code: "https://github.com/ScareofDark/goldbach-factor-optimization"
 license: MIT
-abstract: "Reproduction software for four working papers on the binary Goldbach problem. The papers are separately licensed under CC BY 4.0."
+abstract: "Reproduction software for five working papers on the binary Goldbach problem. The papers are separately licensed under CC BY 4.0."

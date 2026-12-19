@@ -1,0 +1,30 @@
+shared-2026-12-16 29 hashes
+2026-12-14-pointwise 205 hashes
+tensor-2026-12-14 54 hashes
+strip-2026-12-14 68 hashes
+cofactors-2026-12-14 6 hashes
+combined registry 30 {'external': 2, 'checked': 7, 'rejected': 1, 'candidate': 12, 'open': 8} files 47
+'Shared.paired' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.pairedSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Shared.highLow' depends on axioms: [propext, Quot.sound]
+'Shared.reflected' depends on axioms: [propext, Quot.sound]
+'Shared.oddBound' depends on axioms: [propext, Quot.sound]
+'Shared.squarePivot' depends on axioms: [propext, Quot.sound]
+'Shared.prune' depends on axioms: [propext, Quot.sound]
+'Shared.transfer' depends on axioms: [propext, Quot.sound]
+tree versus enumeration including ties and interval error 250
+paired divisor endpoints 16323
+sieve quadratic identities 37
+positive partial singular sums 24000
+PASS distinct matrix, log intervals, upper endpoints, reverse Schur and prefix tree 843632 965 1 46 [-91488484, -91488374]
+all_min.py
+2985104 409 0 4709278 2 1 [-69542469, -69542445]
+total 78 unique 78 worst ([-91488484, -91488374], 843632) improved 14
+extras.py
+min bound, N (-91558869, 843632)
+verified 25
+targets.py
+min bound, N (-91558869, 843632)
+verified 42
+PASS integer matrix and binary replay
+PASS finite checks. No verification of analytic estimates.

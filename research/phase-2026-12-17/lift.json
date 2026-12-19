@@ -1,0 +1,42 @@
+{
+  "tests": {
+    "rows": 13506,
+    "nonzero_coordinates": 934680,
+    "missing_carry_rejected": 281,
+    "projections": 294
+  },
+  "two_cases": [
+    {
+      "N": 128,
+      "ell": 13,
+      "height": 1,
+      "full": 6,
+      "prime": [
+        6,
+        68,
+        10
+      ],
+      "deleted": [
+        0,
+        68,
+        -68
+      ]
+    },
+    {
+      "N": 4096,
+      "ell": 67,
+      "height": 2,
+      "full": 106,
+      "prime": [
+        102,
+        4352,
+        2482
+      ],
+      "deleted": [
+        0,
+        4250,
+        -4250
+      ]
+    }
+  ]
+}

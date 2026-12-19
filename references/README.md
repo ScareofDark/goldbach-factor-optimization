@@ -9,6 +9,7 @@ Arrows run from inputs to consequences. These are manually recorded proof depend
 | [Goldbach variance](../papers/02-goldbach-variance/PROOF_STATUS.md) | 8 | 8 |
 | [Individual coefficients](../papers/03-individual-coefficients/PROOF_STATUS.md) | 11 | 11 |
 | [Parity barrier](../papers/04-parity-barrier/PROOF_STATUS.md) | 10 | 10 |
+| [Shifted prime sums and the distribution of Goldbach primes in residue classes](../papers/05-level-of-distribution/PROOF_STATUS.md) | 8 | 8 |
 
 ## How to read this register
 

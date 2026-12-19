@@ -1,0 +1,6 @@
+# Linux and WSL replays depend on byte-stable shell scripts and reference logs.
+research/**/*.sh text eol=lf
+research/**/*.txt text eol=lf
+research/**/*.lean text eol=lf
+papers/05-level-of-distribution/*.tex text eol=lf
+*.pdf binary

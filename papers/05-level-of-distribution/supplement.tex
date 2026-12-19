@@ -1,0 +1,684 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[hmargin=26mm,vmargin=24mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{RGB}{16,57,81}
+\definecolor{link}{RGB}{0,86,118}
+\usepackage[colorlinks=true,citecolor=link,linkcolor=link,urlcolor=link,pdfauthor={ScareofDark, Shenlin, uouoi, Kun, CZillion, Folium Perillae},pdftitle={Two-frequency estimates for Goldbach primes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\footnotesize\textcolor{ink}{GOLDBACH PRIMES}}\rhead{\footnotesize\textcolor{ink}{SUPPLEMENT TO PAPER 05}}
+\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\sg}{\mathfrak S}
+\newcommand{\M}{\mathfrak M}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left| #1\right|}
+\newcommand{\TT}{\mathcal T}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\title{\color{ink}\bfseries Two-frequency estimates for Goldbach primes\\ in arithmetic progressions}
+\author{ScareofDark \quad Shenlin \quad uouoi\\[4pt]Kun \quad CZillion \quad Folium Perillae}
+\date{Supplement to working paper 05, 19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a proposed proof of a level of distribution below $1/3$ for primes $p$ for which $N-p$ is prime, with a fixed smooth product weight and almost all targets $N$. The residue class may vary with $N$ and the modulus. The argument splits both Fourier variables. A spacing estimate handles a single major frequency. On two major arcs, an exact projection restricts both conductors, permitting a hybrid large sieve estimate. The proposed application gives at most seven prime factors of $2p_1p_2+1$, counted with multiplicity, for an appropriate representation of almost every multiple of six. This draft is for verification. It claims neither priority nor a bound for every even integer.
+\end{abstract}
+\section{Statement and comparison}
+Write $\e(x)=\exp(2\pi i x)$, $L=\log(2X)$, $\T=\mathbb R/\Z$ and
+$P_0(n)=\ind_{n\ {\rm prime}}\log n$. With $c_q(N)=\sum_{a\bmod q}^*\e(aN/q)$, set
+\[
+ \sg(N)=\sum_{q\ge1}\frac{\mu(q)^2c_q(N)}{\varphi(q)^2},\qquad
+ \mathcal A_d(N)=\{l\bmod d:(l(N-l),d)=1\},\qquad
+ \psi_N(d)=|\mathcal A_d(N)|.
+\]
+A star on residues indicates units. A star on characters indicates primitive characters.
+For fixed smooth functions $w_1,w_2$ supported in $[\eta,1]$, $\eta>0$,
+put $W(m,n)=w_1(m/X)w_2(n/X)$ and, for $l\in\mathcal A_d(N)$,
+\[
+ R_{d,l}(N)=
+ \sum_{\substack{m+n=N\\m\equiv l\bmod d}}P_0(m)P_0(n)W(m,n)
+ -\frac{\sg(N)}{\psi_N(d)}\sum_{m+n=N} W(m,n).
+\]
+The sums use positive integers. An empty maximum is zero and requires no quotient.
+
+\begin{theorem}[Candidate]\label{main}
+For fixed $0<\theta<1/3$, $A>0$ and $j\ge0$, all but $O(XL^{-A})$ integers $X/2<N\le X$ satisfy
+\begin{equation}\label{goal}
+ \sum_{d\le X^\theta}\tau(d)^j
+ \max_{l\in\mathcal A_d(N)}|R_{d,l}(N)|\ll XL^{-A}.
+\end{equation}
+The same assertion holds with both $P_0$ replaced by $\Lambda$.
+The implicit constants may depend on the fixed data.
+\end{theorem}
+
+Akeno \cite[Theorem 1.1]{A} gives the range $\theta<1/6$ for these quantifiers.
+Applying the $X^{19/24+o(1)}$ term of \cite[Theorem 1.1]{MPR} to each
+shift separately gives $D^2 X^{-5/12+o(1)}$ in the normalized squared sum.
+Saving a power by this estimate requires $\theta<5/24$. We split both frequencies
+and estimate three different expressions. The proof below uses the classical
+prime exponential sum estimate and an averaged theorem on primes in short progressions.
+It does not assume a zero hypothesis.
+
+\begin{corollary}[Candidate]\label{app}
+For each $A>0$, all but $O_A(XL^{-A})$ multiples of six in $(X/2,X]$
+have a representation $N=p_1+p_2$ by primes with $\Omega(2p_1p_2+1)\le7$.
+\end{corollary}
+
+\paragraph{Conventions.}
+Choose $\rho>0$ such that $\theta+4\rho<1/3$.
+Write $D=X^\theta$, $P=DX^\rho$. The notation $v\sim V$ denotes $V\le v<2V$.
+Dyadic parameters start at one. The symbol $C$ in a logarithmic or divisor
+weight denotes a fixed positive constant, allowed to increase. No loss
+$X^{o(1)}$ is used against a logarithmic saving alone.
+
+
+\section{Splitting both frequencies}
+For $i=1,2$ put $S_i(\alpha)=\sum_n P_0(n)w_i(n/X)\e(n\alpha)$.
+Let $\M$ be the disjoint union of the arcs
+\[
+ \alpha=a/q+\beta\pmod1,\qquad (a,q)=1,\quad q\le P,\quad |\beta|\le P/(qX),
+\]
+and put $\m=\T\setminus\M$, $M_i=\ind_{\M}S_i$, $F_i=\ind_{\m}S_i$. Define
+\[
+ \TT_{d,l}(U,V;N)=\frac1d\sum_{b\bmod d}\e(-bl/d)
+ \int_{\T} U(\alpha+b/d)V(\alpha)\e(-N\alpha)\dd\alpha .
+\]
+For $U=S_1,V=S_2$ this is the prime sum in $R_{d,l}$.
+A change of variable gives $\TT_{d,l}(U,V;N)=\TT_{d,N-l}(V,U;N)$.
+We keep all four terms of the expansion into $F_i$ and $M_i$.
+
+We use $\|S_i\|_2^2\ll XL^2$ and the classical bound of Vinogradov
+in Vaughan's form \cite[Chapters 24--25]{Dav}.
+For $(a,q)=1$, $|\alpha-a/q|\le q^{-2}$, partial summation and deletion of prime powers give
+\[
+ |S_i(\alpha)|\ll L^4(X/\sqrt q+X^{4/5}+\sqrt{Xq}).
+\]
+On $\m$, Dirichlet approximation gives $P<q\le X/P$ with this accuracy.
+On a major arc let $J\le\max(1,X|\beta|)<2J$, $q\sim Q$. Then
+\begin{equation}\label{prime}
+ \|F_i\|_\infty^2\ll X^{2+o(1)}/P,\qquad
+ |S_i(a/q+\beta)|^2\ll X^{2+o(1)}/(QJ).
+\end{equation}
+For $X|\beta|>1$ use Dirichlet approximation with cutoff
+$H=\lceil2/(q|\beta|)\rceil$. The approximant $c/r$ differs from $a/q$,
+and $1/(qr)\le|\beta|+1/(Hr)$ gives $r\asymp X/(QJ)$.
+For $X|\beta|\le1$ use $a/q$ directly. In both estimates $QJ\le P<X^{2/5}$.
+
+\subsection{Two minor arcs}
+Let $c_i'(h)=\int_\T |F_i(\alpha)|^2\e(-h\alpha)\dd\alpha$.
+Parseval first in $N$, then in $l$, gives
+\begin{align}
+ \sum_{d\le D}\sum_{l\bmod d}\sum_{N\in\Z}
+ |\TT_{d,l}(F_1,F_2;N)|^2
+ &=\sum_{d\le D}\frac1d\sum_{b\bmod d}
+ \int_\T |F_1(\alpha+b/d)|^2|F_2(\alpha)|^2\dd\alpha \notag\\
+ &=\sum_{h\in\Z}\tau_D(h)c_1'(h)\overline{c_2'(h)},\label{ff}
+\end{align}
+where $\tau_D(h)=\sum_{d\le D,\,d\mid h}1$. The term at zero costs $O(DX^2L^4)$.
+The hard cutoffs introduce $O(P^2)$ endpoints. Since $S_i\ll XL$ and
+$S_i'\ll X^2 L$, the total variation of $|F_i|^2$ is $O(X^4)$.
+Consequently the terms $|h|>X^{12}$ in \eqref{ff} cost $O(DX^{-4})$.
+For $0<|h|\le X^{12}$ use $\tau_D(h)\le X^{o(1)}$ and
+$\sum_h |c_i'(h)|^2=\|F_i\|_4^4\ll X^{3+o(1)}/P$.
+Cauchy's inequality in $d$ now yields
+\begin{equation}\label{minor2}
+ \sum_{N\in\Z}\left(\sum_{d\le D}\max_l|\TT_{d,l}(F_1,F_2;N)|\right)^2
+ \ll D^2 X^2 L^4+X^{3+o(1)}D/P .
+\end{equation}
+
+\subsection{One major arc}
+For $U,V\in L^4(\T)$, Cauchy's inequality with weights $1/d$ over the pairs $(d,b)$ and Bessel give
+\begin{equation}\label{mixedB}
+ \sum_{N\in\Z}\left(\sum_{d\le D}\max_l |\TT_{d,l}(U,V;N)|\right)^2
+ \ll L \sum_{d\le D}\sum_{b\bmod d}
+ \int_\T |U(\alpha+b/d)V(\alpha)|^2\dd\alpha .
+\end{equation}
+Indeed $\sum_{d,b}1/d^2\ll L$. We use this for $U=F_1,V=M_2$.
+
+Group $\alpha=a/q+\beta$ as in \eqref{prime} and reduce
+$a/q+b/d=c/r\bmod1$ with $r\sim R$. We have $R\le 2DQ$.
+If the translated frequency is minor then $RJ>P/4$,
+since $r\max(1,X|\beta|)>P$.
+For each fixed reduced $c/r$, the number of tuples $(d,b,q,a)$ in this block is
+\begin{equation}\label{multi}
+ \ll X^{o(1)}DQ/R.
+\end{equation}
+In fact $v=[d,q]\le2DQ$ is a multiple of $r$, with at most $\tau(v)^2$ choices for $d,q$.
+Ignoring coprimality of $a$, the sum map on the two residue groups has image of size $v$
+and each fibre has $dq/v\le 2DQ/v$ elements.
+Sum over $v$ to obtain \eqref{multi}.
+
+The distinct centres $c/r$ have circular spacing at least $1/(4R^2)$.
+Thus the intervals of radius $2J/X$ about them have overlap
+$O(1+R^2 J/X)$. The contribution of the block to the right of \eqref{mixedB}
+is bounded by
+\begin{align}
+ X^{o(1)}\frac{X^2}{QJ}\frac{DQ}{R}
+ \left(1+\frac{R^2J}{X}\right)\|S_1\|_2^2
+ &\ll X^{3+o(1)}\left(\frac{D}{RJ}+\frac{DR}{X}\right)\notag\\
+ &\ll X^{3+o(1)}\left(\frac DP+\frac{D^2P}{X}\right).\label{mixed}
+\end{align}
+The first inequality uses the minor restriction before enlarging the intervals.
+The same estimate holds in the opposite order by symmetry. After dyadic summation,
+\eqref{minor2} and \eqref{mixed} both save a fixed power of $X$.
+
+
+\section{Two major arcs and an exact projection}
+If $\alpha=a/q+\beta$ and $\alpha+b/d=a'/q'+\beta'$ are both major,
+the two centres after translation agree modulo one. Otherwise their
+distance is at least $1/(dqq')$, whereas the sum of the radii forces
+$X\le dP(q+q')\le2DP^2$, a contradiction for large $X$.
+In particular $\beta'=\beta$. Define
+\[
+ Y=Y_\beta=P/\max(1,X|\beta|),\qquad v=[d,q].
+\]
+The allowed shifts are precisely those for which the reduced denominator
+$r$ of $a/q+b/d$ satisfies $r\le Y$. Since $r\mid v$, write
+\begin{equation}\label{proj}
+ \ind_{r\le Y}=\sum_{t\mid v}\lambda_t\ind_{r\mid t},\qquad
+ \lambda_t=\sum_{\substack{t\mid u,\ u\mid v\\u\le Y}}\mu(u/t),\qquad
+ \sum_{t\mid v}|\lambda_t|\le\tau(v)^2 .
+\end{equation}
+Here $t\le Y$ whenever $\lambda_t\ne0$. This restriction on $t$ will bound the first conductor.
+
+\subsection{The residue projection}
+Fix $t\mid v$ and put $g=(d,t)$. There exists a shift with $r\mid t$ precisely when
+$q\mid[d,t]$, or equivalently $[d,t]=v$.
+Indeed, the subgroups of $\T$ of orders $d,t$ generate the subgroup of
+order $[d,t]$, and their intersection has order $g$.
+For a nonempty set of shifts $b/d$, the possible values form one coset
+of this intersection. Throughout the projection, coefficient calculation
+and subsequent summation on two major arcs, retain only
+\[
+ q\le Y_\beta,\qquad v=[d,q],\qquad t\mid v,\quad t\le Y_\beta,\qquad [d,t]=v.
+\]
+Discard all other terms before using the next identity. In this range
+\begin{equation}\label{crt}
+ \frac1d\sum_{\substack{b\bmod d\\r\mid t}}
+ \e\big(m(a/q+b/d)-bl/d\big)
+ =\frac gd\,\ind_{m\equiv l\bmod g}\,\e(au/q).
+\end{equation}
+When the indicator is one, $u\bmod v$ is determined by $u\equiv m\bmod t$
+and $u\equiv l\bmod d$. Replacing $m$ by $u$ inside each term proves the phase,
+since $(m-u)(a/q+b/d)$ and $(u-l)b/d$ are integers.
+For $l$ admissible, the compatible units $m\bmod t$ correspond bijectively
+to units $u\bmod v$ with $u\equiv l\bmod d$. Also
+\begin{equation}\label{normalize}
+ \frac{g}{d\varphi(t)}\le\frac1{\varphi(v)}
+ \qquad\text{since}\quad v=dt/g,\quad \varphi(v)/v\le\varphi(t)/t .
+\end{equation}
+
+\subsection{Complete sums}
+Write $S_i(\beta;\chi)=\sum_n P_0(n)w_i(n/X)\chi(n)\e(n\beta)$.
+All prime arguments exceed $P$ and $D$, hence are units modulo $v$.
+Expand the two prime sums after \eqref{crt} by multiplicative Fourier inversion
+modulo $t$ and $q$. The primitive characters $\xi_1,\xi_2$ inducing the
+characters $\chi_1\bmod t,\chi_2\bmod q$ give the same prime sums.
+For $q,t$ fixed, the coefficient of
+$S_1(\beta;\xi_1)S_2(\beta;\xi_2)\e(-N\beta)$ is
+\begin{equation}\label{coef}
+ \frac{\lambda_t g\,\tau_q(\overline{\chi_2})}
+ {d\varphi(t)\varphi(q)}\,
+ {\cal R}(\overline{\chi_1}^{\,\uparrow v},\chi_2),
+\end{equation}
+where $\tau_q(\chi)=\sum_{x\bmod q}^*\chi(x)\e(x/q)$, the arrow denotes
+induction to modulus $v$, and
+\[
+ {\cal R}(\chi,\psi)=\sum_{a\bmod q}^*\psi(a)\e(-Na/q)
+ \sum_{\substack{u\bmod v\\u\equiv l\bmod d}}^*\chi(u)\e(au/q).
+\]
+The sign convention follows from
+$\sum_x^*\overline{\chi_2}(x)\e(ax/q)=\chi_2(a)\tau_q(\overline{\chi_2})$.
+For two principal characters $\mathcal R$ is independent of admissible $l$.
+In general
+\begin{equation}\label{complete}
+ |\mathcal R|\le q(q,N)^{1/2},\qquad
+ |\tau_q(\overline{\chi_2})|\le\sqrt{r_2},
+\end{equation}
+where $r_i$ denotes the conductor of $\chi_i$.
+
+Here are details of the complete-sum argument of \cite[Lemmas 3.2 and 3.4]{A}.
+For a character of conductor $r$ modulo $q$, its Gauss sum at frequency $m$
+is bounded by $\sqrt{q(q,m)}$. To see this, work at a prime power $p^a$.
+For conductor $p^b$ with $b>0$, summing the lifts first forces
+$p^{a-b}\mid m$, and the bound is $p^{a-b}p^{b/2}$.
+For $b=0$ use the Ramanujan sum. At a unit frequency, nonzero factors with
+$b>0$ require $a=b$, and the others have modulus at most one.
+CRT gives both estimates. Now factor $\chi$ into characters on $d$ and $q$
+by assigning each prime power of $v$ to a modulus where that power occurs.
+The $d$-factor is constant on $u\equiv l\bmod d$. On the $q$-factor
+the sole restriction is $u\equiv l\bmod (q,d)$. Insert character
+orthogonality modulo $(q,d)$. Each term in the resulting average is,
+up to unit scalars, a product of Gauss sums at frequencies $1$ and $-N$
+modulo $q$, proving \eqref{complete}.
+For two principal characters, a prime power $p^a\parallel q$ contributes
+$\mu(p^a)c_{p^a}(N)$ when $p\nmid d$, or $\mu(p^a)$ when $p^a\mid d$,
+since $N-l$ is then a unit. If $0<\nu_p(d)<a$, the sum over lifts of
+$u$ vanishes. The product is $\mu(q)c_{q/(q,d)}(N)$, as required.
+
+\subsection{Summing over the moduli}
+Let $J\le\max(1,X|\beta|)<2J$ and $K=P/J$. Both $r_1\mid t$ and $r_2\mid q$
+are at most $K$. Each primitive character has at most one lift to a fixed modulus.
+For fixed $\xi_1,\xi_2$ the sum over $X/2<N\le X$ and $d\le D$
+of the maximum over admissible $l$ of the sum of the absolute values in
+\eqref{coef} over $q,t$ is at most
+\begin{equation}\label{mass}
+ XL^C\frac{\sqrt{r_2}\,\tau(r_1)^C\tau(r_2)^C}{[r_1,r_2]}.
+\end{equation}
+Indeed $\sum_{N\le X}(q,N)^{1/2}\le X\tau(q)$ by summing over divisors.
+By \eqref{proj}, \eqref{normalize} and \eqref{complete}, the remaining weight
+apart from $X\sqrt{r_2}$ is $\ll L^C\tau(v)^C/v$, using $q\mid v$.
+There are at most $\tau(v)^2$ choices of $d,q$.
+Sum over multiples $v\le DP$ of $[r_1,r_2]$, using
+$\tau(ab)\le\tau(a)\tau(b)$ and $\sum_{n\le X}\tau(n)^C/n\ll L^{O_C(1)}$.
+The maximum has remained inside the sum over targets.
+
+
+\section{A hybrid estimate on one band}
+For a primitive character $\chi$ and either fixed weight $w=w_i$ put
+\[
+ A_w(\chi)=\sqrt X\left(\int_{|\beta|\le2J/X}
+   \left|\sum_n P_0(n)\chi(n)w(n/X)\e(n\beta)\right|^2\dd\beta\right)^{1/2},
+ \qquad A_w(r)=\sum_{\chi\bmod r}^* A_w(\chi).
+\]
+In this section $T=X^\rho J$, $1\le R\le K=P/J$, $c$ is a positive integer,
+$H=R^2T/c$ and $RT\le X^{\theta+2\rho}$. Constants are uniform over these bands.
+
+\begin{lemma}\label{hybrid}
+For every such band,
+\begin{equation}\label{mean}
+ \sum_{\substack{r\sim R\\ c\mid r}} A_w(r)
+ \ll L^C\left(X+H\sqrt X+X^{5/6}\sqrt H\right).
+\end{equation}
+For any fixed $B,E>0$, each primitive character of conductor $1<r\le L^B$
+satisfies $A_w(\chi)\ll_{B,E} XL^{-E}$.
+\end{lemma}
+
+\begin{proof}
+Assume the family is nonempty, so $c<2R$.
+There are $O(R^2/c)$ characters. The conductor one contribution in
+\eqref{mean} is $O(XL)$ by full-circle Parseval. We remove it before
+applying Poisson summation.
+
+\paragraph{Hybrid large sieve with divisibility.}
+For arbitrary coefficients on $M\le m<2M$ and real $u$, we have
+\begin{equation}\label{large}
+ \sum_{\substack{r\sim R\\c\mid r}}\sum_{\chi\bmod r}^*
+ \int_{-T}^{T}\left|\sum_m a_m\chi(m)m^{i(t+u)}\right|^2\dd t
+ \ll (M+H)\sum_m|a_m|^2 .
+\end{equation}
+Absorb $m^{iu}$ into the coefficients. First restrict to an interval
+of length $Y$. Primitive Gauss expansion followed by orthogonality bounds
+the sum of squares at a fixed modulus by
+$(\varphi(r)/r)\sum_{a\bmod r}^*|\sum_m a_m\e(am/r)|^2$.
+Over the family these reduced fractions are $c/(4R^2)$-separated, since
+each nonzero cross difference is divisible by $c$.
+The additive large sieve gives an upper bound $O((1+Y+R^2/c)\sum|a_m|^2)$.
+For completeness, remove the first frequency of the polynomial by
+modulation. At each point bound its squared modulus by the average
+over the arc of length $c/(4R^2)$ centred there plus the integral of the
+absolute derivative of the squared modulus over the arc. These arcs are
+disjoint. Parseval and Cauchy bound the derivative contribution by
+$O((Y+1)\sum|a_m|^2)$.
+
+Now take the window $z<\log m\le z+1/T$. Its Fourier multiplier has
+modulus $\gg1/T$ for angular frequency $|t|\le T$. By Plancherel,
+the left side of \eqref{large} is at most a constant times $T^2$ times
+the integral in $z$ of the corresponding squared short sums over characters.
+Apply the interval estimate with $Y\ll M/T$. Each $m$ belongs to windows
+of total length $1/T$. This gives \eqref{large}, since $T\ll H$.
+
+\paragraph{Mellin reduction.}
+Restoring prime powers in $A_w(\chi)$ costs $O(\sqrt{XJ}\,L^2)$ per character
+by a uniform bound on their number and the length of the integration interval.
+The total is $O(H\sqrt X L^2)$.
+Choose a fixed smooth $g$, compactly supported in $(0,\infty)$, equal to
+one on the support of $w$. Write
+\[
+ B_\chi(t)=\sum_n\Lambda(n)\chi(n)g(n/X)(n/X)^{it},\qquad
+ K_b(t)=\int_0^\infty w(y)\e(by)y^{-it}\frac{\dd y}{y}.
+\]
+Mellin inversion with $b=X\beta$ expresses the additive sum with $\Lambda$
+as $(2\pi)^{-1}\int_\mathbb R K_b(t)B_\chi(t)\dd t$.
+By Plancherel in $b$, $\|K_\cdot(t)\|_{L^2(\mathbb R)}\ll_w1$ uniformly.
+For $|b|\le2J$ and $|t|>T$, integration by parts gives
+$K_b(t)\ll_n((1+J)/|t|)^n$ for every fixed integer $n\ge1$.
+Choose $n$ sufficiently large in terms of $\rho$. By Minkowski the
+resulting norm, with the factor $\sqrt X$ included, is bounded by
+\[
+ \ll \int_{-T}^T |B_\chi(t)|\dd t+O(X^{-10}).
+\]
+
+\paragraph{Vaughan's identity.}
+Use $U=X^{1/3}$ and subscripts for truncation of arithmetic functions.
+The convolution identity
+\[
+ \Lambda=\Lambda_{\le U}+\mu_{\le U}*\log
+ -\mu_{\le U}*\Lambda_{\le U}*1+\mu_{>U}*(\Lambda_{>U}*1)
+\]
+follows from $\log=\Lambda*1$ and $\mu*1=\ind_{\{1\}}$.
+The first term misses the support for large $X$.
+In the last term both variables exceed $U$. In the middle two terms
+write the short factor as $m$ with coefficients $\mu_{\le U}$ or
+$\mu_{\le U}*\Lambda_{\le U}$, supported on $m\le U^2$.
+The other coefficient is $\log n$ or $1$.
+When $m\ge U$, the two variables are $O(X^{2/3})$.
+The coefficients in all these balanced sums have absolute values $O(L)$,
+using $\sum_{b\mid n}\Lambda(b)=\log n$.
+
+On a dyadic rectangle of side lengths $M,N'$ with $MN'\asymp X$,
+separate $g(mn/X)$ by its absolutely integrable Mellin transform.
+Cauchy and \eqref{large}, uniformly in the additional Mellin shift,
+bound the sum of the integrals of absolute values by
+\[
+ \ll L^C\sqrt{MN'(M+H)(N'+H)}
+ \ll L^C(X+X^{5/6}\sqrt H+\sqrt X H).
+\]
+The number of rectangles costs only powers of $L$.
+
+When $m<U$ the other length $Y=X/m$ exceeds $X^{2/3}$.
+Keep the smooth factor $g(n/Y)$ and sum over all $n$.
+For each primitive character of conductor $r>1$, Poisson summation
+modulo $r$ has zero constant term. For every nonzero dual integer $k$,
+the Fourier integral at $k/r$ for
+$g(y/Y)(y/Y)^{it}$, possibly multiplied by $\log y$, is
+\[
+ \ll_j Y L\left(\frac{r(1+T)}{|k|Y}\right)^j .
+\]
+This follows by $j$ integrations by parts. The completed character sums
+divided by $r$ have modulus at most one, and
+$r(1+T)\ll X^{\theta+2\rho}$. The resulting contribution after all sums
+is negligible. This proves \eqref{mean}.
+
+\paragraph{Small conductors.}
+This step concerns the additive norm itself. Use $h=X^{3/5}$.
+For $r\le L^B$ set
+\[
+ E(y,h;r)=\max_{(a,r)=1}\left|\sum_{\substack{y<p\le y+h\\p\equiv a\bmod r}}
+ \log p-\frac h{\varphi(r)}\right|.
+\]
+Koukoulopoulos \cite[Theorem 1.2]{K} gives, for every fixed $F>0$,
+\begin{equation}\label{small}
+ \int_{\eta X/2}^{2X} E(y,h;r)\dd y\ll_{F,B,\eta} h X L^{-F}.
+\end{equation}
+Cover this interval by a fixed number of intervals $[x,2x]$ with
+$x\asymp_\eta X$. The length exponent $\log h/\log x=3/5+o(1)$
+is in the branch with $\alpha=1/8$ of that theorem. Take
+$\epsilon=1/100$. Since $L^{2B}\le h/x^{1/8+\epsilon}\asymp_\eta X^{93/200}$,
+we can use modulus bound $L^B$ and retain a single
+nonnegative term in its sum over moduli.
+
+For $r>1$ the primitive character is nonprincipal. The unweighted
+character sum with coefficients $P_0$ over $(y,y+h]$ has modulus at most
+$r E(y,h;r)$ and trivially $O(h L)$. Replacing $w(n/X)$ by $w(y/X)$
+in the short sum costs $O(h^2L/X)$ pointwise. Since $2Jh/X=o(1)$,
+the Fourier transform of an interval of length $h$ has modulus $\gg h$
+on $|\beta|\le2J/X$. Plancherel therefore gives
+\[
+ \frac{A_w(\chi)^2}{X}
+ \ll h^{-2}\int_{\eta X/2}^{2X}\left|
+ \sum_{y<n\le y+h}P_0(n)\chi(n)w(n/X)\right|^2\dd y
+ \ll r X L^{1-F}+\frac{h^2 L^2}{X}.
+\]
+Taking $F$ large in terms of $B,E$ completes the proof.
+\end{proof}
+
+
+\section{Summing the nonprincipal terms}
+Let $E_{d,l}^{\M}(N)$ denote the part of $\TT_{d,l}(M_1,M_2;N)$
+in which at least one character is nonprincipal.
+We claim that for each $B_0>0$,
+\begin{equation}\label{non}
+ \sum_{X/2<N\le X}\sum_{d\le D}\max_{l\in\mathcal A_d(N)}
+ |E_{d,l}^{\M}(N)|\ll_{B_0} X^2 L^{-B_0}.
+\end{equation}
+Use \eqref{mass} at each $\beta$ and integrate. Cauchy's inequality on
+$|\beta|\le 2J/X$ bounds the product integral for a character pair by
+$X^{-1}A_{w_1}(\xi_1)A_{w_2}(\xi_2)$, cancelling the $X$ in \eqref{mass}.
+On $r_1\sim U$, $r_2\sim V$, $U,V\le K$, the cost is at most
+\begin{equation}\label{band}
+ \frac{L^C}{U\sqrt V}\sum_{\substack{r_1\sim U,\ r_2\sim V\\r_1r_2>1}}
+ (\tau(r_1)\tau(r_2))^C (r_1,r_2) A_{w_1}(r_1)A_{w_2}(r_2).
+\end{equation}
+Put $m=\min(U,V)$. First fix $r_2$ and bound
+$(r_1,r_2)\le\sum_{c\mid r_1,\,c\mid r_2}c$.
+For the unweighted first sum apply \eqref{mean} with $R=U$ and $c<2m$ to obtain
+\[
+ \sum_{r_1\sim U} (r_1,r_2)A_{w_1}(r_1)
+ \ll XL^C\tau(r_2)\big(m+U^2 T X^{-1/2}+U\sqrt{mT}\,X^{-1/6}\big).
+\]
+Use \eqref{mean} again with $R=V,c=1$ and bound all fixed divisor powers
+by $\ll_\epsilon (UV)^\epsilon$. Then \eqref{band} is at most
+\begin{align*}
+ \ll_\epsilon X^2L^C(UV)^\epsilon
+ &\left(\frac mU+UTX^{-1/2}+\sqrt{mT}\,X^{-1/6}\right)\\
+ {}\times&
+ \left(V^{-1/2}+V^{3/2}TX^{-1/2}+\sqrt{VT}\,X^{-1/6}\right).
+\end{align*}
+For $\delta=1/3-\theta-2\rho>0$ we have $UT,VT\le X^{1/3-\delta}$.
+In each parenthesis the last two terms are $O(X^{-\delta/2})$,
+since $V^{3/2}T\le (VT)^{3/2}$. The first terms multiply to at most
+$(UV)^{-1/4}$. Fix $0<\epsilon<\min(1/8,\delta/8)$.
+The bound becomes
+\[
+ \ll X^2 L^C\big((UV)^{-1/8}+X^{-\delta/4}\big).
+\]
+This suffices when $\max(U,V)>L^{B_1}$ with $B_1$ sufficiently large
+in terms of $B_0$ and the fixed losses, including the $O(L^3)$ blocks.
+For smaller $U,V$ return to \eqref{band}, where $r_1r_2>1$.
+At least one factor then has an arbitrary logarithmic saving by
+Lemma~\ref{hybrid}. For the other character use full-circle Parseval,
+$A_w(\chi)\ll XL$. The number of characters and the divisor weights
+cost only fixed powers of $L$ after fixing $B_1$. This proves \eqref{non}.
+
+\section{Recovery of the main term}
+We include the unrestricted calculation to identify the normalization.
+For each fixed $B>0$, outside $O_B(XL^{-B})$ targets,
+\begin{equation}\label{total}
+ \sum_{m+n=N} P_0(m)P_0(n)W(m,n)
+ =\sg(N)\sum_{m+n=N}W(m,n)+O_B(XL^{-B}).
+\end{equation}
+Indeed, repeat the ordinary circle method with parameter $Z=L^{C_0}$,
+$C_0$ large in terms of $B$. The logarithmic form of Vaughan's estimate
+on these minor arcs is
+$\ll L^{C}(X/\sqrt Z+X^{4/5})$. Bessel gives a total squared error
+$\ll X^3 L^C/Z$ there. On $a/q+\beta$ with $q\le Z$,
+$|\beta|\le Z/(qX)$, Siegel--Walfisz and partial summation give
+\[
+ S_i(a/q+\beta)=\frac{\mu(q)}{\varphi(q)}
+ \sum_n w_i(n/X)\e(n\beta)+O_{E,C_0}(XL^{-E})
+\]
+for every fixed $E$. The total measure of the arcs is $O(Z^2/X)$,
+so choose $E$ after $C_0$. Extend each main integral to
+$|\beta|\le1/2$ by the bound $\ll\min(X,|\beta|^{-1})$ on each smooth
+integer sum. The total extension error at $N$ is bounded by
+\[
+ \ll X\sum_{q\le Z}\frac{|c_q(N)|}{\varphi(q)^2}\frac qZ.
+\]
+For $q$ squarefree $|c_q(N)|\le(q,N)$, and the same bound holds in
+general by the Ramanujan sum formula. Thus
+$\sum_{N\le X}|c_q(N)|\le X\tau(q)$.
+Both the extension error and the singular series tail, summed over $N$,
+are $\ll X^2 Z^{-1/2}$ by summability of
+$\sum_q \sqrt q\,\tau(q)/\varphi(q)^2$.
+Orthogonality for the completed integrals and Markov's inequality
+now give \eqref{total}.
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+By \eqref{minor2}, \eqref{mixed} and \eqref{non}, the full prime sum
+differs from a quantity independent of admissible $l$ by an error
+whose sum over $d$ of the maxima is $\ll_B XL^{-B}$ outside
+$O_B(XL^{-B})$ targets. In \eqref{non} take the saving larger than $2B$.
+The common quantity is the contribution from two principal characters.
+For each nonempty set $\mathcal A_d(N)$ replace this quantity by the actual
+class average at a cost of at most twice the maximum error.
+Both primes exceed $D$ on the support, so the average is exactly the
+left side of \eqref{total} divided by $\psi_N(d)$.
+For nonempty classes the local factors give $1/\psi_N(d)\le\tau(d)^2/d$.
+This proves the result without divisor weights upon increasing $B$.
+
+Finally $\sg(N)\ll L^C$ by the Euler product, so the individual
+maximum $E_d$ in \eqref{goal} is $\ll XL^C\tau(d)^2/d$ by counting integers.
+The inequality
+\[
+ \left(\sum_{d\le D}\tau(d)^j E_d\right)^2
+ \le \left(\sum_{d\le D}E_d\right)
+       \left(\sum_{d\le D}\tau(d)^{2j} E_d\right)
+\]
+costs only fixed powers of $L$ in the second factor apart from $X$.
+Increase the initial saving once more. Changing either prime weight
+to $\Lambda$ costs a total of $O(X^{1/2+\theta+o(1)})$
+for each target, by counting higher prime powers. This completes the proof.
+\end{proof}
+
+
+\section{A polynomial sieve with a direct local calculation}
+\begin{proof}[Proof of Corollary~\ref{app}]
+Fix $6\mid N$. Write $f(m,n)=2mn+1$ and $Y=2X^2+1$.
+Fix $w_2\ge0$ smooth, nonzero and supported on $[1/10,1/5]$.
+Take $w_1$ smooth, equal to one on $[1/10,9/10]$ and supported on $[1/20,19/20]$.
+On $m+n=N$ the first weight is redundant. Give each value of $f$ the mass
+$P_0(m)P_0(n)W(m,n)$, with repeated values added. Put
+\[
+ x=X\sg(N)\int w_2,\quad
+ \gamma=\frac{2}{13},\quad \alpha=\frac\gamma4,\quad \beta=\frac3{20},\quad
+ D_s=Y^\gamma,\quad z=Y^\alpha,\quad y=Y^\beta .
+\]
+Then $2\gamma<25/78<1/3$, so $D_s\le X^{25/78}$ for large $X$.
+
+For a prime $p$ let $b_p(N)$ count the admissible roots of $f(a,N-a)$ modulo $p$.
+We have $b_2=b_3=0$. For $p>2$ all roots avoid $0,N$, and there are at most two.
+For $p\ge5$ this is less than $\psi_N(p)\ge p-2$.
+Extend $g(p)=b_p(N)/\psi_N(p)$ multiplicatively on squarefree numbers.
+Let $R_d^*$ be the mass on multiples of $d$ minus $xg(d)$.
+By CRT there are at most $\tau(d)$ root classes for squarefree $d$.
+The primes on the support exceed $D_s$, and the sum of $W$ over
+positive pairs with $m+n=N$ is $X\int w_2+O(1)$. Thus \eqref{goal} gives
+\begin{equation}\label{sieverem}
+ \sum_{d\le D_s}\mu^2(d)|R_d^*|\ll_B XL^{-B}
+\end{equation}
+outside $O_B(XL^{-B})$ targets for each fixed $B$. The $O(1)$
+discretization costs at most $O(\sg(N)D_s)$.
+
+\paragraph{Product condition.}
+For odd $p$ the mean of $b_p(N)$ over a period in $N$ equals $1-1/p$,
+by counting solutions of $2ab=-1$ over the field.
+Put $H_0=L^{A+10}$ and $u_p(N)=b_p(N)-(1-1/p)$.
+For any dyadic block $H_0\le U<y$, CRT gives
+\[
+ \sum_{N\le X}\left|\sum_{U\le p<2U}\frac{u_p(N)}p\right|^2
+ \ll X/U+U^2.
+\]
+The diagonal costs $O(X/U)$, while distinct primes have mean zero
+over $pp'$ and the incomplete period costs $O(pp')$ before weighting.
+The root counts here are defined for all $N$.
+Use blocks starting at $H_0$ and doubling. Outside $O_A(XL^{-A})$
+targets every block sum is at most $L^{-2}$ in modulus, by Chebyshev
+and $y\ll X^{3/10}$. Trivial estimates on two partial blocks and
+Mertens' theorem give, uniformly for $H_0\le u<v\le y$,
+\[
+ \sum_{u\le p<v}g(p)=\log\frac{\log v}{\log u}+O(1/\log u).
+\]
+Here $g(p)=b_p(N)/p+O(p^{-2})$ for admissible targets.
+For $u<H_0$ use $g(p)\le2/p+O(p^{-2})$ on the short initial range.
+We obtain, with $V(z)=\prod_{p<z}(1-g(p))$,
+\[
+ \prod_{u\le p<v}(1-g(p))^{-1}
+ \le \frac{\log v}{\log u}
+ \left(1+\frac{C_A\log L}{\log u}\right)
+ \quad(2\le u<v\le y),\qquad V(z)\gg_A \frac1{L\log L}.
+\]
+Indeed the initial interval ending at $\min(v,H_0)$ costs at most a
+constant times the square of the ratio of logarithms.
+
+\paragraph{Positive mass.}
+Apply the linear sieve in the form of \cite[Lemma 4.1]{A}, based on
+Bantle \cite{B}. On the values with least prime divisor at least $z$, use
+the weight
+\[
+ 1-\sum_{p\mid f}F(\log p/\log Y),\qquad
+ F(u)=\frac{(\beta-u)_+}{8\beta-1}.
+\]
+The unmarked mass uses a lower sieve of level $D_s$. For each marked
+prime $z\le p\le y$ use an upper sieve of level $D_s/p$ on the
+mass divisible by $p$, with main scale $xg(p)$.
+This scale is $\gg X/p$ whenever $g(p)>0$ and the mass is zero otherwise.
+The new remainder is $R_{dp}^*$ with $d$ supported on primes below $z$.
+Thus $dp$ is squarefree and its marked prime is unique.
+All remainders are covered by \eqref{sieverem}, since $F$ is bounded.
+The sieve parameters lie in the fixed interval $[(\gamma-\beta)/\alpha,4]=[1/10,4]$.
+Use $K=10$ and take the product parameter in \cite[Lemma 4.1]{A}
+to be $\max(2,C_A\log L)$.
+The error in the sieve functions is $O_A((\log L)^5(\log z)^{-1/3})=o(1)$.
+
+With $C_*=2\exp(\gamma_{\rm Euler})$, the lower function at four is
+$C_*\log(3)/4$ and the upper function is $C_*/s$ for $0<s\le3$,
+including the Euler factor in both cases. Partial summation using the
+uniform estimate on $[z,y]$ above yields a lower bound for the weighted
+mass divided by $C_* xV(z)$. With $v=\beta/\gamma=39/40$, this lower bound is
+\[
+ \frac{\log 3}4-\int_\alpha^\beta
+ F(u)\frac{\alpha}{\gamma-u}\frac{\dd u}u+o(1)
+ =\frac14\left(\log3-
+ \frac{v\log(4v)+(1-v)\log(4(1-v)/3)}{8v-1/\gamma}\right)+o(1).
+\]
+The numerator is at most $\log4$ and the denominator is $13/10$.
+Since $3^{13}>4^{10}$, this gives a fixed positive margin.
+
+\paragraph{Repeated factors.}
+If $\Omega(f)\ge8$, choose eight factors with multiplicity. Their
+logarithms divided by $\log Y$ have sum at most one. Summing $F$
+over these factors gives at least one, so positive weight is possible
+only if $p^2\mid f$ for some $z\le p\le y$. Each such odd $p$ has
+at most $p^2$ pairs of solutions modulo $p^2$ since the first variable
+must be a unit and then determines the second.
+Across all targets the mass lost is at most
+\[
+ \ll L^2 \sum_{z\le p\le y}p^2(X/p^2+1)^2
+ \ll L^2(X^2/z+Xy+y^3)\ll_B X^2L^{-B}.
+\]
+By Markov this is negligible against $xV(z)\gg_A X/(L\log L)$
+for all but $O_A(XL^{-A})$ targets. The positive weight is bounded
+above by one, so the number of ordered representations with at most
+seven factors is in fact $\gg_A X/(L^3\log L)$ on the remaining targets.
+\end{proof}
+
+\section{Scope of the proposed extension}
+The condition $2DP^2<X$ ensures that two intersecting major arcs
+have the same centre after translation. The requirements $D/P=o(1)$
+and $D^2P/X=o(1)$ also occur in \eqref{mixed}.
+The proof does not include $\theta=1/3$.
+The exceptional set is taken after maximizing over classes and summing
+over moduli, with the two smooth functions fixed in advance.
+None of these bounds rules out an isolated failure of binary Goldbach.
+The derivation, tests and exposition were developed with OpenAI Codex.
+Finite checks cover selected algebraic steps. The analytic argument has
+not been independently peer reviewed or formalized.
+
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\small
+\raggedright
+\bibitem{A} M. Akeno, \emph{On the level of distribution of Goldbach primes
+and its applications}, \href{https://arxiv.org/abs/2606.29559v2}{arXiv:2606.29559v2}.
+\bibitem{B} G. Bantle, \emph{On the A-dependence of the linear sieve with
+application to polynomial sequences}, J. Number Theory \textbf{24} (1986), 134--153.
+\bibitem{Dav} H. Davenport, \emph{Multiplicative Number Theory}, 3rd ed.,
+revised by H. L. Montgomery, Springer, 2000.
+\bibitem{K} D. Koukoulopoulos, \emph{Primes in short arithmetic progressions},
+\href{https://arxiv.org/abs/1405.6592v2}{arXiv:1405.6592v2}, Theorem 1.2,
+\href{https://doi.org/10.1142/S1793042115400035}{doi:10.1142/S1793042115400035}.
+\bibitem{MPR} J. Maynard, M. Pandey and M. Radziwi\l\l,
+\emph{Exponential sums over primes},
+\href{https://arxiv.org/abs/2608.14777v1}{arXiv:2608.14777v1}.
+\end{thebibliography}
+\end{document}
